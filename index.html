@@ -194,7 +194,7 @@ body.has-player #app{padding-bottom:150px}
   .pg-words{grid-template-rows:auto auto min-content 1fr}.pg-words>#addf{grid-row:3/5}.pg-words>details.panel{grid-column:2;grid-row:3}.pg-words>section.panel{grid-column:2;grid-row:4}
   .pg-home .modes{grid-template-columns:repeat(4,minmax(0,1fr))}
   .pg-home .modes>[data-mode="surv"],.pg-home .modes>[data-mode="daily"],.pg-home .modes>div.mode,.pg-home .modes>[data-mode="img"]{grid-column:span 2!important}
-  .pg-home .modes>[data-mode="esaera"]{grid-column:1/-1!important}
+  .pg-home .modes>[data-mode="esaera"],.pg-home .modes>[data-mode="zamundi"]{grid-column:1/-1!important}
   .hwd img{width:140px;height:140px}
   .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
@@ -225,6 +225,23 @@ body:not(.has-bg) #bgcred,body:has(#layer .game) #bgcred,body.has-player #bgcred
 .introbox h2{margin:0;font-size:28px;font-family:var(--display)}
 .tchips{display:flex;flex-wrap:wrap;gap:8px}.tchips .chip{min-height:44px;padding:0 16px}
 #stb.low{background:var(--red)}
+.mode.zam{background:linear-gradient(135deg,#2b1d3a,#4a2e5e);color:#fff}.mode.zam span,.mode.zam b{color:#fff}.mode.zam .zic{background:rgba(255,255,255,.14);color:#ffd166}.mode.zam.locked{filter:grayscale(.6);opacity:.85}
+.zic svg{width:28px;height:28px}
+#zbar{display:flex;flex-direction:column;gap:2px;color:var(--ink)}.zpath{width:100%;height:auto;display:block}.zlab{font-size:12px;color:var(--muted);text-align:right}
+.climber{transition:transform .8s cubic-bezier(.3,1.4,.5,1)}
+.zgame{background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 55%,transparent),color-mix(in srgb,var(--bg) 90%,transparent)),var(--zimg,none) center/cover no-repeat,var(--bg)}
+.zcred{position:absolute;right:8px;bottom:8px;font-size:11px;color:#fff;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:999px;text-decoration:none}
+.zclimb{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 70%,transparent);animation:zin .2s ease}
+.zclimb.out{opacity:0;transition:opacity .25s}
+.zc-in{display:flex;flex-direction:column;align-items:center;gap:6px;padding:18px;border-radius:22px;background:var(--surface);box-shadow:var(--shadow);width:min(360px,90vw);color:var(--ink)}
+.zc-in b{font-family:var(--display);font-size:26px}.zc-in span{color:var(--muted)}
+.zwitch{position:fixed;inset:0;z-index:70;display:grid;place-items:center;background:rgba(20,10,30,.86);animation:zin .25s ease;padding:16px}
+.zw-in{display:flex;flex-direction:column;align-items:center;gap:10px;max-width:380px;text-align:center;background:#3a2650;border-radius:24px;padding:18px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.witch{width:170px;height:auto;animation:wfly 1.2s ease-in-out infinite alternate}
+.zw-say{background:#fff;color:#2b1d3a;border-radius:18px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;position:relative}
+.zw-say b{font-size:20px;font-family:var(--display)}
+@keyframes wfly{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-10px) rotate(3deg)}}
+@keyframes zin{from{opacity:0}to{opacity:1}}
 .panel{background:var(--surface);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
 label{font-size:13px;font-weight:700;color:var(--muted);display:flex;flex-direction:column;gap:6px}
 .field{width:100%;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16px;font-weight:500}
@@ -571,6 +588,7 @@ function renderHome(){
       <div class="grams">${Object.entries(GRAM_NAMES).map(([k,v])=>`<button class="gbtn" data-gram="${k}">${v}</button>`).join("")}</div>
     </div>
     ${S.net!==false&&!netDead?`<button class="mode" data-mode="img" style="grid-column:1/-1;flex-direction:row;align-items:center;gap:14px;min-height:0"><span class="ic">${ic("img")}</span><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><b>Irudiak</b><span>Argazki bat ikusi eta hitza euskaraz idatzi. Aukeratutako gaiko 10 irudi. Internet behar du.</span></div></button>`:""}
+    ${(()=>{const lk=zamLocked();return `<button class="mode zam${lk?" locked":""}" data-mode="zamundi" style="grid-column:1/-1;flex-direction:row;align-items:center;gap:14px;min-height:0"><span class="ic zic">${zamIcon()}</span><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><b>Zamundi modua</b><span>${lk?`Sorginak ez dizu uzten: berriro ${lk}etatik aurrera.`:`Zailtasun gorena. ${ZAM_STEPS} pauso Alonsotegitik Zamundira, joko guztiak nahastuta. Huts bakarra eta… sorgina!`}</span>${S.zamTop?`<small style="color:var(--gold)">Zamundira ${S.zamTop} aldiz iritsia</small>`:""}</div></button>`})()}
     <button class="mode" data-mode="esaera" style="grid-column:1/-1"><span class="ic">${ic("quote")}</span><b>Esaerak</b><span>Osatu esaerak eta esamoldeak, eta ikasi zer esan nahi duten. Guztira ${esaerak().length}.</span></button>
   </section>`;
   $("#cats").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{S.cat=b.dataset.cat;save();renderHome()});
@@ -591,9 +609,11 @@ function renderHome(){
 /* ---------- JUEGO ---------- */
 let G=null;
 function start(mode,go){
+  if(mode==="zamundi"&&zamLocked()) return zamLockScreen(zamLocked());
   if(!go) return intro(mode,()=>start(mode,true));
   if(mode==="img") return startImg();
   if(mode==="daily") return startDaily();
+  if(mode==="zamundi") return startZam();
   if(mode==="write"||mode==="surv") return startTyped(mode);
   const type=mode==="esaera"?"esaera":"word";
   if(type==="word"&&["all","today","daily"].includes(S.cat)&&pool("word").filter(i=>status(i)!=="ok").length<10) renewWords(true);
@@ -612,7 +632,7 @@ function shell(inner){
   stopQT();
   const pct=Math.round(G.i/G.qs.length*100);
   G.fast=G.fast||0;
-  const hearts = G.mode!=="cards"&&G.mode!=="daily" ? `<div class="hearts" aria-label="${G.hearts} bizitza">${[...Array(G.maxH||3)].map((_,k)=>ic("heart",k<G.hearts?"":"off")).join("")}</div>`:`<span class="sub" style="font-variant-numeric:tabular-nums">${G.i+1}/${G.qs.length}</span>`;
+  const hearts = G.mode!=="cards"&&G.mode!=="daily"&&G.mode!=="zamundi" ? `<div class="hearts" aria-label="${G.hearts} bizitza">${[...Array(G.maxH||3)].map((_,k)=>ic("heart",k<G.hearts?"":"off")).join("")}</div>`:`<span class="sub" style="font-variant-numeric:tabular-nums">${G.i+1}/${G.qs.length}</span>`;
   $("#layer").innerHTML=`<div class="game"><div class="game-in">
     <div class="ghead"><button class="x xq" id="quit" aria-label="Irten jokotik">${ic("x")}<span>Irten</span></button><div class="bar"><i style="width:${pct}%"></i></div>${hearts}</div>
     <div class="combo">${G.combo>=3?`${G.combo} segidan!`:""}</div>
@@ -622,10 +642,11 @@ function shell(inner){
   startQT();
 }
 function renderGame(){
+  if(G.mode==="zamundi") return qZam();
   if(G.i>=G.qs.length||G.hearts<=0) return endGame();
   if(G.mode==="quiz"&&G.verbNext&&G.hearts>0){const v=G.verbNext;G.verbNext=null;return verbTest(v,()=>renderGame())}
   if(G.mode==="quiz"&&(S.esCount||0)>=ES_EVERY&&pool('esaera').length>=4) return esaeraBonus(()=>renderGame());
-  ({quiz:qQuiz,esaera:qEsaera,cards:qCard,gram:qGram,img:qImg,daily:qDaily})[G.mode]();
+  ({quiz:qQuiz,esaera:qEsaera,cards:qCard,gram:qGram,img:qImg,daily:qDaily,zamundi:qZam})[G.mode]();
 }
 const limS=()=>G&&G.secs?G.secs:BASE_S+(S.extraS||0);
 /* Lehen aldian azkar asmatzen den hitza «erraza» da: ikasitzat jotzen da eta ez da berriro aterako */
@@ -637,6 +658,7 @@ function learnHook(it,ok,fresh,t){
 function award(ok,it){
   const fresh=status(it)==="new", t=G.askT?(Date.now()-G.askT)/1000:99;
   mark(it,ok); learnHook(it,ok,fresh,t);
+  if(G.mode==="zamundi"){ if(ok){G.anim=true} else {zamFail(it)} }
   if(G.mode==="quiz"&&hasVT(it)) G.verbNext=it;
   if(ok){G.combo++;G.right++;const g=10+Math.min(G.combo,5)*2;G.xp+=g;S.best=Math.max(S.best,G.combo);S.stats.correct=(S.stats.correct||0)+1;if(G.mode==='quiz')S.esCount=(S.esCount||0)+1;SFX.ok();popup("+"+g);if(G.combo===5||G.combo===10)confetti(50)}
   else{G.combo=0;G.missed.push(it);SFX.bad();buzz(100);if(G.mode!=="cards"&&G.mode!=="daily")G.hearts--;requeue(it)}
@@ -657,10 +679,10 @@ const BAD_MSG=["Ez da hori","Ia-ia...","Hurrengoan!"];
 const rnd=a=>a[Math.random()*a.length|0];
 
 function qQuiz(){
-  const it=G.qs[G.i]; const toEs=G.mode==="daily"?!!G.dirs[it.id]:(S.diff===3?Math.random()<.5:S.dir==="eu");
+  const it=G.qs[G.i]; const toEs=(G.mode==="daily"||G.mode==="zamundi")?!!G.dirs[it.id]:(S.diff===3?Math.random()<.5:S.dir==="eu");
   const q=toEs?it.eu:it.es, ans=toEs?it.es:it.eu;
   let cand=G.list.filter(x=>x.id!==it.id&&!sharesMeaning(x,it));
-  if(S.diff>=2||G.i>=G.qs.length/2){const A=norm(alts(ans)[0]);const sc=x=>{const B=norm(alts(toEs?x.es:x.eu)[0]);return (x.cat===it.cat?0:2)+lev(A,B)/Math.max(A.length,B.length)+Math.random()*.6};cand=cand.sort((a,b)=>sc(a)-sc(b)).slice(0,6)}
+  if(S.diff>=2||G.mode==="zamundi"||G.i>=G.qs.length/2){const A=norm(alts(ans)[0]);const sc=x=>{const B=norm(alts(toEs?x.es:x.eu)[0]);return (x.cat===it.cat?0:2)+lev(A,B)/Math.max(A.length,B.length)+Math.random()*.6};cand=cand.sort((a,b)=>sc(a)-sc(b)).slice(0,6)}
   const distract=shuffle(cand).slice(0,3).map(x=>toEs?x.es:x.eu);
   const opts=shuffle([ans,...distract]);
   shell(`<div class="prompt"><div class="eyebrow">${toEs?"Zer esan nahi du?":"Nola esaten da euskaraz?"}</div><div class="q">${esc(q)}${toEs?sayBtn(it.eu):""}</div><div class="sub">${esc(it.cat)}</div></div>
@@ -1256,7 +1278,7 @@ function startGram(which,go){
   G={mode:"gram",which,list:[],qs,i:0,hearts:maxHearts(),maxH:maxHearts(),combo:0,xp:0,right:0,missed:[],fast:0};
   touchStreak(); save(); renderGame();
 }
-function gramTyped(){return S.diff===3||(S.lvl>=4&&Math.random()<.5)}
+function gramTyped(){return (G&&G.mode==="zamundi")||S.diff===3||(S.lvl>=4&&Math.random()<.5)}
 function fillGap(q,ans){const s=q.eu.replace("___",`<span class="gapw">${esc(ans)}</span>`);return s.startsWith("<span")?s.replace(/(<span class="gapw">)(.)/,(m,a,c)=>a+c.toUpperCase()):s}
 /* Pinta la pregunta en `host` y llama a onAnswer(ok, escrito, tiempoAgotado) */
 function gramBody(host,q,secs,onAnswer){
@@ -2028,13 +2050,13 @@ function wireFix(root,it0,given,toEs){
 
 
 /* ---------- JOKOAREN AURRETIK: erantzuteko denbora aukeratu ---------- */
-const T_OPTS={write:[5,10,15,20,30],surv:[5,10,15,20,30],gram:[15,20,30,45],quiz:[0,10,15,20,30],esaera:[0,10,15,20,30],img:[0,10,15,20,30],daily:[0,10,15,20,30],cards:null};
-const T_DEF={write:10,surv:10,gram:22,quiz:0,esaera:0,img:0,daily:0};
-const MODE_INFO={daily:["Eguneko erronka","Huts egindakoak, hitz berriak eta esaerak, errazetik zailera."],quiz:["Azkar!","Aukeratu itzulpen zuzena 4 aukeren artean."],write:["Erlojupean","Idatzi itzulpena denbora amaitu baino lehen."],
+const T_OPTS={zamundi:[5,8,10,15],write:[5,10,15,20,30],surv:[5,10,15,20,30],gram:[15,20,30,45],quiz:[0,10,15,20,30],esaera:[0,10,15,20,30],img:[0,10,15,20,30],daily:[0,10,15,20,30],cards:null};
+const T_DEF={zamundi:8,write:10,surv:10,gram:22,quiz:0,esaera:0,img:0,daily:0};
+const MODE_INFO={zamundi:["Zamundi modua","Zailtasun gorena: joko guztiak proba bakarrean, maila honetakoak eta hurrengokoak. Huts bakarra eginez gero, sorgina agertuko da eta bidearen behetik hasi beharko duzu. Huts eginez gero, ezin izango duzu berriro jolastu hurrengo ordura arte."],daily:["Eguneko erronka","Huts egindakoak, hitz berriak eta esaerak, errazetik zailera."],quiz:["Azkar!","Aukeratu itzulpen zuzena 4 aukeren artean."],write:["Erlojupean","Idatzi itzulpena denbora amaitu baino lehen."],
   surv:["Txapelketa","Amaierarik gabe, 3 bizitzarekin. Noraino iritsiko zara?"],cards:["Txartelak","Txartelak zure erritmoan errepasatzeko, erlojurik gabe."],esaera:["Esaerak","Ikasi esaerak bi norabideetan."],
   img:["Irudiak","Argazkia ikusi eta hitza euskaraz idatzi."],gram:["Gramatika","Jokatu aditzak eta deklinatu hitzak esaldietan."]};
 const tPref=m=>{S.tpref=S.tpref||{};const v=S.tpref[m];return v===undefined?(T_DEF[m]||0):v};
-function qLimit(){return G&&["quiz","esaera","img","daily"].includes(G.mode)?tPref(G.mode):0}
+function qLimit(){if(G&&G.mode==="zamundi"){const it=G.qs[G.i];return it&&it.kind?0:tPref("zamundi")}return G&&["quiz","esaera","img","daily"].includes(G.mode)?tPref(G.mode):0}
 let qTimer=null;
 function stopQT(){if(qTimer){clearInterval(qTimer);qTimer=null}}
 function startQT(){
@@ -2067,6 +2089,141 @@ function intro(mode,go,which){
   document.querySelectorAll("#tchips [data-t]").forEach(b=>b.onclick=()=>{S.tpref=S.tpref||{};S.tpref[mode]=+b.dataset.t;save();document.querySelectorAll("#tchips [data-t]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
   $("#igo").onclick=()=>{$("#layer").innerHTML="";go()};
   $("#igo").focus();
+}
+
+
+/* ---------- ZAMUNDI MODUA (Alonsotegi): zailtasun gorena, joko guztiak nahastuta ----------
+   · ZAM_STEPS pauso Zamundira; asmatze bakoitzean igotzailea bidean gora doa
+   · Huts bakarra: sorgina agertzen da eta bidearen behetik hasi behar da
+   · Huts egindakoak ez dira Zamundin errepikatzen (S.zamFail), baina zailtasuna ez da jaisten
+   · Huts egin ondoren, ezin da berriro jolastu hurrengo ordura arte (S.zamLock)
+   · Bideko argazkiak Wikimedia Commons-etik (lizentzia librea) */
+const ZAM_STEPS=15;
+function zamLocked(){const t=S.zamLock||0;if(Date.now()>=t)return "";const d=new Date(t);return `${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`}
+const zamIcon=()=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 21 10 6l4 7 2-3 6 11Z" opacity=".35"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 3" d="M4 20c4-1 5-4 8-5s4-4 7-8"/><circle cx="19" cy="6.5" r="2" fill="currentColor"/></svg>`;
+function zamItems(){
+  const lv=S.lvl, up=Math.min(5,lv+1), fail=new Set(S.zamFail||[]);
+  const ok=i=>!fail.has(i.id);
+  const W=words().concat(BANK.filter(b=>(b.maila||1)===up)).filter(i=>i.type==="word"&&((i.maila||1)===lv||(i.maila||1)===up)&&ok(i));
+  const E=esaerak().filter(i=>(i.maila||1)<=up&&ok(i));
+  const w1=shuffle(W.filter(i=>(i.maila||1)===lv)).slice(0,4), w2=shuffle(W.filter(i=>(i.maila||1)===up)).slice(0,3);
+  const es=shuffle(E).slice(0,3);
+  const gr=[]; const ids=new Set(); let g=0;
+  while(gr.length<5&&g++<300){const q=gramQ(gr.length%2?"decl":"conj",up,lv);if(!ids.has(q.id)&&!fail.has(q.id)){ids.add(q.id);gr.push(q)}}
+  /* ordena: errazetik zailera, mota guztiak tartekatuta */
+  const out=[w1[0],es[0],gr[0],w1[1],gr[1],w1[2],es[1],gr[2],w1[3],w2[0],gr[3],es[2],w2[1],gr[4],w2[2]].filter(Boolean);
+  return out.slice(0,ZAM_STEPS);
+}
+function startZam(){
+  const lk=zamLocked(); if(lk){zamLockScreen(lk);return}
+  const qs=zamItems(); if(qs.length<8){toast("Ez dago Zamundirako adina galdera maila honetan");return}
+  G={mode:"zamundi",list:words(),esList:esaerak(),qs,i:0,hearts:1,maxH:1,combo:0,xp:0,right:0,missed:[],dirs:{},photos:[]};
+  qs.forEach(q=>G.dirs[q.id]=Math.random()<.5);
+  zamPhotos().then(ph=>{if(G&&G.mode==="zamundi"){G.photos=ph;zamBg()}});
+  touchStreak(); save(); renderGame();
+}
+function qZam(){
+  if(G.anim){G.anim=false;return zamClimb(()=>qZam())}
+  if(G.i>=G.qs.length) return zamWin();
+  const it=G.qs[G.i];
+  if(it.kind) qGram(); else if(it.type==="esaera") qEsaera(); else qQuiz();
+  zamBar(); zamBg();
+}
+function zamBar(){
+  const gi=document.querySelector(".game-in"); if(!gi) return;
+  let b=document.getElementById("zbar"); if(!b){b=document.createElement("div");b.id="zbar";gi.insertBefore(b,gi.children[1])}
+  b.innerHTML=`${zamPath(G.right)}<div class="zlab"><b>${G.right}/${G.qs.length}</b> pauso · Zamundira</div>`;
+}
+/* bidea: zigzaga mendian gora, igotzailea uneko pausoan */
+function zamPath(k,big){
+  const n=G?G.qs.length:ZAM_STEPS, W=big?320:300, H=big?200:70;
+  const pts=[...Array(n+1)].map((_,i)=>{const t=i/n;return [20+t*(W-40)+(i%2?8:-8)*(big?2:1), H-12-t*(H-28)]});
+  const d=pts.map((p,i)=>(i?"L":"M")+p[0].toFixed(1)+" "+p[1].toFixed(1)).join(" ");
+  const c=pts[Math.min(k,n)];
+  return `<svg class="zpath" viewBox="0 0 ${W} ${H}" aria-hidden="true">
+    <path d="M0 ${H} L${W*0.55} ${H*0.2} L${W*0.7} ${H*0.4} L${W} 2 L${W} ${H} Z" fill="currentColor" opacity=".10"/>
+    <path d="${d}" fill="none" stroke="currentColor" stroke-width="2.5" stroke-dasharray="3 5" opacity=".55"/>
+    ${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${i===n?6:3}" fill="${i<=k?"var(--accent)":"currentColor"}" opacity="${i<=k?1:.35}"/>`).join("")}
+    <g class="climber" style="transform:translate(${c[0]}px,${c[1]}px)"><circle r="${big?11:8}" fill="var(--gold)"/><path d="M-3 -1h6M0 -4v6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></g>
+    <text x="${pts[n][0]-4}" y="${pts[n][1]-9}" text-anchor="end" font-size="${big?14:10}" font-weight="700" fill="currentColor">Zamundi</text>
+  </svg>`;
+}
+/* asmatze bakoitzean: animazioa, igotzailea pauso bat gora */
+function zamClimb(next){
+  const ov=document.createElement("div"); ov.className="zclimb";
+  ov.innerHTML=`<div class="zc-in">${zamPath(G.right-1,true)}<b>${G.right>=G.qs.length?"Gailurrean!":rnd(["Gora!","Aurrera!","Bikain!","Hori da!","Ez gelditu!","Ia hor!"])}</b><span>${G.right}/${G.qs.length} pauso</span></div>`;
+  document.body.appendChild(ov); SFX.up&&SFX.up();
+  requestAnimationFrame(()=>{const pt=zamPathPoint(G.right,true);const g=ov.querySelector(".climber");if(g)g.style.transform=`translate(${pt[0]}px,${pt[1]}px)`});
+  setTimeout(()=>{ov.classList.add("out");setTimeout(()=>{ov.remove();next()},250)},1100);
+}
+function zamPathPoint(k,big){const n=G.qs.length,W=big?320:300,H=big?200:70;const t=Math.min(k,n)/n;return [20+t*(W-40)+(k%2?8:-8)*(big?2:1),H-12-t*(H-28)]}
+/* sorgina: zure jatorrizko irudia (SVG), ez beste inongo pertsonaiarena */
+const witchSVG=()=>`<svg viewBox="0 0 200 220" class="witch" aria-hidden="true">
+  <ellipse cx="100" cy="212" rx="70" ry="8" fill="#000" opacity=".25"/>
+  <path d="M40 210 Q100 120 160 210Z" fill="#2b1d3a"/>
+  <path d="M55 205 L35 150 Q30 140 42 138 L70 190Z" fill="#2b1d3a"/>
+  <rect x="140" y="80" width="7" height="130" rx="3" fill="#7a5230" transform="rotate(12 143 145)"/>
+  <path d="M150 200 l-14 18 M154 201 l-4 20 M158 200 l8 18" stroke="#c9a14a" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="100" cy="110" r="32" fill="#8bc34a"/>
+  <path d="M100 112 q14 6 4 22 q-6 -8 -4 -22Z" fill="#6f9e37"/>
+  <circle cx="88" cy="104" r="5" fill="#fff"/><circle cx="112" cy="104" r="5" fill="#fff"/><circle cx="89" cy="105" r="2.5" fill="#111"/><circle cx="111" cy="105" r="2.5" fill="#111"/>
+  <path d="M84 96 l10 4 M116 96 l-10 4" stroke="#222" stroke-width="3" stroke-linecap="round"/>
+  <path d="M86 126 q14 8 28 0" stroke="#3a2a10" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <path d="M58 86 Q100 70 142 86 L136 92 Q100 82 64 92Z" fill="#1c1228"/>
+  <path d="M74 86 L104 14 Q110 8 112 20 L126 86Z" fill="#1c1228"/>
+  <path d="M77 78 Q100 70 123 78 L121 86 Q100 80 79 86Z" fill="#a33a3a"/>
+  <path d="M68 92 q-10 30 0 50 M132 92 q10 30 0 50" stroke="#555" stroke-width="7" fill="none" stroke-linecap="round"/>
+</svg>`;
+function zamFail(it){
+  S.zamFail=Array.from(new Set((S.zamFail||[]).concat(it.id))).slice(-400);
+  const d=new Date(); d.setHours(d.getHours()+1,0,0,0); S.zamLock=d.getTime(); S.zamTries=(S.zamTries||0)+1; save();
+  const reached=G.right, cur=G.qs[G.i]||it, ans=cur.kind?cur.eu.replace("___",cur.ans):`${cur.eu} = ${cur.es}`;
+  setTimeout(()=>{
+    stopQT(); try{cancelAnimationFrame(timerRAF)}catch(_){}
+    const ov=document.createElement("div"); ov.className="zwitch";
+    ov.innerHTML=`<div class="zw-in">${witchSVG()}
+      <div class="zw-say"><b>Kaixo, txikitxo!</b><span>Huts egin duzu. Itzuli Zamundiko bidearen behera eta hasi berriro hasieratik!</span></div>
+      <p class="sub" style="margin:0;color:#e9e3f5">Erantzun zuzena: <b style="color:#fff">${esc(ans||"")}</b></p>
+      <p class="sub" style="margin:0;color:#e9e3f5">${reached} pauso igo dituzu. Hutsegite hau ez da berriro aterako Zamundin.</p>
+      <p class="sub" style="margin:0;color:#e9e3f5">Sorginak ez dizu berriro uzten <b style="color:#fff">${zamLocked()}</b> arte.</p>
+      <button class="big" id="zwok" type="button">Bidearen behera itzuli</button></div>`;
+    document.body.appendChild(ov); SFX.bad&&SFX.bad(); buzz(300);
+    ov.querySelector("#zwok").onclick=()=>{ov.remove(); if(G){S.xp+=G.xp;save()} closeGame()};
+  },350);
+}
+function zamWin(){
+  S.zamTop=(S.zamTop||0)+1; S.xp+=G.xp+150; save(); confetti(160);
+  $("#layer").innerHTML=`<div class="game zgame"><div class="game-in" style="justify-content:center;text-align:center;gap:14px">
+    ${zamPath(G.qs.length,true)}
+    <h2 style="margin:0;font-family:var(--display);font-size:30px">Zamundira iritsi zara!</h2>
+    <p class="sub" style="margin:0">${G.qs.length} pauso hutsik egin gabe. Sorginak ezin izan zaitu geldiarazi. +${G.xp+150} XP</p>
+    <button class="big" id="zhome" type="button">Hasiera</button></div></div>`;
+  $("#zhome").onclick=closeGame;
+}
+function zamLockScreen(lk){
+  $("#layer").innerHTML=`<div class="game zgame"><div class="game-in" style="justify-content:center;text-align:center;gap:14px">
+    <div class="zw-in" style="background:none;box-shadow:none">${witchSVG()}<div class="zw-say"><b>Oraindik ez!</b><span>Zamundiko bidea itxita dago. Itzuli ${lk}etatik aurrera.</span></div></div>
+    <button class="big ghost" id="zback" type="button">Atzera</button></div></div>`;
+  $("#zback").onclick=()=>{$("#layer").innerHTML="";render()};
+}
+/* bideko argazkiak Wikimedia Commons-etik */
+function zamPhotos(){
+  if(!netOn()) return Promise.resolve([]);
+  return cached("bg","zamundi-bidea",async()=>{
+    const out=[];
+    for(const q of ['Zamundi','Alonsotegi mendia','Alonsotegi']){
+      const d=await jget(`${COMMONS}&generator=search&gsrnamespace=6&gsrlimit=20&gsrsearch=${encodeURIComponent(q+" filetype:bitmap")}&prop=imageinfo&iiprop=url|size&iiurlwidth=1280`);
+      Object.values((d.query&&d.query.pages)||{}).forEach(p=>{const ii=p.imageinfo&&p.imageinfo[0];if(ii&&ii.width>ii.height&&ii.thumburl&&!out.some(o=>o.src===ii.thumburl))out.push({src:ii.thumburl,page:ii.descriptionurl,t:p.title.replace(/^File:/,"").replace(/\.[a-z]+$/i,"")})});
+      if(out.length>=6) break;
+    }
+    return out.length?out.slice(0,10):null;
+  }).then(v=>v||[]);
+}
+function zamBg(){
+  const g=document.querySelector(".game"); if(!g||!G||!G.photos||!G.photos.length) return;
+  const ph=G.photos[Math.min(G.photos.length-1,Math.floor(G.right/G.qs.length*G.photos.length))];
+  g.classList.add("zgame"); g.style.setProperty("--zimg",`url("${ph.src}")`);
+  let c=g.querySelector(".zcred"); if(!c){c=document.createElement("a");c.className="zcred";c.target="_blank";c.rel="noopener";g.appendChild(c)} c.href=ph.page; c.textContent="Argazkia: Wikimedia Commons";
 }
 
 /* ---------- SAREKO LAGUNTZA: APIs públicas y gratuitas, sin registro ----------
