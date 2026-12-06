@@ -2339,9 +2339,9 @@ function txuri(mood="happy",cls=""){
 function greet(){const h=new Date().getHours();return h<12?"Egun on!":h<20?"Arratsalde on!":"Gabon!"}
 
 /* ---------- EGUNEKO EDUKIA: euskarazko artikulu publikoetatik ateratako hitz eta esamolde berriak ----------
-   Zeregin programatu batek egunero (7ak baino lehen) gmargut1975/hitzjokoa biltegiko edukia/eguneko.json eguneratzen du.
+   Zeregin programatu batek egunero (7ak baino lehen) gmargut1975/Hitzjokoa biltegiko edukia/eguneko.json eguneratzen du.
    Jokoak fitxategi hori kargatzen du, gordetzen du (sarerik gabe ere erabiltzeko) eta hitz berriak desblokeatzen ditu. */
-const FEED_URL="https://raw.githubusercontent.com/gmargut1975/hitzjokoa/main/edukia/eguneko.json";
+const FEED_URL="https://raw.githubusercontent.com/gmargut1975/Hitzjokoa/main/edukia/eguneko.json";
 let FEED=null;
 function feedMerge(f){
   if(!f||!Array.isArray(f.days)) return 0;
