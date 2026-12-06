@@ -266,7 +266,36 @@ body:not(.has-bg) #bgcred,body:has(#layer .game) #bgcred,body.has-player #bgcred
 .goal{transition:transform .15s}.goal:active{transform:scale(.98)}
 .goal.done .qgi{animation:pop .4s ease}
 .level,.panel,.renew,.newday{animation:rise .45s both}
-.feedcard{gap:8px}.feedwords{display:flex;flex-wrap:wrap;gap:6px}.feedwords .chip{min-height:32px;padding:0 12px;font-size:14px}
+.feedcard{gap:8px}
+.replay{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:6px 12px;text-align:left;width:100%;border:0;cursor:pointer;color:var(--ink);background:color-mix(in srgb,var(--lc) 14%,var(--surface));border-radius:20px;padding:14px 16px;box-shadow:0 5px 0 color-mix(in srgb,var(--lc) 60%,var(--line));animation:rise .45s both;transition:transform .12s;font:inherit}
+.replay:active{transform:translateY(3px)}.replay>svg{width:44px;height:44px;flex:none}
+.replay div{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}.replay small{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--lc)}
+.replay b{font-family:var(--display);font-size:19px}.replay span{font-size:13px;color:var(--muted)}
+.replay .rgo{flex:none;background:var(--lc);color:#fff;font-weight:800;font-size:14px;padding:9px 12px;border-radius:12px}
+@media (max-width:560px){.replay{grid-template-columns:44px 1fr}.replay .rgo{grid-column:2;justify-self:start}}
+@media (min-width:700px){.pg-home .replay{grid-column:1/-1}}.zflash{position:fixed;inset:0;z-index:90;pointer-events:none;background:#fff;animation:zflash .9s ease-out forwards}@keyframes zflash{0%{opacity:.9}10%{opacity:0}18%{opacity:.7}30%,100%{opacity:0}}
+.zhero{position:relative;overflow:hidden;background:linear-gradient(#1a1030,#5b2d6e);border-radius:24px;min-height:190px;color:#fff;cursor:pointer;box-shadow:0 6px 0 #2a1840,0 14px 30px rgba(60,20,90,.35);animation:rise .5s both,zglow 3s ease-in-out infinite;transition:transform .12s}
+.zhero:active{transform:translateY(3px) scale(.99)}.zhero:focus-visible{outline:3px solid #ffd166;outline-offset:3px}
+.zsky{position:absolute;inset:0;width:100%;height:100%}
+.zbody{position:relative;padding:18px 18px 16px;display:flex;flex-direction:column;gap:6px;max-width:62%;min-height:190px;justify-content:flex-end;background:linear-gradient(90deg,rgba(20,10,35,.75),transparent)}
+.zbody h2{margin:0;font-family:var(--display);font-size:28px;line-height:1.05;color:#fff;text-shadow:0 2px 0 #2a1840}
+.zbody p{margin:0;font-size:14px;line-height:1.35;color:#eadcf5}.zbody p b{color:#ffd166}
+.ztag{align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:#ffd166;color:#2a1840;padding:3px 9px;border-radius:99px}
+.zstats{display:flex;gap:12px;font-size:13px;color:#eadcf5}.zstats b{color:#fff}
+.zcta{align-self:flex-start;margin-top:4px;background:#ffd166;color:#2a1840;font-weight:800;font-size:16px;padding:10px 18px;border-radius:14px;box-shadow:0 4px 0 #c99a2e;font-variant-numeric:tabular-nums}
+.zhero.locked .zcta{background:rgba(255,255,255,.15);color:#fff;box-shadow:none}.zhero.locked .zsky{filter:saturate(.6) brightness(.85)}
+.zhw{position:absolute;width:74px;top:12px;right:-80px;animation:zfly 9s linear infinite;filter:drop-shadow(0 4px 6px rgba(0,0,0,.4))}
+.zhw svg,.zhw .witch{width:100%;height:auto;animation:none}
+.zhero.locked .zhw{animation:zhover 3s ease-in-out infinite!important;right:12px!important;top:auto!important;bottom:12px;width:64px}
+.zsky .star{animation:twinkle 2.6s ease-in-out infinite}.zsky .zme{animation:zpulse 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.zsky .flag{animation:zflag 1s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:left center}
+@keyframes zfly{0%{transform:translate(0,0) scaleX(-1)}50%{transform:translate(-260px,30px) scaleX(-1)}100%{transform:translate(-560px,-6px) scaleX(-1)}}
+@keyframes zhover{50%{transform:translateY(-8px) rotate(-4deg)}}
+@keyframes twinkle{50%{opacity:.25}}@keyframes zpulse{50%{transform:scale(1.35)}}@keyframes zflag{to{transform:scaleX(.7)}}
+@keyframes zglow{50%{box-shadow:0 6px 0 #2a1840,0 14px 38px rgba(140,60,200,.5)}}
+@media (min-width:700px){.pg-home .zhero{grid-column:1/-1}.zsky{left:auto;right:0;width:min(100%,620px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 30%);mask-image:linear-gradient(90deg,transparent,#000 30%)}.zbody{max-width:52%;background:none}.zhw{width:90px}}
+@media (prefers-reduced-motion:reduce){.zhero,.zhw,.zsky *{animation:none!important}}
+.feedwords{display:flex;flex-wrap:wrap;gap:6px}.feedwords .chip{min-height:32px;padding:0 12px;font-size:14px}
 .panel{background:var(--surface);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
 label{font-size:13px;font-weight:700;color:var(--muted);display:flex;flex-direction:column;gap:6px}
 .field{width:100%;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16px;font-weight:500}
@@ -619,6 +648,8 @@ function renderHome(){
   if(todayN) cats.splice(1,0,["today","Gaurkoak",todayN]);
   $("#app").innerHTML = topBar()+`
   ${(()=>{const n=dailyInfo(),st=S.streak||0;return `<section class="hello">${txuri(n.tot?"happy":"joy","bob")}<div class="bubble"><b>${greet()}</b><span>${n.tot?`Gaur ${n.nn} hitz berri, ${n.ne} esaera eta aditz-formak dituzu zain.`:"Gaurkoa eginda! Bihar eduki berria izango duzu."}${st>1?` ${st} egun jarraian!`:""}</span></div></section>`})()}
+  ${zamHero()}
+  ${replayCards()}
   ${(()=>{const p=lvlProgress();return `<section class="level">
     <div class="level-row"><strong class="mname" style="--lc:${MAILA_COL[S.lvl]}">${mendiIc(MAILA_COL[S.lvl])}${MAILA_NAMES[S.lvl]}</strong><span class="sub">${S.lvl<5?`${MAILA_NAMES[S.lvl+1].split(" ")[0]} mailarako: % ${p.pct}`:"Goreneko maila"}</span></div>
     <div class="bar"><i style="width:${S.lvl<5?p.pct:100}%;background:${MAILA_COL[S.lvl]}"></i></div>
@@ -659,7 +690,6 @@ function renderHome(){
       <div class="grams">${Object.entries(GRAM_NAMES).map(([k,v])=>`<button class="gbtn" data-gram="${k}">${v}</button>`).join("")}</div>
     </div>
     ${S.net!==false&&!netDead?`<button class="mode" data-mode="img" style="grid-column:1/-1;flex-direction:row;align-items:center;gap:14px;min-height:0"><span class="ic">${ic("img")}</span><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><b>Irudiak</b><span>Argazki bat ikusi eta hitza euskaraz idatzi. Aukeratutako gaiko 10 irudi. Internet behar du.</span></div></button>`:""}
-    ${(()=>{const lk=zamLocked();return `<button class="mode zam${lk?" locked":""}" data-mode="zamundi" style="grid-column:1/-1;flex-direction:row;align-items:center;gap:14px;min-height:0"><span class="ic zic">${zamIcon()}</span><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><b>Zamundi modua</b><span>${lk?`Sorginak ez dizu uzten: berriro ${lk}etatik aurrera.`:`Zailtasun gorena. ${ZAM_STEPS} pauso Alonsotegitik Zamundira, joko guztiak nahastuta. Huts bakarra eta… sorgina!`}</span>${S.zamTop?`<small style="color:var(--gold)">Zamundira ${S.zamTop} aldiz iritsia</small>`:""}</div></button>`})()}
     <button class="mode" data-mode="esaera" style="grid-column:1/-1"><span class="ic">${ic("quote")}</span><b>Esaerak</b><span>Osatu esaerak eta esamoldeak, eta ikasi zer esan nahi duten. Guztira ${esaerak().length}.</span></button>
   </section>`;
   $("#cats").querySelectorAll(".chip").forEach(b=>b.onclick=()=>{S.cat=b.dataset.cat;save();renderHome()});
@@ -671,6 +701,8 @@ function renderHome(){
   const rt=$("#resettime"); if(rt) rt.onclick=()=>{S.extraS=0;save();renderHome();toast("10 segundo galdera bakoitzeko")};
   $("#shrink").onchange=e=>{S.shrink=e.target.checked;save();toast(S.shrink?`Orain ${qSecs(0)} s hasieran, gutxienez 5 s`:"10 segundo galdera bakoitzeko")};
   document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>start(b.dataset.mode));
+  document.querySelectorAll("[data-replay]").forEach(b=>b.onclick=()=>intro("daily",()=>startReplay(+b.dataset.replay)));
+  {const z=document.querySelector(".zhero");if(z)z.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();start("zamundi")}}} zamHeroTick();
   const sel=$(`.chip[aria-pressed="true"]`); if(sel&&sel.parentElement){const pe=sel.parentElement;pe.scrollLeft=sel.offsetLeft-pe.offsetLeft-(pe.clientWidth-sel.offsetWidth)/2}
   renderHwd();
   document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const g=b.dataset.go;if(g.startsWith("gram:"))startGram(g.split(":")[1]);else start(g)});
@@ -856,6 +888,25 @@ function beep(notes,type="sine",vol=.12){
       g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d);t+=d*.8});
   }catch(e){}
 }
+/* Trumoia: zarata zuria + iragazki baxua, tximista-kraska eta burrunba luzea (fitxategirik gabe) */
+function flash(){const f=document.createElement("div");f.className="zflash";document.body.appendChild(f);setTimeout(()=>f.remove(),900)}
+function thunder(){
+  if(S.sound===false) return;
+  try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume();
+    const t=AC.currentTime, len=4.5, buf=AC.createBuffer(1,AC.sampleRate*len,AC.sampleRate), d=buf.getChannelData(0);
+    let last=0; for(let i=0;i<d.length;i++){const w=Math.random()*2-1; last=(last+.02*w)/1.02; d[i]=last*3.5}
+    const src=AC.createBufferSource(); src.buffer=buf;
+    const lp=AC.createBiquadFilter(); lp.type="lowpass"; lp.frequency.setValueAtTime(1800,t); lp.frequency.exponentialRampToValueAtTime(140,t+1.2);
+    const g=AC.createGain(); g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(1.1,t+.04); g.gain.exponentialRampToValueAtTime(.45,t+.5);
+    g.gain.setValueAtTime(.45,t+.9); g.gain.linearRampToValueAtTime(.75,t+1.3); g.gain.exponentialRampToValueAtTime(.0001,t+len);
+    src.connect(lp).connect(g).connect(AC.destination); src.start(t); src.stop(t+len);
+    /* kraska */
+    const cb=AC.createBuffer(1,AC.sampleRate*.25,AC.sampleRate), cd=cb.getChannelData(0); for(let i=0;i<cd.length;i++) cd[i]=(Math.random()*2-1)*Math.pow(1-i/cd.length,3);
+    const cs=AC.createBufferSource(); cs.buffer=cb; const hp=AC.createBiquadFilter(); hp.type="highpass"; hp.frequency.value=900; const cg=AC.createGain(); cg.gain.value=.5;
+    cs.connect(hp).connect(cg).connect(AC.destination); cs.start(t);
+    if(navigator.vibrate) navigator.vibrate([60,40,180]);
+  }catch(e){}
+}
 const SFX={
   ok:()=>beep([[660,.09],[990,.16]],"triangle"),
   bad:()=>beep([[180,.22]],"square",.06),
@@ -910,7 +961,7 @@ function dailyItems(){
 }
 function dailyRefill(){
   const used=new Set(G.qs.map(q=>q.id));
-  const nx=crescendo(words().filter(i=>(i.maila||1)===S.lvl&&status(i)==="new"&&!used.has(i.id)))[0];
+  const nx=crescendo(words().filter(i=>(i.maila||1)===(G.replay||S.lvl)&&status(i)==="new"&&!used.has(i.id)))[0];
   if(nx&&G.qs.length<DAILY_MAX+10){G.qs.push(nx);G.total=G.qs.length}
 }
 function startDaily(){
@@ -1490,7 +1541,7 @@ function missingText(p){
   if(!m.length) return "Dena prest! Hurrengo partidaren amaieran mailaz igoko zara.";
   return "Falta zaizu: "+(m.length>1?m.slice(0,-1).join(", ")+" eta "+m[m.length-1]:m[0])+".";
 }
-function checkLevelUp(){let up=false;while(S.lvl<5&&lvlProgress().done){S.lvl++;up=true}if(up){S.maxLvl=Math.max(S.maxLvl||1,S.lvl);S.diff=1;S.dmax[S.lvl]=Math.max(1,S.dmax[S.lvl]||1);ensureDaily();save();syncSettings()}return up}
+function checkLevelUp(){let up=false;while(S.lvl<5&&lvlProgress().done){S.lvlDone=S.lvlDone||{};S.lvlDone[S.lvl]=today();S.lvl++;up=true}if(up){S.maxLvl=Math.max(S.maxLvl||1,S.lvl);S.diff=1;S.dmax[S.lvl]=Math.max(1,S.dmax[S.lvl]||1);ensureDaily();save();syncSettings()}return up}
 /* Oinarrizkoa ez den maila batean hasi: aurreko mailak saltatzen dira, baina beti itzul zaitezke haietara */
 function askJump(l){
   const box=$("#jump"); if(!box) return;
@@ -1545,7 +1596,7 @@ function endGame(){
   const total=G.mode==="surv"?G.i+1:G.qs.length;
   let record=false, extra="";
   if(G.mode==="surv"){st.survRight=Math.max(st.survRight||0,G.right);if(G.xp>(S.survBest||0)){record=S.survBest>0;S.survBest=G.xp;if(!record)record=G.xp>0}}
-  if(G.mode==="daily"){S.daily=S.daily||{};const prev=S.daily[today()];if(!prev){S.daily[today()]={score:G.xp,right:G.right};st.daily=(st.daily||0)+1}else extra="Gaurko erronka egin duzu jada: txanda honek ez du emaitzan kontatzen."}
+  if(G.mode==="daily"&&!G.replay){S.daily=S.daily||{};const prev=S.daily[today()];if(!prev){S.daily[today()]={score:G.xp,right:G.right};st.daily=(st.daily||0)+1}else extra="Gaurko erronka egin duzu jada: txanda honek ez du emaitzan kontatzen."}
   if(!lost&&G.right===total&&total>=10) st.perfect=(st.perfect||0)+1;
   let goalNew="";
   if(GOAL_MODES.some(([m])=>m===G.mode)&&!lost&&(G.mode==="cards"||(total&&G.right/total>=.7))){const lp=LP();if(!lp.modes[G.mode]){lp.modes[G.mode]=today();goalNew=GOAL_MODES.find(x=>x[0]===G.mode)[1]}}
@@ -2194,20 +2245,27 @@ function intro(mode,go,which){
    · Huts egindakoak ez dira Zamundin errepikatzen (S.zamFail), baina zailtasuna ez da jaisten
    · Huts egin ondoren, ezin da berriro jolastu hurrengo ordura arte (S.zamLock)
    · Bideko argazkiak Wikimedia Commons-etik (lizentzia librea) */
-const ZAM_STEPS=15;
+const ZAM_STEPS=40;
 function zamLocked(){const t=S.zamLock||0;if(Date.now()>=t)return "";const d=new Date(t);return `${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`}
 const zamIcon=()=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 21 10 6l4 7 2-3 6 11Z" opacity=".35"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 3" d="M4 20c4-1 5-4 8-5s4-4 7-8"/><circle cx="19" cy="6.5" r="2" fill="currentColor"/></svg>`;
 function zamItems(){
   const lv=S.lvl, up=Math.min(5,lv+1), fail=new Set(S.zamFail||[]);
   const ok=i=>!fail.has(i.id);
   const W=words().concat(BANK.filter(b=>(b.maila||1)===up)).filter(i=>i.type==="word"&&((i.maila||1)===lv||(i.maila||1)===up)&&ok(i));
-  const E=esaerak().filter(i=>(i.maila||1)<=up&&ok(i));
-  const w1=shuffle(W.filter(i=>(i.maila||1)===lv)).slice(0,4), w2=shuffle(W.filter(i=>(i.maila||1)===up)).slice(0,3);
-  const es=shuffle(E).slice(0,3);
-  const gr=[]; const ids=new Set(); let g=0;
-  while(gr.length<5&&g++<300){const q=gramQ(gr.length%2?"decl":"conj",up,lv);if(!ids.has(q.id)&&!fail.has(q.id)){ids.add(q.id);gr.push(q)}}
-  /* ordena: errazetik zailera, mota guztiak tartekatuta */
-  const out=[w1[0],es[0],gr[0],w1[1],gr[1],w1[2],es[1],gr[2],w1[3],w2[0],gr[3],es[2],w2[1],gr[4],w2[2]].filter(Boolean);
+  let w1=shuffle(W.filter(i=>(i.maila||1)===lv)).sort((a,b)=>wScore(a)-wScore(b)), w2=shuffle(W.filter(i=>(i.maila||1)===up)).sort((a,b)=>wScore(a)-wScore(b));
+  if(up===lv){const h=Math.ceil(w1.length/2);w2=w1.slice(h);w1=w1.slice(0,h)}
+  const E=shuffle(esaerak().filter(i=>(i.maila||1)<=up&&ok(i))).sort((a,b)=>(a.maila||1)-(b.maila||1));
+  const ids=new Set(); const gram=(k,l,lo)=>{for(let g=0;g<60;g++){const q=gramQ(k,l,lo);if(!ids.has(q.id)&&!fail.has(q.id)){ids.add(q.id);return q}}return null};
+  /* 40 pauso: lehen erdia zure mailan, bigarrena hurrengoan; hitzak, esaerak, aditzak eta deklinabidea tartekatuta */
+  const half=Math.ceil(ZAM_STEPS/2), pat=["w","g","w","e","g","w","g","w","e","g"]; const out=[];
+  for(let k=0;k<ZAM_STEPS;k++){
+    const hard=k>=half, t=pat[k%pat.length]; let it=null;
+    if(t==="w") it=(hard?w2.shift():w1.shift())||w2.shift()||w1.shift();
+    else if(t==="e") it=E.shift();
+    else it=gram(k%4<2?"conj":"decl",hard?up:lv,hard?lv:Math.max(1,lv-1));
+    if(!it) it=(hard?w2.shift():w1.shift())||w1.shift()||w2.shift()||gram("conj",up,lv);
+    if(it&&!out.some(o=>o.id===it.id)) out.push(it);
+  }
   return out.slice(0,ZAM_STEPS);
 }
 function startZam(){
@@ -2272,11 +2330,11 @@ const witchSVG=()=>`<svg viewBox="0 0 200 220" class="witch" aria-hidden="true">
 </svg>`;
 function zamFail(it){
   S.zamFail=Array.from(new Set((S.zamFail||[]).concat(it.id))).slice(-400);
-  const d=new Date(); d.setHours(d.getHours()+1,0,0,0); S.zamLock=d.getTime(); S.zamTries=(S.zamTries||0)+1; save();
+  const d=new Date(); d.setHours(d.getHours()+1,0,0,0); S.zamLock=d.getTime(); S.zamTries=(S.zamTries||0)+1; S.zamBest=Math.max(S.zamBest||0,G.right); save();
   const reached=G.right, cur=G.qs[G.i]||it, ans=cur.kind?cur.eu.replace("___",cur.ans):`${cur.eu} = ${cur.es}`;
   setTimeout(()=>{
     stopQT(); try{cancelAnimationFrame(timerRAF)}catch(_){}
-    const ov=document.createElement("div"); ov.className="zwitch";
+    const ov=document.createElement("div"); ov.className="zwitch"; thunder(); flash();
     ov.innerHTML=`<div class="zw-in">${witchSVG()}
       <div class="zw-say"><b>Kaixo, txikitxo!</b><span>Huts egin duzu. Itzuli Zamundiko bidearen behera eta hasi berriro hasieratik!</span></div>
       <p class="sub" style="margin:0;color:#e9e3f5">Erantzun zuzena: <b style="color:#fff">${esc(ans||"")}</b></p>
@@ -2288,7 +2346,7 @@ function zamFail(it){
   },350);
 }
 function zamWin(){
-  S.zamTop=(S.zamTop||0)+1; S.xp+=G.xp+150; save(); confetti(160);
+  S.zamTop=(S.zamTop||0)+1; S.zamBest=ZAM_STEPS; S.xp+=G.xp+150; save(); confetti(160);
   $("#layer").innerHTML=`<div class="game zgame"><div class="game-in" style="justify-content:center;text-align:center;gap:14px">
     ${zamPath(G.qs.length,true)}
     <h2 style="margin:0;font-family:var(--display);font-size:30px">Zamundira iritsi zara!</h2>
@@ -2298,7 +2356,7 @@ function zamWin(){
 }
 function zamLockScreen(lk){
   $("#layer").innerHTML=`<div class="game zgame"><div class="game-in" style="justify-content:center;text-align:center;gap:14px">
-    <div class="zw-in" style="background:none;box-shadow:none">${witchSVG()}<div class="zw-say"><b>Oraindik ez!</b><span>Zamundiko bidea itxita dago. Itzuli ${lk}etatik aurrera.</span></div></div>
+    <div class="zw-in" style="background:none;box-shadow:none">${(thunder(),flash(),"")}${witchSVG()}<div class="zw-say"><b>Oraindik ez!</b><span>Zamundiko bidea itxita dago. Itzuli ${lk}etatik aurrera.</span></div></div>
     <button class="big ghost" id="zback" type="button">Atzera</button></div></div>`;
   $("#zback").onclick=()=>{$("#layer").innerHTML="";render()};
 }
@@ -2322,6 +2380,77 @@ function zamBg(){
   let c=g.querySelector(".zcred"); if(!c){c=document.createElement("a");c.className="zcred";c.target="_blank";c.rel="noopener";g.appendChild(c)} c.href=ph.page; c.textContent="Argazkia: Wikimedia Commons";
 }
 
+
+
+/* ---------- OSATUTAKO MAILAK BERRIRO: hurrengo egunetik aurrera, egunean behin, eduki berriarekin ---------- */
+const REPLAY_MAX=35;
+if(!S.lvlDone){S.lvlDone={};for(let l=1;l<(S.lvl||1);l++)S.lvlDone[l]="2000-01-01"}
+function replayOpen(){return Object.keys(S.lvlDone||{}).map(Number).filter(l=>l<S.lvl&&S.lvlDone[l]<today()&&(S.replayDay||{})[l]!==today()).sort((a,b)=>b-a)}
+function replayItems(L,dry){
+  const known=new Set(words().map(w=>w.id)), used=new Set(Object.values(S.unl||{}).flat());
+  /* hitz berriak: oraindik ikusi gabeak; behar izanez gero, mailako bankutik desblokeatzen dira */
+  let fresh=words().filter(i=>(i.maila||1)===L&&status(i)==="new");
+  const extra=BANK.filter(b=>(b.maila||1)===L&&!used.has(b.id)&&!known.has(b.id));
+  const need=Math.max(0,18-fresh.length), add=extra.slice(0,need);
+  if(!dry&&add.length){S.unl[`${today()}#r${L}`]=add.map(b=>b.id);ensureDaily()}
+  fresh=crescendo(fresh.concat(dry?[]:add.map(b=>({...b,day:today()})))).slice(0,18);
+  const nNew=dry?Math.min(18,fresh.length+add.length):fresh.length;
+  const fails=crescendo(words().filter(i=>!i.mine&&(i.maila||1)===L&&status(i)==="fail")).slice(0,6);
+  const esa=shuffle(esaerak().filter(i=>(i.maila||1)===L&&status(i)!=="ok")).slice(0,5);
+  if(dry) return {nn:nNew,nf:fails.length,ne:esa.length};
+  const gr=[],ids=new Set();for(let g=0;gr.length<6&&g<200;g++){const q=gramQ(gr.length%2?"decl":"conj",L,Math.max(1,L-1));if(!ids.has(q.id)){ids.add(q.id);gr.push(q)}}
+  const out=[];let f=0,e=0,gi=0;
+  fresh.forEach((w,k)=>{out.push(w);if(k%3===1&&f<fails.length)out.push(fails[f++]);if(k%4===2&&e<esa.length)out.push(esa[e++]);if(k%3===2&&gi<gr.length)out.push(gr[gi++])});
+  while(f<fails.length)out.push(fails[f++]);while(e<esa.length)out.push(esa[e++]);while(gi<gr.length)out.push(gr[gi++]);
+  return out.slice(0,REPLAY_MAX);
+}
+function startReplay(L){
+  const qs=replayItems(L);
+  if(!qs.length){toast("Maila honetan ez dago eduki berririk gaur.");return}
+  S.replayDay=S.replayDay||{};S.replayDay[L]=today();
+  G={mode:"daily",replay:L,list:words().filter(i=>(i.maila||1)<=L),esList:esaerak(),qs,total:qs.length,i:0,hearts:3,maxH:3,combo:0,xp:0,right:0,missed:[],dirs:{}};
+  qs.forEach(q=>G.dirs[q.id]=Math.random()<.5);
+  touchStreak(); save(); renderGame();
+}
+function replayCards(){
+  return replayOpen().slice(0,2).map(L=>{const n=replayItems(L,true);if(!n.nn&&!n.ne&&!n.nf)return "";
+    return `<button type="button" class="replay" data-replay="${L}" style="--lc:${MAILA_COL[L]}">${mendiIc(MAILA_COL[L])}
+      <div><small>Osatutako maila · berriro</small><b>${MAILA_NAMES[L]}</b><span>${n.nn} hitz berri, ${n.ne} esaera${n.nf?`, ${n.nf} huts egindako`:""} eta 6 aditz-forma edo deklinabide. Gaurko txanda.</span></div>
+      <span class="rgo">Igo berriro ›</span></button>`}).join("");
+}
+
+/* ---------- ZAMUNDI: hasierako banner nabarmena ---------- */
+function zamHero(){
+  const lk=zamLocked(), best=S.zamBest||0, top=S.zamTop||0, N=ZAM_STEPS;
+  const pts=[...Array(N+1)].map((_,k)=>{const t=k/N;return [20+t*300+Math.sin(t*9)*18, 150-t*118+Math.cos(t*7)*8]});
+  const path="M"+pts.map(p=>p.map(v=>v.toFixed(1)).join(" ")).join(" L");
+  const me=pts[Math.min(best,N)];
+  return `<section class="zhero${lk?" locked":""}" data-mode="zamundi" role="button" tabindex="0" aria-label="Zamundi modua">
+    <svg class="zsky" viewBox="0 0 340 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs><linearGradient id="zg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1030"/><stop offset="1" stop-color="#5b2d6e"/></linearGradient></defs>
+      <rect width="340" height="170" fill="url(#zg)"/>
+      ${[...Array(18)].map((_,k)=>`<circle class="star" style="animation-delay:${(k*.37%3).toFixed(2)}s" cx="${(k*53%330)+5}" cy="${(k*29%70)+6}" r="${k%3?1:1.6}" fill="#fff"/>`).join("")}
+      <circle cx="290" cy="34" r="16" fill="#ffe9a8"/><circle cx="297" cy="29" r="14" fill="#2a1840" opacity=".9"/>
+      <path d="M0 170 L0 120 L60 92 L110 118 L170 70 L215 98 L265 40 L300 66 L340 50 L340 170Z" fill="#2a1a3d"/>
+      <path d="M0 170 L0 140 L80 118 L150 138 L230 110 L340 128 L340 170Z" fill="#1c1129"/>
+      <path d="${path}" fill="none" stroke="#ffd166" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round" opacity=".85"/>
+      ${best?`<path d="M${pts.slice(0,best+1).map(p=>p.map(v=>v.toFixed(1)).join(" ")).join(" L")}" fill="none" stroke="#ffd166" stroke-width="3.5" stroke-linecap="round"/>`:""}
+      <g transform="translate(${pts[N][0].toFixed(1)} ${pts[N][1].toFixed(1)})"><path d="M0 0 V-18" stroke="#fff" stroke-width="2"/><path class="flag" d="M0 -18 L14 -13 L0 -8Z" fill="#e2557a"/></g>
+      <circle cx="${me[0].toFixed(1)}" cy="${me[1].toFixed(1)}" r="6" fill="#ffd166" stroke="#fff" stroke-width="2" class="zme"/>
+    </svg>
+    <div class="zhw" aria-hidden="true">${witchSVG()}</div>
+    <div class="zbody">
+      <small class="ztag">${lk?"🔒 Itxita":"Erronka gorena"}</small>
+      <h2>Zamundi modua</h2>
+      <p>${lk?`Sorginak bidea itxi dizu. Berriro saiatu ahal izango zara <b>${lk}</b>etan.`:`${N} pauso Alonsotegitik Zamundira. Joko guztiak nahastuta, huts bakarra eta… sorgina!`}</p>
+      <div class="zstats"><span>Errekorra <b>${best}/${N}</b></span>${top?`<span>Gailurrera <b>${top}×</b></span>`:""}</div>
+      <span class="zcta">${lk?`<span id="zcount">${zamLeft()}</span>`:"Igo Zamundira ›"}</span>
+    </div>
+  </section>`;
+}
+function zamLeft(){const ms=Math.max(0,(S.zamLock||0)-Date.now());const m=Math.floor(ms/6e4),sec=Math.floor(ms/1e3)%60;return `${m}:${String(sec).padStart(2,"0")}`}
+let zamTick=null;
+function zamHeroTick(){clearInterval(zamTick);if(!zamLocked())return;zamTick=setInterval(()=>{const el=document.getElementById("zcount");if(!el){clearInterval(zamTick);return}if(!zamLocked()){clearInterval(zamTick);if(!G&&tab==="home")renderHome();return}el.textContent=zamLeft()},1000)}
 /* ---------- TXURI: jokoaren maskota (ardi latxa, irudi originala) ---------- */
 function txuri(mood="happy",cls=""){
   const eyes=mood==="sad"?`<path d="M41 47q4 3 8 0M59 47q4 3 8 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>`:mood==="joy"?`<path d="M41 48q4-5 8 0M59 48q4-5 8 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>`:`<circle cx="45" cy="47" r="3.6" fill="#fff"/><circle cx="63" cy="47" r="3.6" fill="#fff"/><circle cx="46" cy="47" r="1.6" fill="#222"/><circle cx="64" cy="47" r="1.6" fill="#222"/>`;
