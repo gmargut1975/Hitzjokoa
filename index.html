@@ -890,30 +890,57 @@ function beep(notes,type="sine",vol=.12){
   }catch(e){}
 }
 /* Trumoia: zarata zuria + iragazki baxua, tximista-kraska eta burrunba luzea (fitxategirik gabe) */
-/* Sorgin-barrea: «ha-ha-ha» sintetizatua (bi formante, bibratoa eta tonu jaitsiera), fitxategirik gabe */
+/* Sorgin-barrea: «mua-ja-ja-ja… JA-JA-JAAA!» sintetizatua. Ahots-iturria (zerra-uhina + zarata zakarra),
+   bokalen formanteak (i → a), bibrato urduria eta silabak gero eta azkarrago, fitxategirik gabe */
 function cackle(ctx){
   if(S.sound===false&&!ctx) return;
-  try{if(!ctx){AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume()}
-    const AC_=ctx||AC; const AC2=AC_;
-    const t0=AC2.currentTime+.05, out=AC2.createGain(); out.gain.value=1.4;
-    const comp=AC2.createDynamicsCompressor(); out.connect(comp).connect(AC2.destination);
-    const f1=AC2.createBiquadFilter(),f2=AC2.createBiquadFilter(); f1.type=f2.type="bandpass"; f1.Q.value=6; f2.Q.value=8;
-    f1.frequency.value=850; f2.frequency.value=1250;
-    f1.connect(out); f2.connect(out);
-    const N=9;
-    for(let k=0;k<N;k++){
-      const st=t0+k*.17, dur=.12, p=980-k*45+(k%2?40:0);
-      const o=AC2.createOscillator(); o.type="sawtooth";
-      o.frequency.setValueAtTime(p*1.08,st); o.frequency.exponentialRampToValueAtTime(p*.82,st+dur);
-      const vib=AC2.createOscillator(),vg=AC2.createGain(); vib.frequency.value=28; vg.gain.value=p*.035; vib.connect(vg).connect(o.frequency);
-      const g=AC2.createGain(); g.gain.setValueAtTime(.0001,st); g.gain.exponentialRampToValueAtTime(1-k/(N*1.6),st+.015); g.gain.exponentialRampToValueAtTime(.0001,st+dur);
-      /* «h» hasierako arnasa */
-      const nb=AC2.createBuffer(1,AC2.sampleRate*.04,AC2.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=(Math.random()*2-1)*(1-i/nd.length)*.5;
-      const ns=AC2.createBufferSource(); ns.buffer=nb; const ng=AC2.createGain(); ng.gain.value=.35*(1-k/N*.5);
-      ns.connect(ng).connect(f2); ns.start(st-.03);
-      o.connect(g); g.connect(f1); g.connect(f2);
-      o.start(st); vib.start(st); o.stop(st+dur+.02); vib.stop(st+dur+.02);
-    }
+  try{
+    if(!ctx){AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume()}
+    const A=ctx||AC, t0=A.currentTime+.05;
+    const out=A.createGain(); out.gain.value=1.6; const comp=A.createDynamicsCompressor(); out.connect(comp).connect(A.destination);
+    /* ahots-iturria: zerra-uhina + karratua (sudurkaria) + zarata (zakarra) */
+    const o1=A.createOscillator(); o1.type="sawtooth"; const o2=A.createOscillator(); o2.type="square";
+    const g2=A.createGain(); g2.gain.value=.35; o2.connect(g2);
+    const vib=A.createOscillator(), vg=A.createGain(); vib.frequency.value=7.5; vg.gain.value=60; vib.connect(vg); vg.connect(o1.frequency); vg.connect(o2.frequency);
+    const nb=A.createBuffer(1,A.sampleRate*6,A.sampleRate), nd=nb.getChannelData(0); for(let k=0;k<nd.length;k++) nd[k]=Math.random()*2-1;
+    const ns=A.createBufferSource(); ns.buffer=nb; const ngain=A.createGain(); ngain.gain.value=.22; ns.connect(ngain);
+    const src=A.createGain(); o1.connect(src); g2.connect(src); ngain.connect(src);
+    /* zakartasuna: anplitudea zaratarekin modulatuta */
+    const shp=A.createWaveShaper(); const cv=new Float32Array(1024); for(let k=0;k<1024;k++){const x=k/511.5-1;cv[k]=Math.tanh(x*2.2)} shp.curve=cv;
+    const env=A.createGain(); env.gain.value=0; src.connect(shp).connect(env);
+    /* formanteak */
+    const F=[A.createBiquadFilter(),A.createBiquadFilter(),A.createBiquadFilter()]; const FG=[1,.7,.45];
+    F.forEach((f,k)=>{f.type="bandpass";f.Q.value=[7,10,12][k];const g=A.createGain();g.gain.value=FG[k]*3;env.connect(f);f.connect(g).connect(out)});
+    const vowel=(t,v)=>{const fr=v==="i"?[330,2400,3100]:v==="e"?[480,2000,2800]:[850,1300,2700];F.forEach((f,k)=>f.frequency.setTargetAtTime(fr[k],t,.02))};
+    const P=(t,f)=>{o1.frequency.setValueAtTime(f,t);o2.frequency.setValueAtTime(f*1.003,t)};
+    const R=(t,f)=>{o1.frequency.exponentialRampToValueAtTime(f,t);o2.frequency.exponentialRampToValueAtTime(f*1.003,t)};
+    /* «Mua-ja-ja-ja-ja… JA-JA-JA-JAAA!»: ja silaba asko, ahots baxu eta gaiztoa */
+    const jota=A.createBiquadFilter(); jota.type="bandpass"; jota.frequency.value=1700; jota.Q.value=1.2;
+    const jg=A.createGain(); jg.gain.value=0; ns.connect(jota).connect(jg).connect(out);
+    const J=(t,amp)=>{jg.gain.setValueAtTime(0,t-.045);jg.gain.linearRampToValueAtTime(amp,t-.03);jg.gain.linearRampToValueAtTime(0,t+.005)};
+    let t=t0+.06;
+    /* «Muaaa…» sarrera */
+    F.forEach((f,k)=>f.frequency.setValueAtTime([300,800,2400][k],t)); vowel(t+.12,"a"); P(t,380); R(t+.35,520);
+    env.gain.setValueAtTime(0,t); env.gain.linearRampToValueAtTime(.8,t+.08); env.gain.linearRampToValueAtTime(0,t+.38);
+    vg.gain.setValueAtTime(25,t);
+    t+=.5;
+    /* lehen erronda: ja-ja-ja… gora eta gero eta azkarrago */
+    const run=(n,start,from,to,step0,step1,amp)=>{let tt=start;for(let k=0;k<n;k++){const r=k/(n-1),step=step0+(step1-step0)*r,dur=step*.6,f=(from+(to-from)*r)*(k%2?.95:1.05);
+      J(tt,.9*amp); vowel(tt,"a"); P(tt,f*1.1); R(tt+dur,f*.78);
+      env.gain.setValueAtTime(0,tt); env.gain.linearRampToValueAtTime(amp,tt+.015); env.gain.exponentialRampToValueAtTime(.02,tt+dur); env.gain.setValueAtTime(0,tt+dur+.005);
+      tt+=step} return tt};
+    vg.gain.setValueAtTime(40,t);
+    t=run(8,t,420,620,.2,.16,.85);
+    t+=.12;
+    /* bigarren erronda: altuagoa, azkarragoa, maltzurragoa */
+    vg.gain.setValueAtTime(70,t);
+    t=run(14,t,760,560,.15,.1,1);
+    /* amaierako «JAAAAA…» luze eta beherantz */
+    t+=.04; J(t,1); vowel(t,"a"); P(t,640); R(t+.15,700); R(t+.9,300);
+    env.gain.setValueAtTime(0,t); env.gain.linearRampToValueAtTime(1,t+.03); env.gain.setValueAtTime(.9,t+.5); env.gain.linearRampToValueAtTime(0,t+.95);
+    vg.gain.setValueAtTime(110,t);
+    t+=.35;
+    const end=t+.6; [o1,o2,vib,ns].forEach(n=>{n.start(t0);n.stop(end)});
   }catch(e){}
 }
 function flash(){const f=document.createElement("div");f.className="zflash";document.body.appendChild(f);setTimeout(()=>f.remove(),900)}
