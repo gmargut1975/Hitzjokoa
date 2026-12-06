@@ -1,0 +1,150 @@
+{
+ "version": 1,
+ "updated": "2026-12-06",
+ "days": [
+  {
+   "date": "2026-12-06",
+   "sources": [
+    {
+     "site": "Berria",
+     "title": "Ampo: fakturazio aurreikuspenak",
+     "url": "https://www.berria.eus/ekonomia/ampok-350-milioi-euro-fakturatzea-aurreikusten-du-aurten-iaz-baino-25-gehiago_2167651_102.html"
+    },
+    {
+     "site": "Berria",
+     "title": "Bertsolari Txapelketako finala",
+     "url": "https://www.berria.eus/kultura/euskal-herriko-bertsolari-txapelketa/orain-lau-urteko-argazki-bera-izango-da-euskal-herriko-bertsolari-txapelketako-finalean_2167691_102.html"
+    }
+   ],
+   "words": [
+    {
+     "eu": "kooperatiba",
+     "es": "la cooperativa",
+     "cat": "Ekonomia",
+     "maila": 2,
+     "ex": "Kooperatiba honetan langileak dira jabeak."
+    },
+    {
+     "eu": "salmenta",
+     "es": "la venta",
+     "cat": "Ekonomia",
+     "maila": 2,
+     "ex": "Aurten salmentak hazi egin dira."
+    },
+    {
+     "eu": "fakturatu",
+     "es": "facturar",
+     "cat": "Ekonomia",
+     "maila": 3,
+     "ex": "Enpresak iaz baino gehiago fakturatu du."
+    },
+    {
+     "eu": "berrikuntza",
+     "es": "la innovación",
+     "cat": "Ekonomia",
+     "maila": 3,
+     "ex": "Berrikuntzarik gabe ez dago etorkizunik."
+    },
+    {
+     "eu": "ziurgabetasuna",
+     "es": "la incertidumbre",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Ziurgabetasun handia dago lanean."
+    },
+    {
+     "eu": "merkatua",
+     "es": "el mercado",
+     "cat": "Ekonomia",
+     "maila": 2,
+     "ex": "Larunbatero merkatura joaten naiz."
+    },
+    {
+     "eu": "lehiatu",
+     "es": "competir",
+     "cat": "Ekonomia",
+     "maila": 3,
+     "ex": "Talde txikiak handiekin lehiatu behar du."
+    },
+    {
+     "eu": "nazioartea",
+     "es": "el ámbito internacional",
+     "cat": "Gizartea",
+     "maila": 3,
+     "ex": "Nazioartean ere ezaguna da."
+    },
+    {
+     "eu": "ekoiztu",
+     "es": "producir",
+     "cat": "Ekonomia",
+     "maila": 3,
+     "ex": "Herri honetan gazta ekoizten dute."
+    },
+    {
+     "eu": "trantsizio energetikoa",
+     "es": "la transición energética",
+     "cat": "Ingurumena",
+     "maila": 4,
+     "ex": "Trantsizio energetikoa denon ardura da."
+    },
+    {
+     "eu": "txapelketa",
+     "es": "el campeonato",
+     "cat": "Kultura",
+     "maila": 2,
+     "ex": "Txapelketa igandean amaituko da."
+    },
+    {
+     "eu": "finalaurrekoa",
+     "es": "la semifinal",
+     "cat": "Kultura",
+     "maila": 3,
+     "ex": "Finalaurrekoan sei bertsolari ariko dira."
+    },
+    {
+     "eu": "oholtza",
+     "es": "el escenario",
+     "cat": "Kultura",
+     "maila": 3,
+     "ex": "Oholtzara igo eta abesten hasi zen."
+    },
+    {
+     "eu": "sailkatu",
+     "es": "clasificarse",
+     "cat": "Kultura",
+     "maila": 3,
+     "ex": "Gure taldea finalerako sailkatu da."
+    },
+    {
+     "eu": "nagusitu",
+     "es": "imponerse",
+     "cat": "Kultura",
+     "maila": 4,
+     "ex": "Azkenean bisitariak nagusitu ziren."
+    },
+    {
+     "eu": "saioa",
+     "es": "la sesión",
+     "cat": "Kultura",
+     "maila": 2,
+     "ex": "Gaurko saioa luzea izan da."
+    },
+    {
+     "eu": "ariketa",
+     "es": "el ejercicio",
+     "cat": "Ikasketak",
+     "maila": 2,
+     "ex": "Egin etxeko ariketa guztiak."
+    }
+   ],
+   "esaerak": [
+    {
+     "eu": "Buruz buru",
+     "es": "Cara a cara",
+     "gap": "buru",
+     "maila": 3
+    }
+   ]
+  }
+ ]
+}

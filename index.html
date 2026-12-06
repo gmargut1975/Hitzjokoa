@@ -242,6 +242,31 @@ body:not(.has-bg) #bgcred,body:has(#layer .game) #bgcred,body.has-player #bgcred
 .zw-say b{font-size:20px;font-family:var(--display)}
 @keyframes wfly{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-10px) rotate(3deg)}}
 @keyframes zin{from{opacity:0}to{opacity:1}}
+/* --- itxura alaiagoa --- */
+.hello{display:flex;align-items:flex-end;gap:10px;animation:rise .5s both}
+.hello .txuri{width:84px;flex:none}
+.bubble{position:relative;flex:1;background:var(--surface);border-radius:20px 20px 20px 6px;padding:12px 14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:2px}
+.bubble b{font-family:var(--display);font-size:20px}.bubble span{font-size:14px;color:var(--muted)}
+.txuri.bob{animation:bob 2.4s ease-in-out infinite}
+.sheet{position:relative}.txuri.fbm{position:absolute;right:12px;top:-34px;width:62px}.txuri.joy.fbm{animation:hop .6s ease 2}.txuri.sad.fbm{animation:droop .8s ease}
+.txuri.dance{width:90px;display:block;margin:0 auto 4px;animation:hop .5s ease infinite alternate}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-2deg)}}
+@keyframes hop{30%{transform:translateY(-14px) rotate(-6deg)}60%{transform:translateY(0) rotate(4deg)}}
+@keyframes droop{40%{transform:translateY(6px) rotate(6deg)}}
+@keyframes rise{from{transform:translateY(18px);opacity:0}}
+.modes>*{animation:rise .45s both}
+.modes>*:nth-child(1){animation-delay:.03s}.modes>*:nth-child(2){animation-delay:.08s}.modes>*:nth-child(3){animation-delay:.13s}.modes>*:nth-child(4){animation-delay:.18s}.modes>*:nth-child(5){animation-delay:.23s}.modes>*:nth-child(6){animation-delay:.28s}.modes>*:nth-child(7){animation-delay:.33s}.modes>*:nth-child(8){animation-delay:.38s}.modes>*:nth-child(9){animation-delay:.43s}
+.mode{--mc:var(--accent);background:color-mix(in srgb,var(--mc) 16%,var(--surface));box-shadow:0 5px 0 color-mix(in srgb,var(--mc) 55%,var(--line));transition:transform .12s,box-shadow .12s}
+.mode:active,.mode button:active{transform:translateY(3px) scale(.985)}
+.mode .ic{background:var(--mc);color:#fff;transition:transform .3s}.mode:hover .ic{transform:rotate(-8deg) scale(1.08)}
+.mode[data-mode="daily"]{--mc:#e0a100}.mode[data-mode="quiz"]{--mc:#f2a516}.mode[data-mode="cards"]{--mc:#e2557a}.mode[data-mode="esaera"]{--mc:#ef7d32}.mode[data-mode="img"]{--mc:#2fa36b}
+.mode:has([data-mode="write"]){--mc:#1f9bb5}.mode.gram-card{--mc:#6c5ce7}
+.opt.ok{animation:pop .35s ease}
+@keyframes pop{40%{transform:scale(1.06)}}
+.goal{transition:transform .15s}.goal:active{transform:scale(.98)}
+.goal.done .qgi{animation:pop .4s ease}
+.level,.panel,.renew,.newday{animation:rise .45s both}
+.feedcard{gap:8px}.feedwords{display:flex;flex-wrap:wrap;gap:6px}.feedwords .chip{min-height:32px;padding:0 12px;font-size:14px}
 .panel{background:var(--surface);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
 label{font-size:13px;font-weight:700;color:var(--muted);display:flex;flex-direction:column;gap:6px}
 .field{width:100%;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16px;font-weight:500}
@@ -446,7 +471,42 @@ const BASE_ESAERAK = [
   ["Buruz ikasi","Aprender de memoria.","Buruz"],
   ["Aho batez","Por unanimidad (todos de acuerdo).","batez"],
   ["Hobe da eskuko txoria, airean dauden bi baino","Más vale pájaro en mano que ciento volando.","txoria"],
-  ["Urrutiko intxaurrak hamalau, hurbildu eta lau","De lejos todo parece mejor de lo que es (las nueces de lejos son catorce y, al acercarte, cuatro).","intxaurrak"]
+  ["Urrutiko intxaurrak hamalau, hurbildu eta lau","De lejos todo parece mejor de lo que es (las nueces de lejos son catorce y, al acercarte, cuatro).","intxaurrak"],
+  ["Etxean otso, kalean uso", "Lobo en casa, paloma en la calle (bravo en casa, manso fuera).", "uso"],
+  ["Mihiak ez du hezurrik", "La lengua no tiene hueso (se habla demasiado a la ligera).", "hezurrik"],
+  ["Poliki-poliki urrutira", "Despacio se llega lejos.", "urrutira"],
+  ["Zahar hitza, zuhur hitza", "Palabra de anciano, palabra sabia.", "zuhur"],
+  ["Arrain handiak txikia jaten du", "El pez grande se come al chico.", "txikia"],
+  ["Egia esan eta adiskidea galdu", "Di la verdad y perderás al amigo.", "adiskidea"],
+  ["Hobe da ezagun txarra, ezagutu gabeko ona baino", "Más vale malo conocido que bueno por conocer.", "txarra"],
+  ["Denbora urrea da", "El tiempo es oro.", "urrea"],
+  ["Distira egiten duen guztia ez da urrea", "No es oro todo lo que reluce.", "Distira"],
+  ["Hitz eta pitz", "En un abrir y cerrar de ojos.", "pitz"],
+  ["Buru-belarri", "En cuerpo y alma, con total dedicación.", "belarri"],
+  ["Bat-batean", "De repente.", "batean"],
+  ["Ziztu bizian", "A toda velocidad.", "bizian"],
+  ["Eskutik eskura", "De mano en mano.", "eskura"],
+  ["Begi-bistan", "A la vista, evidente.", "bistan"],
+  ["Ahoz aho", "De boca en boca.", "Ahoz"],
+  ["Hankaz gora", "Patas arriba.", "Hankaz"],
+  ["Burua galdu", "Perder la cabeza.", "Burua"],
+  ["Adarra jo", "Tomar el pelo.", "Adarra"],
+  ["Muturra sartu", "Meter las narices.", "Muturra"],
+  ["Bere onetik atera", "Sacar de quicio.", "onetik"],
+  ["Nahi eta nahi ez", "Quieras o no, a la fuerza.", "eta"],
+  ["Ahal den neurrian", "En la medida de lo posible.", "neurrian"],
+  ["Gauza bat esan eta beste bat egin", "Decir una cosa y hacer otra.", "beste"],
+  ["Zorionak eta urte askotarako", "Felicidades y por muchos años.", "askotarako"],
+  ["On egin!", "¡Buen provecho!", "On"],
+  ["Ondo ibili!", "¡Que te vaya bien!", "ibili"],
+  ["Ez horregatik", "De nada.", "horregatik"],
+  ["Lasai hartu", "Tómatelo con calma.", "Lasai"],
+  ["Zer moduz?", "¿Qué tal?", "moduz"],
+  ["Gero arte", "Hasta luego.", "arte"],
+  ["Mila esker", "Mil gracias.", "esker"],
+  ["Beste behin", "Otra vez.", "behin"],
+  ["Ez dago presarik", "No hay prisa.", "presarik"],
+  ["Behin batean", "Érase una vez.", "Behin"]
 ];
 /* Mailak: Euskal Herriko mendiak, garaieraren arabera (1=Jaizkibel … 5=Auñamendi) */
 const MAILA_NAMES=["","Jaizkibel · 547 m","Larrun · 905 m","Anboto · 1.331 m","Aizkorri · 1.551 m","Auñamendi · 2.507 m"];
@@ -460,7 +520,7 @@ const LVL={};
  [4,"errukia ezinegona irrika garatu baieztatu ukatu onartu saihestu iradoki nabarmendu harritu nekatuta zuhurra ausarta lotsatia berehala nahiz_eta bestalde hots ohitura gertakaria ondorioa arrazoia baldintza eztabaida aukera helburua jarrera iritzia"],
  [5,"zehaztu aldarrikatu gauzatu bultzatu ezkutatu egiaztatu zorrotza xumea arduratsua maltzurra ezinbestekoa nolanahi_ere alabaina are_gehiago horrenbestez zalantza konponbidea aurrekaria ahalegina atsekabea lehia oinarria begirunea"]
 ].forEach(([l,str])=>str.split(" ").forEach(w=>LVL[w.replace(/_/g," ")]=l));
-const ES_LVL=[4,3,4,4,3,2,3,3,4,5,3,2,1,1,4,4,2,2,3,4,5];
+const ES_LVL=[4,3,4,4,3,2,3,3,4,5,3,2,1,1,4,4,2,2,3,4,5,3,3,2,4,2,4,4,1,3,4,3,2,3,2,3,2,2,2,3,3,4,3,3,3,1,1,1,1,1,1,1,1,1,2,2];
 const DEFAULT_ITEMS = [];
 for (const [cat, list] of Object.entries(BASE_WORDS)) list.forEach(([eu,es],i)=>DEFAULT_ITEMS.push({id:"b-"+cat+"-"+i,eu,es,cat,type:"word",maila:LVL[alts(eu)[0]]||(eu.startsWith("dagoeneko")||eu.startsWith("agian")?2:2)}));
 BASE_ESAERAK.forEach(([eu,es,gap],i)=>DEFAULT_ITEMS.push({id:"e-"+i,eu,es,cat:"Esaerak",type:"esaera",gap,maila:ES_LVL[i]||3}));
@@ -518,7 +578,16 @@ function pick(list,n,noFill){
   return crescendo(out);
 }
 /* partidaren barruan, errazetik zailera: hitz laburrak eta berriak lehenik, luzeak eta huts egindakoak gero */
-function wScore(i){const w=norm(alts(i.eu)[0]||"");return w.length+(w.includes(" ")?3:0)+(status(i)==="fail"?3:0)+((i.maila||1)-1)*2}
+/* Hitzaren zailtasuna: luzera, gaztelaniaren antza (antzekoa = errazagoa), atzizki abstraktuak eta hitz konposatuak */
+function wDiff(i){
+  const e=norm(alts(i.eu)[0]||"").replace(/a$/,""), es=norm(String(alts(i.es)[0]||"").replace(/\([^)]*\)/g," ")).replace(/^(el|la|los|las) /,"");
+  const sim=e&&es?1-lev(e,es)/Math.max(e.length,es.length):0;
+  let d=e.length*.35+(1-sim)*4;
+  if(/(tasun|keria|kuntza|tzaile|mendu|pen|keta|garri|kor|tzea|kide)$/.test(e)) d+=2;
+  if(/[ -]/.test(e)) d+=1.5;
+  return d;
+}
+function wScore(i){return wDiff(i)+(status(i)==="fail"?3:0)+((i.maila||1)-1)*2}
 function crescendo(list){return list.map(i=>[i,wScore(i)+Math.random()*2.5]).sort((a,b)=>a[1]-b[1]).map(x=>x[0])}
 function pending(list){return{fail:list.filter(i=>status(i)==="fail").length,fresh:list.filter(i=>status(i)==="new").length}}
 
@@ -549,6 +618,7 @@ function renderHome(){
   if(DAILY.length) cats.splice(1,0,["daily","Egunekoak",DAILY.length]);
   if(todayN) cats.splice(1,0,["today","Gaurkoak",todayN]);
   $("#app").innerHTML = topBar()+`
+  ${(()=>{const n=dailyInfo(),st=S.streak||0;return `<section class="hello">${txuri(n.tot?"happy":"joy","bob")}<div class="bubble"><b>${greet()}</b><span>${n.tot?`Gaur ${n.nn} hitz berri, ${n.ne} esaera eta aditz-formak dituzu zain.`:"Gaurkoa eginda! Bihar eduki berria izango duzu."}${st>1?` ${st} egun jarraian!`:""}</span></div></section>`})()}
   ${(()=>{const p=lvlProgress();return `<section class="level">
     <div class="level-row"><strong class="mname" style="--lc:${MAILA_COL[S.lvl]}">${mendiIc(MAILA_COL[S.lvl])}${MAILA_NAMES[S.lvl]}</strong><span class="sub">${S.lvl<5?`${MAILA_NAMES[S.lvl+1].split(" ")[0]} mailarako: % ${p.pct}`:"Goreneko maila"}</span></div>
     <div class="bar"><i style="width:${S.lvl<5?p.pct:100}%;background:${MAILA_COL[S.lvl]}"></i></div>
@@ -562,6 +632,7 @@ function renderHome(){
     <div class="level-row"><span class="sub">${ic("star")} ${L.l}. jokalari-maila · ${LEVEL_NAMES[Math.min(L.l-1,LEVEL_NAMES.length-1)]}</span><span class="sub">${L.cur}/${L.need} XP</span></div>
   </section>`})()}
   <section class="panel" id="hwd"></section>
+  ${feedCard()}
   ${todayN?(()=>{const tw=DAILY.filter(d=>d.day===today());const pd=pending(tw);return `<button class="newday" id="newday"><div><b>${todayN} hitz berri gaur</b><span>${pd.fresh?`${pd.fresh} berri`:"Denak ikusita"}${pd.fail?` · ${pd.fail} huts eginda`:""} · ${bankLeft()} geratzen dira bankuan · ${esc(tw.slice(0,4).map(w=>alts(w.eu)[0]).join(", "))}…</span></div><em>Jolastu</em></button>`})():(!bankLeft()?`<p class="sub" style="margin:0">Maila honetako hitz-banku osoa desblokeatu duzu. Eskatu txatean gehiago gehitzeko, eta aplikazioan sartuko ditut.</p>`:"")}
   ${bankLeft()?`<button class="renew" id="renew">${ic("plus")}<span><b>Hitz berriak</b><small>Maila honetako ${Math.min(30,bankLeft())} hitz gehiago orain · ${bankLeft()} geratzen dira</small></span></button>`:""}
   <section style="display:flex;flex-direction:column;gap:10px">
@@ -575,7 +646,7 @@ function renderHome(){
   </section>
   <section class="modes">
     <button class="mode hero champ" data-mode="surv"><span class="ic">${ic("crown")}</span><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><b>Txapelketa</b><span>Amaierarik gabe, 10 segundo galdera bakoitzeko (edo gero eta gutxiago, aukeran). 3 bizitza, segida-biderkatzailea eta laguntzak. Noraino iritsiko zara?</span><span class="rec">Errekorra: ${S.survBest||0} puntu</span></div></button>
-    ${(()=>{const d=(S.daily||{})[today()];return `<button class="mode daily${d?" done":""}" data-mode="daily" style="grid-column:1/-1;flex-direction:row;align-items:center;gap:14px;min-height:0"><span class="ic">${ic(d?"check":"cal")}</span><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><b>Eguneko erronka</b><span>${(()=>{const n=dailyInfo();return (d?`Gaur eginda: ${d.right} asmatze · ${d.score} puntu. `:"")+(n.tot?`${n.nn} hitz berri, ${n.nf} huts egindako eta ${n.ne} esaera ikasteko (gehienez ${DAILY_MAX}). Badakizkizunak ez dira aterako.`:"Gaurkoa eginda! Bihar hitz berriak izango dituzu.")})()}</span></div></button>`})()}
+    ${(()=>{const d=(S.daily||{})[today()];return `<button class="mode daily${d?" done":""}" data-mode="daily" style="grid-column:1/-1;flex-direction:row;align-items:center;gap:14px;min-height:0"><span class="ic">${ic(d?"check":"cal")}</span><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><b>Eguneko erronka</b><span>${(()=>{const n=dailyInfo();return (d?`Gaur eginda: ${d.right} asmatze · ${d.score} puntu. `:"")+(n.tot?`${n.nn} hitz berri, ${n.nf} huts egindako, ${n.ne} esaera eta 4 aditz-forma edo deklinabide (gehienez ${DAILY_MAX}). Badakizkizunak ez dira aterako.`:"Gaurkoa eginda! Bihar hitz berriak izango dituzu.")})()}</span></div></button>`})()}
     <div class="mode" style="grid-column:1/-1;gap:12px">
       <button data-mode="write" style="display:flex;align-items:center;gap:14px;text-align:left;color:inherit"><span class="ic">${ic("clock")}</span><div style="display:flex;flex-direction:column;gap:2px"><b>Erlojupean</b><span>10 hitz erlojuaren kontra, ${BASE_S+(S.extraS||0)} segundo bakoitzeko. Edozein esanahi zuzenek balio du.</span></div></button>
       ${S.extraS?`<button type="button" class="small-link" id="resettime" style="align-self:flex-start">Denbora: ${BASE_S+S.extraS} s · 10 s-ra itzuli</button>`:""}
@@ -653,7 +724,7 @@ const limS=()=>G&&G.secs?G.secs:BASE_S+(S.extraS||0);
 function learnHook(it,ok,fresh,t){
   if(!G) return;
   if(t>=limS()*.8) G.slow=(G.slow||0)+1;
-  if(ok&&fresh&&it&&(it.type==="word"||it.type==="esaera")&&t<=limS()*.6){const p=P(it.id);p.easy=true;p.box=5;G.easyN=(G.easyN||0)+1;popup("Erraza! Ez da berriro aterako","hot");if(G.mode==="daily")dailyRefill()}
+  if(ok&&fresh&&it&&(it.type==="word"||it.type==="esaera")&&t<=limS()*.6){const p=P(it.id);p.easy=true;p.box=5;G.easyN=(G.easyN||0)+1;popup("Erraza!","hot");if(G.mode==="daily")dailyRefill()}
 }
 function award(ok,it){
   const fresh=status(it)==="new", t=G.askT?(Date.now()-G.askT)/1000:99;
@@ -669,7 +740,7 @@ function feedback(ok,title,body,ex,given,toEs){
   const box=document.createElement("div");
   box.className="sheet "+(ok?"ok":"bad");
   const it=G.qs[G.i];
-  box.innerHTML=`<h3>${title}${it&&it.type==="word"?sayBtn(it.eu):""}</h3>${body?`<p>${body}</p>`:""}${ex?`<p class="ex">${ex}</p>`:""}${!ok?`<p class="expl" hidden></p>`:(it&&it.nota?`<p class="expl"><b>Azalpena</b> ${esc(it.nota)}</p>`:"")}${it&&it.type==="word"?fixUI():""}<button class="big" id="next">Jarraitu</button>`;
+  box.innerHTML=`${txuri(ok?"joy":"sad","fbm")}<h3>${title}${it&&it.type==="word"?sayBtn(it.eu):""}</h3>${body?`<p>${body}</p>`:""}${ex?`<p class="ex">${ex}</p>`:""}${!ok?`<p class="expl" hidden></p>`:(it&&it.nota?`<p class="expl"><b>Azalpena</b> ${esc(it.nota)}</p>`:"")}${it&&it.type==="word"?fixUI():""}<button class="big" id="next">Jarraitu</button>`;
   $(".game-in").appendChild(box); wireSay(box); if(it&&it.type==="word") wireFix(box,it,ok?"":given,toEs);
   const n=$("#next"); n.focus(); n.onclick=()=>{if(n.disabled)return;G.i++;renderGame()};
   if(!ok&&it&&G.mode!=="cards"){explainInto(box.querySelector(".expl"),it,"");holdButton(n)}
@@ -830,8 +901,10 @@ function dailyItems(){
   const fresh=crescendo(W.filter(i=>(i.maila||1)===lv&&status(i)==="new"));
   const esa=shuffle(esaerak().filter(i=>!i.mine&&(i.maila||1)<=lv&&status(i)!=="ok"));
   const room=DAILY_MAX-fails.length, nE=Math.min(esa.length,Math.max(esa.length?1:0,Math.round(room/8)));
-  const nw=fresh.slice(0,room-nE); const out=[]; let f=0,e=0;
-  nw.forEach((w,k)=>{out.push(w);if(k%3===2&&f<fails.length)out.push(fails[f++]);if(k%8===7&&e<nE)out.push(esa[e++])});
+  const gr=[]; {const ids=new Set();let g=0;while(gr.length<4&&g++<200){const q=gramQ(gr.length%2?"decl":"conj",lv,Math.max(1,lv-1));if(!ids.has(q.id)){ids.add(q.id);gr.push(q)}}}
+  const nw=fresh.slice(0,room-nE-gr.length); const out=[]; let f=0,e=0,gi=0;
+  nw.forEach((w,k)=>{out.push(w);if(k%3===2&&f<fails.length)out.push(fails[f++]);if(k%8===7&&e<nE)out.push(esa[e++]);if(k%6===4&&gi<gr.length)out.push(gr[gi++])});
+  while(gi<gr.length)out.push(gr[gi++]);
   while(f<fails.length)out.push(fails[f++]); while(e<nE)out.push(esa[e++]);
   return out.slice(0,DAILY_MAX);
 }
@@ -848,7 +921,7 @@ function startDaily(){
   qs.forEach(q=>G.dirs[q.id]=Math.random()<.5);
   touchStreak(); save(); renderGame();
 }
-function qDaily(){const it=G.qs[G.i]; return it.type==="esaera"?qEsaera():qQuiz()}
+function qDaily(){const it=G.qs[G.i]; return it.kind?qGram():it.type==="esaera"?qEsaera():qQuiz()}
 function dailyInfo(){
   const lv=S.lvl, W=words();
   const nf=Math.min(20,W.filter(i=>!i.mine&&(i.maila||1)<=lv&&status(i)==="fail").length), nn=W.filter(i=>(i.maila||1)===lv&&status(i)==="new").length, ne=esaerak().filter(i=>!i.mine&&(i.maila||1)<=lv&&status(i)!=="ok").length;
@@ -1044,7 +1117,14 @@ const PARA={
   ukanCond:["nuke","zenuke","luke","genuke","zenukete","lukete"],
   izanHip:["banintz","bazina","balitz","bagina","bazinete","balira"],
   ukanHip:["banu","bazenu","balu","bagenu","bazenute","balute"],
-  dizkiotPres:["dizkiot","dizkiozu","dizkio","dizkiogu","dizkiozue","dizkiote"]
+  dizkiotPres:["dizkiot","dizkiozu","dizkio","dizkiogu","dizkiozue","dizkiote"],
+  ahalNor:["naiteke","zaitezke","daiteke","gaitezke","zaitezkete","daitezke"],
+  ahalNork:["dezaket","dezakezu","dezake","dezakegu","dezakezue","dezakete"],
+  subjNor:["nadin","zaitezen","dadin","gaitezen","zaitezten","daitezen"],
+  subjNork:["dezadan","dezazun","dezan","dezagun","dezazuen","dezaten"],
+  ahalNorPast:["nintekeen","zintezkeen","zitekeen","gintezkeen","zintezketen","zitezkeen"],
+  izanCondPast:["nintzatekeen","zinatekeen","zatekeen","ginatekeen","zinateketen","ziratekeen"],
+  ukanCondPast:["nukeen","zenukeen","zukeen","genukeen","zenuketen","zuketen"]
 };
 const ES={
   haber:["he","has","ha","hemos","habéis","han"],
@@ -1077,7 +1157,11 @@ const ES={
   bebia:["bebía","bebías","bebía","bebíamos","bebíais","bebían"],
   quiero:["quiero","quieres","quiere","queremos","queréis","quieren"],
   necesito:["necesito","necesitas","necesita","necesitamos","necesitáis","necesitan"],
-  puedo:["puedo","puedes","puede","podemos","podéis","pueden"]
+  puedo:["puedo","puedes","puede","podemos","podéis","pueden"],
+  venga:["venga","vengas","venga","vengamos","vengáis","vengan"],
+  limpie:["limpie","limpies","limpie","limpiemos","limpiéis","limpien"],
+  podria:["podría","podrías","podría","podríamos","podríais","podrían"],
+  habria:["habría","habrías","habría","habríamos","habríais","habrían"]
 };
 const TIPS={
   izan:"NOR (izan): objekturik gabeko aditzak (etorri, joan, iritsi, irten…).",
@@ -1091,7 +1175,10 @@ const TIPS={
   hab:"Ohikoa: -t(z)en forma + laguntzailea (izan edo ukan, aditzaren arabera).",
   fut:"Geroaldia: -ko / -go partizipioa + laguntzailea orainaldian.",
   ari:"«Ari izan»: ekintza martxan dagoela adierazten du; izan laguntzailea darama (ari naiz, ari zara…).",
-  ahal:"«Ahal izan»: partizipioa + ahal + laguntzailea; etorri iragangaitza denez, izan darama (etorri ahal naiz)."
+  ahal:"«Ahal izan»: partizipioa + ahal + laguntzailea; etorri iragangaitza denez, izan darama (etorri ahal naiz).",
+  ahalera:"Ahalera: aditzoina + naiteke (NOR) edo dezaket (NOR-NORK). Lehenaldian: nintekeen, nezakeen…",
+  subj:"Subjuntiboa: aditzoina + nadin / dezadan…; beste norbaitek zerbait nahi edo eskatzen duenean (nahi du etor dadin).",
+  condpast:"Baldintza iragana: -ko/-go + nintzatekeen (izan) edo nukeen (ukan) = «habría…»."
 };
 /* Plantillas de conjugación: [id, nivel, paradigma, hermanos (distractores), tipo, eu, es(p) , tiempo] */
 const CONJ=[
@@ -1101,28 +1188,28 @@ const CONJ=[
  ["izanPast",2,"izanPast",["izanPres","ukanPastSg"],"izan","Atzo goiz irten ___.",p=>`${PERS_ES[p]} ${ES.salirPret[p]} pronto ayer.`,"Lehenaldia"],
  ["ukanPast",2,"ukanPastSg",["ukanPresSg","ukanPastPl"],"ukan","Atzo ogia erosi ___.",p=>`${PERS_ES[p]} ${ES.comprarPret[p]} el pan ayer.`,"Lehenaldia"],
  ["ukanPerfPl",2,"ukanPresPl",["ukanPresSg","ukanPastPl"],"ukan","Liburuak irakurri ___.",p=>`${PERS_ES[p]} ${ES.haber[p]} leído los libros.`,"Orainaldi burutua · objektu plurala"],
- ["joanPres",2,"joanPres",["etorriPres","joanPast"],"syn","Hondartzara ___.",p=>`${PERS_ES[p]} ${ES.ir[p]} a la playa.`,"Orainaldia"],
- ["etorriPres",2,"etorriPres",["joanPres","etorriPast"],"syn","Lanetik ___.",p=>`${PERS_ES[p]} ${ES.venir[p]} del trabajo.`,"Orainaldia"],
- ["egonPast",3,"egonPast",["egonPres","izanPast"],"syn","Etxean ___.",p=>`${PERS_ES[p]} ${ES.estaba[p]} en casa.`,"Lehenaldia"],
+ ["joanPres",1,"joanPres",["etorriPres","joanPast"],"syn","Hondartzara ___.",p=>`${PERS_ES[p]} ${ES.ir[p]} a la playa.`,"Orainaldia"],
+ ["etorriPres",1,"etorriPres",["joanPres","etorriPast"],"syn","Lanetik ___.",p=>`${PERS_ES[p]} ${ES.venir[p]} del trabajo.`,"Orainaldia"],
+ ["egonPast",2,"egonPast",["egonPres","izanPast"],"syn","Etxean ___.",p=>`${PERS_ES[p]} ${ES.estaba[p]} en casa.`,"Lehenaldia"],
  ["joanPast",3,"joanPast",["joanPres","etorriPast"],"syn","Hondartzara ___.",p=>`${PERS_ES[p]} ${ES.iba[p]} a la playa.`,"Lehenaldia"],
  ["etorriPast",3,"etorriPast",["etorriPres","joanPast"],"syn","Lanetik ___.",p=>`${PERS_ES[p]} ${ES.venia[p]} del trabajo.`,"Lehenaldia"],
- ["edukiPres",3,"edukiPres",["edukiPast","jakinPres"],"syn","Auto bat ___.",p=>`${PERS_ES[p]} ${ES.tener[p]} un coche.`,"Orainaldia"],
- ["jakinPres",3,"jakinPres",["jakinPast","edukiPres"],"syn","Erantzuna ___.",p=>`${PERS_ES[p]} ${ES.saber[p]} la respuesta.`,"Orainaldia"],
+ ["edukiPres",2,"edukiPres",["edukiPast","jakinPres"],"syn","Auto bat ___.",p=>`${PERS_ES[p]} ${ES.tener[p]} un coche.`,"Orainaldia"],
+ ["jakinPres",2,"jakinPres",["jakinPast","edukiPres"],"syn","Erantzuna ___.",p=>`${PERS_ES[p]} ${ES.saber[p]} la respuesta.`,"Orainaldia"],
  ["ibiliPres",3,"ibiliPres",["ibiliPast","egonPres"],"syn","Mendian ___.",p=>`${PERS_ES[p]} ${ES.andar[p]} por el monte.`,"Orainaldia"],
- ["noriPres",3,"noriPresSg",["noriPresPl","noriPastSg"],"nori","Txokolatea gustatzen ___.",p=>`${PERS_ES_DAT[p]} ${ES.me[p]} gusta el chocolate.`,"NOR-NORI · orainaldia"],
- ["noriPresPl",3,"noriPresPl",["noriPresSg","noriPastPl"],"nori","Sagarrak gustatzen ___.",p=>`${PERS_ES_DAT[p]} ${ES.me[p]} gustan las manzanas.`,"NOR-NORI · orainaldia, plurala"],
+ ["noriPres",2,"noriPresSg",["noriPresPl","noriPastSg"],"nori","Txokolatea gustatzen ___.",p=>`${PERS_ES_DAT[p]} ${ES.me[p]} gusta el chocolate.`,"NOR-NORI · orainaldia"],
+ ["noriPresPl",2,"noriPresPl",["noriPresSg","noriPastPl"],"nori","Sagarrak gustatzen ___.",p=>`${PERS_ES_DAT[p]} ${ES.me[p]} gustan las manzanas.`,"NOR-NORI · orainaldia, plurala"],
  ["ukanPastPl",3,"ukanPastPl",["ukanPastSg","ukanPresPl"],"ukan","Atzo liburuak erosi ___.",p=>`${PERS_ES[p]} ${ES.comprarPret[p]} los libros ayer.`,"Lehenaldia · objektu plurala"],
- ["edukiPast",4,"edukiPast",["edukiPres","jakinPast"],"syn","Auto bat ___.",p=>`${PERS_ES[p]} ${ES.tenia[p]} un coche.`,"Lehenaldia"],
- ["jakinPast",4,"jakinPast",["jakinPres","edukiPast"],"syn","Erantzuna ___.",p=>`${PERS_ES[p]} ${ES.sabia[p]} la respuesta.`,"Lehenaldia"],
+ ["edukiPast",3,"edukiPast",["edukiPres","jakinPast"],"syn","Auto bat ___.",p=>`${PERS_ES[p]} ${ES.tenia[p]} un coche.`,"Lehenaldia"],
+ ["jakinPast",3,"jakinPast",["jakinPres","edukiPast"],"syn","Erantzuna ___.",p=>`${PERS_ES[p]} ${ES.sabia[p]} la respuesta.`,"Lehenaldia"],
  ["ibiliPast",4,"ibiliPast",["ibiliPres","egonPast"],"syn","Mendian ___.",p=>`${PERS_ES[p]} ${ES.andaba[p]} por el monte.`,"Lehenaldia"],
- ["noriPast",4,"noriPastSg",["noriPresSg","noriPastPl"],"nori","Txokolatea gustatzen ___.",p=>`${PERS_ES_DAT[p]} ${ES.me[p]} gustaba el chocolate.`,"NOR-NORI · lehenaldia"],
- ["diotPres",4,"diotPres",["dietPres","ukanPresSg"],"nnn","Liburua eman ___.",p=>`${PERS_ES[p]} le ${ES.haber[p]} dado el libro (a él).`,"NOR-NORI-NORK · hari"],
- ["dietPres",4,"dietPres",["diotPres","ukanPresSg"],"nnn","Liburua eman ___.",p=>`${PERS_ES[p]} les ${ES.haber[p]} dado el libro (a ellos).`,"NOR-NORI-NORK · haiei"],
- ["diotPast",5,"diotPast",["diotPres","ukanPastSg"],"nnn","Atzo liburua eman ___.",p=>`${PERS_ES[p]} le ${ES.darPret[p]} el libro ayer (a él).`,"NOR-NORI-NORK · lehenaldia"],
- ["izanCond",5,"izanCond",["izanHip","izanPast"],"cond","Pozik joango ___.",p=>`${PERS_ES[p]} ${ES.iria[p]} encantado.`,"Baldintza"],
- ["ukanCond",5,"ukanCond",["ukanHip","ukanPastSg"],"cond","Etxe hori erosiko ___.",p=>`${PERS_ES[p]} ${ES.compraria[p]} esa casa.`,"Baldintza"],
- ["ukanHip",5,"ukanHip",["ukanCond","ukanPastSg"],"hip","Denbora ___, mendira joango ginateke.",p=>`Si ${PERS_ES[p].toLowerCase()} ${ES.tuviera[p]} tiempo, iríamos al monte.`,"Hipotesia"],
- ["izanHip",5,"izanHip",["izanCond","izanPast"],"hip","Bihar etorriko ___, ondo legoke.",p=>`Si ${PERS_ES[p].toLowerCase()} ${ES.viniera[p]} mañana, estaría bien.`,"Hipotesia"],
+ ["noriPast",3,"noriPastSg",["noriPresSg","noriPastPl"],"nori","Txokolatea gustatzen ___.",p=>`${PERS_ES_DAT[p]} ${ES.me[p]} gustaba el chocolate.`,"NOR-NORI · lehenaldia"],
+ ["diotPres",3,"diotPres",["dietPres","ukanPresSg"],"nnn","Liburua eman ___.",p=>`${PERS_ES[p]} le ${ES.haber[p]} dado el libro (a él).`,"NOR-NORI-NORK · hari"],
+ ["dietPres",3,"dietPres",["diotPres","ukanPresSg"],"nnn","Liburua eman ___.",p=>`${PERS_ES[p]} les ${ES.haber[p]} dado el libro (a ellos).`,"NOR-NORI-NORK · haiei"],
+ ["diotPast",4,"diotPast",["diotPres","ukanPastSg"],"nnn","Atzo liburua eman ___.",p=>`${PERS_ES[p]} le ${ES.darPret[p]} el libro ayer (a él).`,"NOR-NORI-NORK · lehenaldia"],
+ ["izanCond",3,"izanCond",["izanHip","izanPast"],"cond","Pozik joango ___.",p=>`${PERS_ES[p]} ${ES.iria[p]} encantado.`,"Baldintza"],
+ ["ukanCond",3,"ukanCond",["ukanHip","ukanPastSg"],"cond","Etxe hori erosiko ___.",p=>`${PERS_ES[p]} ${ES.compraria[p]} esa casa.`,"Baldintza"],
+ ["ukanHip",4,"ukanHip",["ukanCond","ukanPastSg"],"hip","Denbora ___, mendira joango ginateke.",p=>`Si ${PERS_ES[p].toLowerCase()} ${ES.tuviera[p]} tiempo, iríamos al monte.`,"Hipotesia"],
+ ["izanHip",4,"izanHip",["izanCond","izanPast"],"hip","Bihar etorriko ___, ondo legoke.",p=>`Si ${PERS_ES[p].toLowerCase()} ${ES.viniera[p]} mañana, estaría bien.`,"Hipotesia"],
  ["ariPres",1,"izanPres",["izanPast","ukanPresSg"],"ari","Lanean ari ___.",p=>`${PERS_ES[p]} ${ES.estar[p]} trabajando.`,"Ari izan · ekintza martxan"],
  ["izanHab",1,"izanPres",["izanPast","ukanPresSg"],"hab","Goiz esnatzen ___.",p=>`${PERS_ES[p]} ${ES.despierto[p]} pronto.`,"Orainaldi ohikoa"],
  ["ukanHab",1,"ukanPresSg",["ukanPresPl","izanPres"],"hab","Egunero kafea edaten ___.",p=>`${PERS_ES[p]} ${ES.bebo[p]} café todos los días.`,"Orainaldi ohikoa"],
@@ -1134,8 +1221,16 @@ const CONJ=[
  ["ahalIzan",3,"izanPres",["ukanPresSg","izanPast"],"ahal","Bihar etorri ahal ___.",p=>`${PERS_ES[p]} ${ES.puedo[p]} venir mañana.`,"Ahal izan"],
  ["izanPastHab",3,"izanPast",["izanPres","ukanPastSg"],"hab","Lehen sarritan hondartzara joaten ___.",p=>`Antes ${PERS_ES[p].toLowerCase()} ${ES.iba[p]} a menudo a la playa.`,"Lehenaldi ohikoa"],
  ["ukanPastHab",3,"ukanPastSg",["ukanPresSg","izanPast"],"hab","Lehen esnea edaten ___.",p=>`Antes ${PERS_ES[p].toLowerCase()} ${ES.bebia[p]} leche.`,"Lehenaldi ohikoa"],
- ["noriPastPl",4,"noriPastPl",["noriPastSg","noriPresPl"],"nori","Lehen sagarrak gustatzen ___.",p=>`${PERS_ES_DAT[p]} ${ES.me[p]} gustaban las manzanas.`,"NOR-NORI · lehenaldia, plurala"],
- ["dizkiot",5,"dizkiotPres",["diotPres","ukanPresPl"],"nnnpl","Liburuak eman ___.",p=>`${PERS_ES[p]} le ${ES.haber[p]} dado los libros (a él).`,"NOR-NORI-NORK · objektu plurala"]
+ ["noriPastPl",3,"noriPastPl",["noriPastSg","noriPresPl"],"nori","Lehen sagarrak gustatzen ___.",p=>`${PERS_ES_DAT[p]} ${ES.me[p]} gustaban las manzanas.`,"NOR-NORI · lehenaldia, plurala"],
+ ["ahalNor",3,"ahalNor",["izanPres","ahalNork"],"ahalera","Bihar etor ___.",p=>`${PERS_ES[p]} ${ES.puedo[p]} venir mañana.`,"Ahalera · orainaldia"],
+ ["ahalNork",3,"ahalNork",["ukanPresSg","ahalNor"],"ahalera","Gaur afaria presta ___.",p=>`${PERS_ES[p]} ${ES.puedo[p]} preparar la cena hoy.`,"Ahalera · orainaldia"],
+ ["noriAhaztu",3,"noriPresSg",["noriPresPl","izanPres"],"nori","Giltza ahaztu ___.",p=>`${PERS_ES_DAT[p]} se ${ES.me[p]} ha olvidado la llave.`,"NOR-NORI · ahaztu"],
+ ["subjNor",4,"subjNor",["ahalNor","izanPres"],"subj","Amak nahi du goiz etor ___.",p=>`Mi madre quiere que ${PERS_ES[p].toLowerCase()} ${ES.venga[p]} pronto.`,"Subjuntiboa · NOR"],
+ ["subjNork",4,"subjNork",["ahalNork","ukanPresSg"],"subj","Amak nahi du etxea garbi ___.",p=>`Mi madre quiere que ${PERS_ES[p].toLowerCase()} ${ES.limpie[p]} la casa.`,"Subjuntiboa · NOR-NORK"],
+ ["ahalNorPast",5,"ahalNorPast",["ahalNor","izanPast"],"ahalera","Atzo etor ___.",p=>`${PERS_ES[p]} ${ES.podria[p]} haber venido ayer.`,"Ahalera · lehenaldia"],
+ ["izanCondPast",5,"izanCondPast",["izanCond","ahalNorPast"],"condpast","Denbora izan balitz, etorriko ___.",p=>`Si hubiera habido tiempo, ${PERS_ES[p].toLowerCase()} ${ES.habria[p]} venido.`,"Baldintza · lehenaldia"],
+ ["ukanCondPast",5,"ukanCondPast",["ukanCond","izanCondPast"],"condpast","Denbora izan balitz, lagunduko ___.",p=>`Si hubiera habido tiempo, ${PERS_ES[p].toLowerCase()} ${ES.habria[p]} ayudado.`,"Baldintza · lehenaldia"],
+ ["dizkiot",4,"dizkiotPres",["diotPres","ukanPresPl"],"nnnpl","Liburuak eman ___.",p=>`${PERS_ES[p]} le ${ES.haber[p]} dado los libros (a él).`,"NOR-NORI-NORK · objektu plurala"]
 ];
 function conjQ(maxL,minL=1){
   let pool=CONJ.filter(c=>c[1]<=maxL&&c[1]>=minL); if(!pool.length) pool=CONJ.filter(c=>c[1]<=maxL);
@@ -1146,7 +1241,7 @@ function conjQ(maxL,minL=1){
   shuffle(sibs).forEach(sb=>{if(d.size<3&&PARA[sb][p]!==ans)d.add(PARA[sb][p])});
   shuffle([0,1,2,3,4,5]).forEach(x=>{if(d.size<3&&PARA[para][x]!==ans)d.add(PARA[para][x])});
   d.delete(ans);
-  const ERGP=["ukanPresSg","ukanPresPl","ukanPastSg","ukanPastPl","diotPres","dietPres","diotPast","dizkiotPres","ukanCond","ukanHip","edukiPres","edukiPast","jakinPres","jakinPast"];
+  const ERGP=["ukanPresSg","ukanPresPl","ukanPastSg","ukanPastPl","diotPres","dietPres","diotPast","dizkiotPres","ukanCond","ahalNork","subjNork","ukanCondPast","ukanHip","edukiPres","edukiPast","jakinPres","jakinPast"];
   const who=kind==="nori"?PERS_EU_DAT[p]:ERGP.includes(para)?PERS_EU_ERG[p]:PERS_EU[p];
   return {id:"gc-"+id+"-"+p,kind:"conj",tag:tense,es:esF(p),eu,ans,opts:[ans,...[...d].slice(0,3)],
     who,table:PARA[para].map((f,i)=>[kind==="nori"?PERS_EU_DAT[i]:ERGP.includes(para)?PERS_EU_ERG[i]:PERS_EU[i],f]),hl:p,
@@ -1471,7 +1566,7 @@ function endGame(){
      ${G.easyN?`<p class="sub" style="margin:0">${G.easyN} hitz «erraz» markatu dira: ikasitzat jotzen dira eta ez dira berriro aterako.</p>`:""}
      ${goalNew&&!leveled?`<div class="lvlup"><small>Erronka beteta</small><b>${goalNew}</b><span>Maila-bideko joko bat gehiago osatu duzu.</span></div>`:""}
      ${stepped&&!leveled?`<div class="lvlup"><small>Zailtasuna igo da</small><b>${["Normala","Zaila","Oso zaila"][S.diff-1]}</b><span>Hurrengo partidak zailagoak izango dira.</span></div>`:""}
-     ${leveled?`<div class="lvlup"><small>Maila berria · ${MAILA_KOL[S.lvl]}</small><b>${mendiIc(MAILA_COL[S.lvl])} ${MAILA_NAMES[S.lvl]}</b><span>Hitz zailagoak desblokeatu dira${S.lvl>=4?" eta Txapelketa azkarragoa da":""}. Zailtasuna Normala mailatik hasiko da berriro.</span></div>`:(()=>{const p=lvlProgress();return S.lvl<5?`<p class="sub" style="margin:0">${MAILA_NAMES[S.lvl+1].split(" ")[0]} mailarantz: % ${p.pct} eginda. ${missingText(p)}</p>`:""})()}
+     ${leveled?`<div class="lvlup">${txuri("joy","dance")}<small>Maila berria · ${MAILA_KOL[S.lvl]}</small><b>${mendiIc(MAILA_COL[S.lvl])} ${MAILA_NAMES[S.lvl]}</b><span>Hitz zailagoak desblokeatu dira${S.lvl>=4?" eta Txapelketa azkarragoa da":""}. Zailtasuna Normala mailatik hasiko da berriro.</span></div>`:(()=>{const p=lvlProgress();return S.lvl<5?`<p class="sub" style="margin:0">${MAILA_NAMES[S.lvl+1].split(" ")[0]} mailarantz: % ${p.pct} eginda. ${missingText(p)}</p>`:""})()}
      <div class="stats" style="width:100%"><div class="stat"><b>+${G.xp}</b><span>${G.mode==="surv"?"Puntuak":"XP"}</span></div><div class="stat"><b>${G.right}</b><span>Ondo</span></div><div class="stat"><b>${G.fast}</b><span>Tximistak</span></div></div>
      ${G.mode==="daily"&&!extra?`<button class="small-link" id="share" style="text-align:center">Kopiatu emaitza partekatzeko</button>`:""}
      ${missed.length?`<div class="panel" style="width:100%;text-align:left"><div class="eyebrow">Errepasatzeko</div><div class="list">${missed.map(m=>`<div class="li"><div class="t"><b>${esc(m.eu)}</b><span>${esc(m.es)}</span></div>${sayBtn(m.eu)}</div>`).join("")}</div></div>`:""}
@@ -1801,6 +1896,7 @@ const BANK_DAYS=[
  ["inoiz","nunca / alguna vez","Lokailuak",3,"Ezezkoarekin «nunca» da (ez dut inoiz ikusi); galderan, «alguna vez»."]]
 ];
 BANK_DAYS.push([["kafea", "el café", "Janaria", 1], ["azukrea", "el azúcar", "Janaria", 1], ["ilea", "el pelo", "Gorputza", 1], ["hortza", "el diente", "Gorputza", 1], ["gaur", "hoy", "Denbora", 1], ["astelehena", "el lunes", "Denbora", 1], ["asteartea", "el martes", "Denbora", 1], ["asteazkena", "el miércoles", "Denbora", 1], ["osteguna", "el jueves", "Denbora", 1], ["ostirala", "el viernes", "Denbora", 1], ["larunbata", "el sábado", "Denbora", 1], ["igandea", "el domingo", "Denbora", 1], ["urtea", "el año", "Denbora", 1], ["ordua", "la hora", "Denbora", 1], ["ona", "bueno", "Izenondoak", 1], ["txarra", "malo", "Izenondoak", 1], ["bat", "uno", "Zenbakiak", 1], ["bi", "dos", "Zenbakiak", 1], ["hiru", "tres", "Zenbakiak", 1], ["lau", "cuatro", "Zenbakiak", 1], ["bost", "cinco", "Zenbakiak", 1], ["sei", "seis", "Zenbakiak", 1], ["zazpi", "siete", "Zenbakiak", 1], ["zortzi", "ocho", "Zenbakiak", 1], ["bederatzi", "nueve", "Zenbakiak", 1], ["hamar", "diez", "Zenbakiak", 1], ["kaixo", "hola", "Agurrak", 1], ["agur", "adiós", "Agurrak", 1], ["eskerrik asko", "gracias", "Agurrak", 1], ["mesedez", "por favor", "Agurrak", 1], ["bai", "sí", "Agurrak", 1], ["ez", "no", "Agurrak", 1], ["autobusa", "el autobús", "Garraioa", 2], ["trena", "el tren", "Garraioa", 2], ["hegazkina", "el avión", "Garraioa", 2], ["dirua", "el dinero", "Erosketak", 2], ["prezioa", "el precio", "Erosketak", 2], ["merkea", "barato", "Erosketak", 2], ["garestia", "caro", "Erosketak", 2], ["arropa", "la ropa", "Arropa", 2], ["alkandora", "la camisa", "Arropa", 2], ["galtzak", "los pantalones", "Arropa", 2], ["oinetakoak", "los zapatos", "Arropa", 2], ["jertsea", "el jersey", "Arropa", 2], ["ospitalea", "el hospital", "Osasuna", 2], ["farmazia", "la farmacia", "Osasuna", 2], ["sendagaia", "el medicamento", "Osasuna", 2], ["sukarra", "la fiebre", "Osasuna", 2], ["eztula", "la tos", "Osasuna", 2], ["hotzeria", "el resfriado", "Osasuna", 2], ["bulegoa", "la oficina", "Lana", 2], ["ordenagailua", "el ordenador", "Lana", 2], ["telefonoa", "el teléfono", "Lana", 2], ["gutuna", "la carta", "Lana", 2], ["liburua", "el libro", "Ikasketak", 2], ["hiztegia", "el diccionario", "Ikasketak", 2], ["arkatza", "el lápiz", "Ikasketak", 2], ["udaberria", "la primavera", "Denbora", 2], ["uda", "el verano", "Denbora", 2], ["udazkena", "el otoño", "Denbora", 2], ["negua", "el invierno", "Denbora", 2], ["beti", "siempre", "Denbora", 2], ["batzuetan", "a veces", "Denbora", 2], ["askotan", "muchas veces", "Denbora", 2], ["hurbil", "cerca", "Lekua", 2], ["urrun", "lejos", "Lekua", 2], ["ezkerrean", "a la izquierda", "Lekua", 2], ["eskuinean", "a la derecha", "Lekua", 2], ["aurrean", "delante", "Lekua", 2], ["atzean", "detrás", "Lekua", 2], ["osasun-txartela", "la tarjeta sanitaria", "Osasuna", 3], ["txanda", "el turno", "Lana", 3], ["ordutegia", "el horario", "Lana", 3], ["lankidea", "el compañero de trabajo", "Lana", 3], ["kontratua", "el contrato", "Lana", 3], ["greba", "la huelga", "Lana", 3], ["sindikatua", "el sindicato", "Lana", 3], ["erizaina", "el enfermero / la enfermera", "Osasuna", 3], ["gaixoa", "el enfermo / el paciente", "Osasuna", 3], ["ebakuntza", "la operación (quirúrgica)", "Osasuna", 3], ["larrialdiak", "urgencias", "Osasuna", 3], ["hitzordua", "la cita", "Osasuna", 3], ["agiria", "el documento", "Lana", 3], ["baimena", "el permiso", "Lana", 3], ["ikastaroa", "el curso", "Ikasketak", 3], ["azterketa", "el examen", "Ikasketak", 3], ["oposizioa", "la oposición", "Lana", 3], ["lan-poltsa", "la bolsa de trabajo", "Lana", 3], ["lekualdaketa", "el traslado", "Lana", 3], ["erretiroa", "la jubilación", "Lana", 3], ["aldarrikapena", "la reivindicación", "Gizartea", 4], ["negoziazioa", "la negociación", "Gizartea", 4], ["hitzarmena", "el convenio", "Gizartea", 4], ["proposamena", "la propuesta", "Gizartea", 4], ["erabakia", "la decisión", "Gizartea", 4], ["pribatizazioa", "la privatización", "Gizartea", 4], ["lan-baldintzak", "las condiciones laborales", "Lana", 4], ["plantilla", "la plantilla", "Lana", 4], ["ahalmena", "la capacidad", "Abstraktuak", 5], ["ikuspegia", "el punto de vista", "Abstraktuak", 5], ["erronka", "el reto", "Abstraktuak", 5], ["iraunkortasuna", "la sostenibilidad", "Abstraktuak", 5], ["elkartasuna", "la solidaridad", "Abstraktuak", 5], ["konpromisoa", "el compromiso", "Abstraktuak", 5], ["eraginkortasuna", "la eficacia", "Abstraktuak", 5]]);
+BANK_DAYS.push([["bainugela", "el baño", "Etxea", 1], ["egongela", "el salón", "Etxea", 1], ["lorategia", "el jardín", "Etxea", 1], ["argia", "la luz", "Etxea", 1], ["horma", "la pared", "Etxea", 1], ["armairua", "el armario", "Etxea", 1], ["sardexka", "el tenedor", "Etxea", 1], ["labana", "el cuchillo", "Etxea", 1], ["hozkailua", "el frigorífico", "Etxea", 1], ["fruta", "la fruta", "Janaria", 1], ["barazkiak", "las verduras", "Janaria", 1], ["patata", "la patata", "Janaria", 1], ["tomatea", "el tomate", "Janaria", 1], ["letxuga", "la lechuga", "Janaria", 1], ["tipula", "la cebolla", "Janaria", 1], ["baratxuria", "el ajo", "Janaria", 1], ["olioa", "el aceite", "Janaria", 1], ["arroza", "el arroz", "Janaria", 1], ["oilaskoa", "el pollo", "Janaria", 1], ["sagardoa", "la sidra", "Janaria", 1], ["gosaria", "el desayuno", "Janaria", 1], ["bazkaria", "la comida (del mediodía)", "Janaria", 1], ["afaria", "la cena", "Janaria", 1], ["laranja", "la naranja", "Janaria", 1], ["platanoa", "el plátano", "Janaria", 1], ["txokolatea", "el chocolate", "Janaria", 1], ["aurpegia", "la cara", "Gorputza", 1], ["lepoa", "el cuello", "Gorputza", 1], ["besoa", "el brazo", "Gorputza", 1], ["hatza", "el dedo", "Gorputza", 1], ["sabela", "la tripa", "Gorputza", 1], ["belauna", "la rodilla", "Gorputza", 1], ["ezpainak", "los labios", "Gorputza", 1], ["oiloa", "la gallina", "Natura", 1], ["hartza", "el oso", "Natura", 1], ["otsoa", "el lobo", "Natura", 1], ["azeria", "el zorro", "Natura", 1], ["untxia", "el conejo", "Natura", 1], ["sagua", "el ratón", "Natura", 1], ["tximeleta", "la mariposa", "Natura", 1], ["erlea", "la abeja", "Natura", 1], ["zerua", "el cielo", "Natura", 1], ["uhina", "la ola", "Natura", 1], ["eguerdia", "el mediodía", "Denbora", 1], ["minutua", "el minuto", "Denbora", 1], ["orain", "ahora", "Denbora", 1], ["gero", "luego / después", "Denbora", 1], ["lehen", "antes", "Denbora", 1], ["goiz", "temprano", "Denbora", 1], ["berandu", "tarde (no a tiempo)", "Denbora", 1], ["gizona", "el hombre", "Jendea", 1], ["emakumea", "la mujer", "Jendea", 1], ["neska", "la chica", "Jendea", 1], ["mutila", "el chico", "Jendea", 1], ["izena", "el nombre", "Jendea", 1], ["eman", "dar", "Aditzak", 1], ["hartu", "coger / tomar", "Aditzak", 1], ["jolastu", "jugar", "Aditzak", 1], ["bizi izan", "vivir", "Aditzak", 1], ["maite izan", "querer / amar", "Aditzak", 1], ["deitu", "llamar", "Aditzak", 1], ["abestu", "cantar", "Aditzak", 1], ["jaiki", "levantarse", "Aditzak", 1], ["eseri", "sentarse", "Aditzak", 1], ["pozik", "contento", "Izenondoak", 1], ["tristea", "triste", "Izenondoak", 1], ["motela", "lento", "Izenondoak", 1], ["zer", "qué", "Galderak", 1], ["nor", "quién", "Galderak", 1], ["non", "dónde", "Galderak", 1], ["noiz", "cuándo", "Galderak", 1], ["nola", "cómo", "Galderak", 1], ["zergatik", "por qué", "Galderak", 1], ["zenbat", "cuánto", "Galderak", 1], ["zein", "cuál", "Galderak", 1], ["hamaika", "once", "Zenbakiak", 1], ["hamabi", "doce", "Zenbakiak", 1], ["hogei", "veinte", "Zenbakiak", 1], ["berrogei", "cuarenta", "Zenbakiak", 1], ["ehun", "cien", "Zenbakiak", 1], ["mila", "mil", "Zenbakiak", 1], ["eliza", "la iglesia", "Hiria", 2], ["geltokia", "la estación", "Hiria", 2], ["aireportua", "el aeropuerto", "Hiria", 2], ["portua", "el puerto", "Hiria", 2], ["harategia", "la carnicería", "Hiria", 2], ["okindegia", "la panadería", "Hiria", 2], ["arrandegia", "la pescadería", "Hiria", 2], ["jatetxea", "el restaurante", "Hiria", 2], ["taberna", "el bar", "Hiria", 2], ["hotela", "el hotel", "Hiria", 2], ["museoa", "el museo", "Hiria", 2], ["ikastetxea", "el colegio", "Hiria", 2], ["kiroldegia", "el polideportivo", "Hiria", 2], ["igerilekua", "la piscina", "Hiria", 2], ["parkea", "el parque", "Hiria", 2], ["medikua", "el médico", "Lanbideak", 2], ["abokatua", "el abogado", "Lanbideak", 2], ["sukaldaria", "el cocinero", "Lanbideak", 2], ["zerbitzaria", "el camarero", "Lanbideak", 2], ["gidaria", "el conductor", "Lanbideak", 2], ["nekazaria", "el agricultor", "Lanbideak", 2], ["idazkaria", "el secretario", "Lanbideak", 2], ["ile-apaintzailea", "el peluquero", "Lanbideak", 2], ["suhiltzailea", "el bombero", "Lanbideak", 2], ["kirola", "el deporte", "Aisia", 2], ["futbola", "el fútbol", "Aisia", 2], ["musika", "la música", "Aisia", 2], ["kantua", "la canción", "Aisia", 2], ["pelikula", "la película", "Aisia", 2], ["antzerkia", "el teatro", "Aisia", 2], ["kontzertua", "el concierto", "Aisia", 2], ["argazkia", "la foto", "Aisia", 2], ["marrazkia", "el dibujo", "Aisia", 2], ["jokoa", "el juego", "Aisia", 2], ["hodeitsua", "nublado", "Eguraldia", 2], ["gorrotoa", "el odio", "Sentimenduak", 2], ["nekea", "el cansancio", "Sentimenduak", 2], ["egarria", "la sed", "Sentimenduak", 2], ["logura", "el sueño (ganas de dormir)", "Sentimenduak", 2], ["urtarrila", "enero", "Hilabeteak", 2], ["otsaila", "febrero", "Hilabeteak", 2], ["martxoa", "marzo", "Hilabeteak", 2], ["apirila", "abril", "Hilabeteak", 2], ["maiatza", "mayo", "Hilabeteak", 2], ["ekaina", "junio", "Hilabeteak", 2], ["uztaila", "julio", "Hilabeteak", 2], ["abuztua", "agosto", "Hilabeteak", 2], ["iraila", "septiembre", "Hilabeteak", 2], ["urria", "octubre", "Hilabeteak", 2], ["azaroa", "noviembre", "Hilabeteak", 2], ["abendua", "diciembre", "Hilabeteak", 2], ["bilatu", "buscar", "Aditzak", 2], ["ekarri", "traer", "Aditzak", 2], ["eraman", "llevar", "Aditzak", 2], ["bukatu", "terminar", "Aditzak", 2], ["aldatu", "cambiar", "Aditzak", 2], ["sentitu", "sentir", "Aditzak", 2], ["kezkatu", "preocuparse", "Aditzak", 2], ["barre egin", "reír", "Aditzak", 2], ["negar egin", "llorar", "Aditzak", 2], ["ezagutu", "conocer", "Aditzak", 2], ["itzuli", "volver / traducir", "Aditzak", 2], ["noski", "por supuesto", "Lokailuak", 2], ["benetan", "de verdad", "Lokailuak", 2], ["gehiago", "más", "Lokailuak", 2], ["gutxiago", "menos", "Lokailuak", 2], ["nahiko", "bastante", "Lokailuak", 2], ["baina", "pero", "Lokailuak", 2], ["orduan", "entonces", "Lokailuak", 2], ["lanaldia", "la jornada laboral", "Lana", 3], ["aparteko orduak", "las horas extra", "Lana", 3], ["ordezkapena", "la sustitución", "Lana", 3], ["bitartekoa", "el interino", "Lana", 3], ["behin-behinekoa", "provisional / temporal", "Lana", 3], ["lan-istripua", "el accidente laboral", "Lana", 3], ["nomina", "la nómina", "Lana", 3], ["ordainsaria", "la retribución", "Lana", 3], ["erreklamazioa", "la reclamación", "Lana", 3], ["helegitea", "el recurso (administrativo)", "Lana", 3], ["ebazpena", "la resolución", "Lana", 3], ["deialdia", "la convocatoria", "Lana", 3], ["hautagaia", "el candidato", "Lana", 3], ["zerrenda", "la lista", "Lana", 3], ["merezimenduak", "los méritos", "Lana", 3], ["lehiaketa", "el concurso", "Lana", 3], ["prestakuntza", "la formación", "Lana", 3], ["batzordea", "la comisión", "Lana", 3], ["ordezkaria", "el representante", "Lana", 3], ["batzarra", "la asamblea", "Lana", 3], ["akta", "el acta", "Lana", 3], ["zuzendaritza", "la dirección", "Lana", 3], ["osasun-zentroa", "el centro de salud", "Osasuna", 3], ["familia-medikua", "el médico de familia", "Osasuna", 3], ["kontsulta", "la consulta", "Osasuna", 3], ["errezeta", "la receta", "Osasuna", 3], ["txertoa", "la vacuna", "Osasuna", 3], ["odol-analisia", "el análisis de sangre", "Osasuna", 3], ["zaintza", "el cuidado", "Osasuna", 3], ["zaintzailea", "el cuidador", "Osasuna", 3], ["erizain laguntzailea", "el auxiliar de enfermería", "Osasuna", 3], ["zeladorea", "el celador", "Osasuna", 3], ["solairua", "la planta (de un edificio)", "Osasuna", 3], ["ospitaleratzea", "el ingreso hospitalario", "Osasuna", 3], ["alderdia", "el partido (político)", "Gizartea", 3], ["kultura", "la cultura", "Gizartea", 3], ["euskaltegia", "el euskaltegi", "Gizartea", 3], ["auzolana", "el trabajo comunitario", "Gizartea", 3], ["elkartea", "la asociación", "Gizartea", 3], ["manifestazioa", "la manifestación", "Gizartea", 3], ["aurkeztu", "presentar", "Aditzak", 3], ["sinatu", "firmar", "Aditzak", 3], ["negoziatu", "negociar", "Aditzak", 3], ["salatu", "denunciar", "Aditzak", 3], ["antolatu", "organizar", "Aditzak", 3], ["parte hartu", "participar", "Aditzak", 3], ["hobetu", "mejorar", "Aditzak", 3], ["murriztu", "reducir", "Aditzak", 3], ["kontratatu", "contratar", "Aditzak", 3], ["kaleratu", "despedir", "Aditzak", 3], ["zaindu", "cuidar", "Aditzak", 3], ["aldaketa", "el cambio", "Gizartea", 4], ["araudia", "la normativa", "Gizartea", 4], ["aurreikuspena", "la previsión", "Gizartea", 4], ["betekizunak", "los requisitos", "Gizartea", 4], ["baldintzak", "las condiciones", "Gizartea", 4], ["egonkortasuna", "la estabilidad", "Lana", 4], ["behin-behinekotasuna", "la temporalidad", "Lana", 4], ["lan-merkatua", "el mercado laboral", "Lana", 4], ["erosahalmena", "el poder adquisitivo", "Lana", 4], ["zerbitzu publikoak", "los servicios públicos", "Gizartea", 4], ["publifikazioa", "la publificación (vuelta a lo público)", "Gizartea", 4], ["inbertsioa", "la inversión", "Gizartea", 4], ["gastua", "el gasto", "Gizartea", 4], ["diru-sarrerak", "los ingresos", "Gizartea", 4], ["gardentasuna", "la transparencia", "Gizartea", 4], ["erantzukizuna", "la responsabilidad", "Gizartea", 4], ["konfiantza", "la confianza", "Gizartea", 4], ["nahitaezkoa", "obligatorio", "Izenondoak", 4], ["aukerakoa", "opcional", "Izenondoak", 4], ["bazterketa", "la exclusión", "Gizartea", 4], ["jazarpena", "el acoso", "Gizartea", 4], ["indarkeria", "la violencia", "Gizartea", 4], ["aintzat hartu", "tener en cuenta", "Aditzak", 5], ["azpimarratu", "subrayar", "Aditzak", 5], ["zalantzan jarri", "poner en duda", "Aditzak", 5], ["agerian utzi", "dejar en evidencia", "Aditzak", 5], ["bermatu", "garantizar", "Aditzak", 5], ["sustatu", "fomentar", "Aditzak", 5], ["eragotzi", "impedir", "Aditzak", 5], ["irizpidea", "el criterio", "Abstraktuak", 5], ["funtsa", "el fundamento", "Abstraktuak", 5], ["joera", "la tendencia", "Abstraktuak", 5], ["gogoeta", "la reflexión", "Abstraktuak", 5], ["duintasuna", "la dignidad", "Abstraktuak", 5], ["zilegitasuna", "la legitimidad", "Abstraktuak", 5], ["lorpena", "el logro", "Abstraktuak", 5], ["porrota", "el fracaso", "Abstraktuak", 5]]);
 const BANK=[]; BANK_DAYS.forEach((day,d)=>day.forEach(([eu,es,cat,maila,nota,ex],i)=>BANK.push({id:"k-"+d+"-"+i,eu,es,cat,maila,nota,ex,type:"word"})));
 /* Hitz berriak egunero, jolastu ala ez: falta den egun bakoitzeko DAY_N hitz (gehienez 5 egunekoak pilatzen dira) */
 const DAY_N=10;
@@ -2226,6 +2322,67 @@ function zamBg(){
   let c=g.querySelector(".zcred"); if(!c){c=document.createElement("a");c.className="zcred";c.target="_blank";c.rel="noopener";g.appendChild(c)} c.href=ph.page; c.textContent="Argazkia: Wikimedia Commons";
 }
 
+/* ---------- TXURI: jokoaren maskota (ardi latxa, irudi originala) ---------- */
+function txuri(mood="happy",cls=""){
+  const eyes=mood==="sad"?`<path d="M41 47q4 3 8 0M59 47q4 3 8 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>`:mood==="joy"?`<path d="M41 48q4-5 8 0M59 48q4-5 8 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>`:`<circle cx="45" cy="47" r="3.6" fill="#fff"/><circle cx="63" cy="47" r="3.6" fill="#fff"/><circle cx="46" cy="47" r="1.6" fill="#222"/><circle cx="64" cy="47" r="1.6" fill="#222"/>`;
+  const mouth=mood==="sad"?`<path d="M48 64q6-5 12 0" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/>`:`<path d="M47 60q7 7 14 0" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+  return `<svg viewBox="0 0 110 100" class="txuri ${mood} ${cls}" aria-hidden="true">
+    <ellipse cx="55" cy="95" rx="30" ry="4" fill="#000" opacity=".15"/>
+    <rect x="34" y="74" width="8" height="18" rx="4" fill="#2b2b2b"/><rect x="68" y="74" width="8" height="18" rx="4" fill="#2b2b2b"/>
+    <g fill="#fff" stroke="#e3e3e3" stroke-width="1.5"><circle cx="30" cy="58" r="14"/><circle cx="80" cy="58" r="14"/><circle cx="40" cy="72" r="13"/><circle cx="70" cy="72" r="13"/><circle cx="55" cy="76" r="13"/><circle cx="55" cy="30" r="14"/><circle cx="36" cy="36" r="12"/><circle cx="74" cy="36" r="12"/></g>
+    <ellipse cx="55" cy="52" rx="20" ry="22" fill="#2b2b2b"/>
+    <ellipse cx="31" cy="44" rx="9" ry="5" fill="#2b2b2b" transform="rotate(-25 31 44)"/><ellipse cx="79" cy="44" rx="9" ry="5" fill="#2b2b2b" transform="rotate(25 79 44)"/>
+    ${eyes}${mouth}
+    ${mood==="joy"?`<circle cx="40" cy="58" r="3" fill="#ff8fa3" opacity=".7"/><circle cx="70" cy="58" r="3" fill="#ff8fa3" opacity=".7"/>`:""}
+  </svg>`;
+}
+function greet(){const h=new Date().getHours();return h<12?"Egun on!":h<20?"Arratsalde on!":"Gabon!"}
+
+/* ---------- EGUNEKO EDUKIA: euskarazko artikulu publikoetatik ateratako hitz eta esamolde berriak ----------
+   Zeregin programatu batek egunero (7ak baino lehen) gmargut1975/hitzjokoa biltegiko edukia/eguneko.json eguneratzen du.
+   Jokoak fitxategi hori kargatzen du, gordetzen du (sarerik gabe ere erabiltzeko) eta hitz berriak desblokeatzen ditu. */
+const FEED_URL="https://raw.githubusercontent.com/gmargut1975/hitzjokoa/main/edukia/eguneko.json";
+let FEED=null;
+function feedMerge(f){
+  if(!f||!Array.isArray(f.days)) return 0;
+  const have=new Set(DEFAULT_ITEMS.concat(BANK).map(i=>(alts(i.eu)[0]||"").toLowerCase()));
+  let n=0;
+  f.days.forEach(d=>{
+    (d.words||[]).forEach((w,i)=>{const k=String(w.eu||"").toLowerCase();if(!w.eu||!w.es||have.has(k))return;have.add(k);
+      BANK.push({id:`f-${d.date}-${i}`,eu:String(w.eu),es:String(w.es),cat:String(w.cat||"Egunekoa"),maila:Math.min(5,Math.max(1,+w.maila||2)),nota:w.nota?String(w.nota):"",ex:w.ex?String(w.ex):"",type:"word",feed:d.date,src:d.source||null});n++});
+    (d.esaerak||[]).forEach((e,i)=>{const k=String(e.eu||"").toLowerCase();if(!e.eu||!e.es||have.has(k))return;have.add(k);
+      DEFAULT_ITEMS.push({id:`fe-${d.date}-${i}`,eu:String(e.eu),es:String(e.es),cat:"Esaerak",type:"esaera",gap:e.gap?String(e.gap):"",maila:Math.min(5,Math.max(1,+e.maila||3)),feed:d.date});n++});
+  });
+  /* argitaratutako egunean bertan desblokeatzen dira zure mailako (edo hurrengoko) hitzak */
+  S.unl=S.unl||{};
+  f.days.forEach(d=>{const key=`${d.date}#feed`;if(S.unl[key])return;const ids=BANK.filter(b=>b.feed===d.date&&(b.maila||1)<=S.lvl+1).map(b=>b.id);if(ids.length)S.unl[key]=ids});
+  return n;
+}
+function feedLoad(){
+  try{const c=JSON.parse(localStorage.getItem("hitzjoko-feed")||"null");if(c){FEED=c;feedMerge(c);ensureDaily()}}catch(_){}
+  if(S.net===false||navigator.onLine===false) return;
+  fetch(FEED_URL+"?d="+today(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(f=>{
+    if(!f||!Array.isArray(f.days)) return;
+    const before=BANK.length; FEED=f; try{localStorage.setItem("hitzjoko-feed",JSON.stringify(f))}catch(_){}
+    feedMerge(f); ensureDaily(); save();
+    if(BANK.length>before&&!G&&tab==="home") renderHome();
+  }).catch(()=>{});
+}
+function feedToday(){
+  if(!FEED||!FEED.days) return null;
+  const d=FEED.days.find(x=>x.date===today())||FEED.days[FEED.days.length-1];
+  return d||null;
+}
+function feedCard(){
+  const d=feedToday(); if(!d) return "";
+  const ws=BANK.filter(b=>b.feed===d.date), n=ws.length+items().filter(i=>i.feed===d.date&&i.type==="esaera").length, src=(d.sources||[]).slice(0,3); if(!n) return "";
+  return `<section class="panel feedcard"><div class="eyebrow">${d.date===today()?"Gaurko edukia":"Azken edukia"} · ${esc(d.date)}</div>
+    <b>${n} hitz eta esamolde berri euskarazko artikuluetatik</b>
+    <div class="feedwords">${ws.slice(0,8).map(w=>`<span class="chip" title="${esc(w.es)}">${esc(w.eu)}</span>`).join("")}</div>
+    ${src.length?`<p class="sub" style="margin:0;font-size:12px">Iturriak: ${src.map(x=>`<a href="${esc(x.url)}" target="_blank" rel="noopener" style="color:var(--accent)">${esc(x.title||x.site||"artikulua")}</a>`).join(" · ")}</p>`:""}
+  </section>`;
+}
+
 /* ---------- SAREKO LAGUNTZA: APIs públicas y gratuitas, sin registro ----------
    · Ahoskera: grabaciones de hablantes de Lingua Libre (Wikimedia Commons)
    · Irudiak: imagen principal (P18) de Wikidata, solo si el concepto coincide en euskera Y en castellano
@@ -2604,6 +2761,7 @@ function showEps(p,box){
 /* Botón «atrás» de Android: cierra la partida o vuelve al inicio */
 window.hjBack=()=>{ if(G){closeGame();return true} if(tab!=="home"){tab="home";render();window.scrollTo(0,0);return true} return false };
 ensureDaily();
+feedLoad();
 render();
 </script>
 </body></html>

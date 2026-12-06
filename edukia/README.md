@@ -1,0 +1,28 @@
+# Eguneko edukia
+
+`eguneko.json` is updated every day before 07:00 (Europe/Madrid) by a scheduled task. Hitz Jokoa downloads it when it opens, keeps a copy for offline use and adds the new words and expressions to the game.
+
+## Format
+
+```json
+{"version":1,"updated":"YYYY-MM-DD","days":[
+  {"date":"YYYY-MM-DD",
+   "sources":[{"site":"Berria","title":"…","url":"https://…"}],
+   "words":[{"eu":"berrikuntza","es":"la innovación","cat":"Ekonomia","maila":3,"ex":"Own example sentence."}],
+   "esaerak":[{"eu":"Buruz buru","es":"Cara a cara","gap":"buru","maila":3}]}
+]}
+```
+
+- `maila`: 1 Jaizkibel (A1) · 2 Larrun (A2) · 3 Anboto (B1) · 4 Aizkorri (B2) · 5 Auñamendi (C1).
+- `cat`: Etxea, Janaria, Gorputza, Animaliak, Denbora, Jendea, Hiria, Lanbideak, Aisia, Sentimenduak, Ekonomia, Gizartea, Politika, Kultura, Kirola, Ingurumena, Osasuna, Zientzia, Ikasketak.
+- Keep the last 30 days in `days` (oldest are removed).
+- `hitzak.txt`: every word already in the game (lowercase, one per line). Never add a word that is already listed; add the new ones to it.
+
+## Rules for the daily task
+
+1. Read 3–5 articles of the day, published in Basque on public sites: berria.eus, eitb.eus/eu, argia.eus, naiz.eus/eu, eu.wikipedia.org (featured article).
+2. Choose 15–20 useful new words or set phrases (lemmas, Basque citation form with -a for nouns) across levels 2–5, plus 1–3 expressions or idioms if they appear.
+3. The Spanish translation must be accurate and unambiguous (`goiza` = la mañana, `bihar` = mañana). Use public dictionaries (Elhuyar, Euskaltzaindia) when unsure.
+4. `ex` is an **original** short sentence written by the task. Never copy text from the articles. Store only the title and the link to each article.
+5. For an esaera, `gap` must be one word that appears in `eu`.
+6. Validate the JSON before pushing.
