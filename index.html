@@ -210,6 +210,9 @@ body.has-player #app{padding-bottom:150px}
 .goal.done .qgb i{background:var(--gold)}
 .renew{display:flex;align-items:center;gap:12px;text-align:left;color:inherit;font:inherit;background:var(--surface);border:2px dashed var(--accent);border-radius:18px;padding:12px 14px}
 .renew svg{width:26px;height:26px;color:var(--accent);flex:none}.renew span{display:flex;flex-direction:column}.renew small{font-size:13px;color:var(--muted)}
+.bertso{margin:0;font-family:var(--display);font-size:19px;line-height:1.45;border-inline-start:4px solid var(--accent);padding:4px 0 4px 14px}
+.bgloss summary{cursor:pointer;list-style:none}.bgloss .list{margin-top:6px}
+.weblinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.weblinks a{padding:8px 12px;border-radius:999px;background:var(--surface2);color:var(--accent);font-weight:600;font-size:14px;text-decoration:none}
 .panel{background:var(--surface);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
 label{font-size:13px;font-weight:700;color:var(--muted);display:flex;flex-direction:column;gap:6px}
 .field{width:100%;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16px;font-weight:500}
@@ -472,11 +475,12 @@ function pool(type){
 }
 /* repetición espaciada: priorizar cajas bajas */
 /* Solo se repiten las falladas: falladas primero, luego nuevas; las acertadas solo si no queda nada */
-function status(it){const p=S.prog[it.id];if(!p||p.r+p.w===0)return"new";const ok=p.ok!==undefined?p.ok:p.box>=1;return ok?"ok":"fail"}
-function pick(list,n){
+function status(it){const p=S.prog[it.id];if(p&&p.easy)return"ok";if(!p||p.r+p.w===0)return"new";const ok=p.ok!==undefined?p.ok:p.box>=1;return ok?"ok":"fail"}
+function pick(list,n,noFill){
+  /* Badakizkizun hitzak ez dira errepikatzen: lehenik huts egindakoak eta berriak */
   const fails=shuffle(list.filter(i=>status(i)==="fail")), fresh=shuffle(list.filter(i=>status(i)==="new")).sort((a,b)=>(b.maila||0)-(a.maila||0));
   let out=fails.slice(0,Math.ceil(n*.6)).concat(fresh).concat(fails.slice(Math.ceil(n*.6))).slice(0,n);
-  if(out.length<n){const done=list.filter(i=>status(i)==="ok").sort((a,b)=>(P(a.id).last||0)-(P(b.id).last||0));out=out.concat(done.slice(0,n-out.length))}
+  if(out.length<n&&!noFill){const done=list.filter(i=>status(i)==="ok").sort((a,b)=>(P(a.id).last||0)-(P(b.id).last||0));out=out.concat(done.slice(0,n-out.length))}
   return crescendo(out);
 }
 /* partidaren barruan, errazetik zailera: hitz laburrak eta berriak lehenik, luzeak eta huts egindakoak gero */
@@ -535,9 +539,10 @@ function renderHome(){
   </section>
   <section class="modes">
     <button class="mode hero champ" data-mode="surv"><span class="ic">${ic("crown")}</span><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><b>Txapelketa</b><span>Amaierarik gabe, 10 segundo galdera bakoitzeko (edo gero eta gutxiago, aukeran). 3 bizitza, segida-biderkatzailea eta laguntzak. Noraino iritsiko zara?</span><span class="rec">Errekorra: ${S.survBest||0} puntu</span></div></button>
-    ${(()=>{const d=(S.daily||{})[today()];return `<button class="mode daily${d?" done":""}" data-mode="daily" style="grid-column:1/-1;flex-direction:row;align-items:center;gap:14px;min-height:0"><span class="ic">${ic(d?"check":"cal")}</span><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><b>Eguneko erronka</b><span>${d?`Gaur eginda: ${d.right}/10 · ${d.score} puntu. Bihar, beste 10.`:`Zure mailako eguneko 10 hitz. Saiakera bakarra puntuatzen da.`}</span></div></button>`})()}
+    ${(()=>{const d=(S.daily||{})[today()];return `<button class="mode daily${d?" done":""}" data-mode="daily" style="grid-column:1/-1;flex-direction:row;align-items:center;gap:14px;min-height:0"><span class="ic">${ic(d?"check":"cal")}</span><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><b>Eguneko erronka</b><span>${(()=>{const n=dailyInfo();return (d?`Gaur eginda: ${d.right} asmatze · ${d.score} puntu. `:"")+(n.tot?`${n.nn} hitz berri, ${n.nf} huts egindako eta ${n.ne} esaera ikasteko (gehienez ${DAILY_MAX}). Badakizkizunak ez dira aterako.`:"Gaurkoa eginda! Bihar hitz berriak izango dituzu.")})()}</span></div></button>`})()}
     <div class="mode" style="grid-column:1/-1;gap:12px">
-      <button data-mode="write" style="display:flex;align-items:center;gap:14px;text-align:left;color:inherit"><span class="ic">${ic("clock")}</span><div style="display:flex;flex-direction:column;gap:2px"><b>Erlojupean</b><span>10 hitz erlojuaren kontra, 10 segundo bakoitzeko. Edozein esanahi zuzenek balio du.</span></div></button>
+      <button data-mode="write" style="display:flex;align-items:center;gap:14px;text-align:left;color:inherit"><span class="ic">${ic("clock")}</span><div style="display:flex;flex-direction:column;gap:2px"><b>Erlojupean</b><span>10 hitz erlojuaren kontra, ${BASE_S+(S.extraS||0)} segundo bakoitzeko. Edozein esanahi zuzenek balio du.</span></div></button>
+      ${S.extraS?`<button type="button" class="small-link" id="resettime" style="align-self:flex-start">Denbora: ${BASE_S+S.extraS} s · 10 s-ra itzuli</button>`:""}
       <label class="chk" for="shrink"><input type="checkbox" id="shrink" ${S.shrink?"checked":""}> Denbora murriztu zailtasuna igo ahala (gutxienez 5 s)</label>
     </div>
     <button class="mode" data-mode="quiz"><span class="ic">${ic("bolt")}</span><b>Azkar!</b><span>Aukeratu itzulpena 4 aukeren artean.</span></button>
@@ -555,6 +560,7 @@ function renderHome(){
   document.querySelectorAll("[data-gram]").forEach(b=>b.onclick=()=>startGram(b.dataset.gram));
   $("#lvls").querySelectorAll("button").forEach(b=>b.onclick=()=>{const l=+b.dataset.l;if(l===S.lvl)return;if(l>(S.maxLvl||1)){toast(LLOCK);return}S.lvl=l;S.diff=S.dmax[l]||1;ensureDaily();save();syncSettings();toast(`Maila: ${MAILA_NAMES[l]}`);renderHome()});
   const nd=$("#newday"); if(nd) nd.onclick=()=>{S.cat="today";save();start("write")};
+  const rt=$("#resettime"); if(rt) rt.onclick=()=>{S.extraS=0;save();renderHome();toast("10 segundo galdera bakoitzeko")};
   $("#shrink").onchange=e=>{S.shrink=e.target.checked;save();toast(S.shrink?`Orain ${qSecs(0)} s hasieran, gutxienez 5 s`:"10 segundo galdera bakoitzeko")};
   document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>start(b.dataset.mode));
   const sel=$(`.chip[aria-pressed="true"]`); if(sel&&sel.parentElement){const pe=sel.parentElement;pe.scrollLeft=sel.offsetLeft-pe.offsetLeft-(pe.clientWidth-sel.offsetWidth)/2}
@@ -567,20 +573,25 @@ function renderHome(){
 let G=null;
 function start(mode){
   if(mode==="img") return startImg();
-  if(mode==="write"||mode==="surv"||mode==="daily") return startTyped(mode);
+  if(mode==="daily") return startDaily();
+  if(mode==="write"||mode==="surv") return startTyped(mode);
   const type=mode==="esaera"?"esaera":"word";
+  if(type==="word"&&["all","today","daily"].includes(S.cat)&&pool("word").filter(i=>status(i)!=="ok").length<10) renewWords(true);
   const list=pool(type);
+  if(type==="esaera"&&!list.some(i=>status(i)!=="ok")){toast("Maila honetako esaera guztiak badakizkizu! Igo mailaz esaera berriak ikasteko.");return}
   const minN = mode==="cards"||mode==="write"?1:4;
   if(list.length<minN){toast(type==="esaera"?"Gehitu gutxienez 4 esaera":"Gai honek gutxienez 4 hitz behar ditu");return}
   const n = mode==="cards"?Math.min(15,list.length):Math.min(10,list.length);
-  G={mode,list,qs:pick(list,n),i:0,hearts:maxHearts(),maxH:maxHearts(),combo:0,xp:0,right:0,missed:[]};
+  const qs=pick(list,n,type==="esaera"||mode==="cards");
+  G={mode,list,qs,i:0,hearts:maxHearts(),maxH:maxHearts(),combo:0,xp:0,right:0,missed:[]};
   touchStreak(); save(); renderGame();
 }
 function closeGame(){cancelAnimationFrame(timerRAF);document.querySelectorAll(".bonus").forEach(b=>b.remove());G=null;$("#layer").innerHTML="";render()}
 function shell(inner){
+  if(G) G.askT=Date.now();
   const pct=Math.round(G.i/G.qs.length*100);
   G.fast=G.fast||0;
-  const hearts = G.mode!=="cards" ? `<div class="hearts" aria-label="${G.hearts} bizitza">${[...Array(G.maxH||3)].map((_,k)=>ic("heart",k<G.hearts?"":"off")).join("")}</div>`:`<span class="sub" style="font-variant-numeric:tabular-nums">${G.i+1}/${G.qs.length}</span>`;
+  const hearts = G.mode!=="cards"&&G.mode!=="daily" ? `<div class="hearts" aria-label="${G.hearts} bizitza">${[...Array(G.maxH||3)].map((_,k)=>ic("heart",k<G.hearts?"":"off")).join("")}</div>`:`<span class="sub" style="font-variant-numeric:tabular-nums">${G.i+1}/${G.qs.length}</span>`;
   $("#layer").innerHTML=`<div class="game"><div class="game-in">
     <div class="ghead"><button class="x" id="quit" aria-label="Irten">${ic("x")}</button><div class="bar"><i style="width:${pct}%"></i></div>${hearts}</div>
     <div class="combo">${G.combo>=3?`${G.combo} segidan!`:""}</div>
@@ -591,13 +602,21 @@ function renderGame(){
   if(G.i>=G.qs.length||G.hearts<=0) return endGame();
   if(G.mode==="quiz"&&G.verbNext&&G.hearts>0){const v=G.verbNext;G.verbNext=null;return verbTest(v,()=>renderGame())}
   if(G.mode==="quiz"&&(S.esCount||0)>=ES_EVERY&&pool('esaera').length>=4) return esaeraBonus(()=>renderGame());
-  ({quiz:qQuiz,esaera:qEsaera,cards:qCard,gram:qGram,img:qImg})[G.mode]();
+  ({quiz:qQuiz,esaera:qEsaera,cards:qCard,gram:qGram,img:qImg,daily:qDaily})[G.mode]();
+}
+const limS=()=>G&&G.secs?G.secs:BASE_S+(S.extraS||0);
+/* Lehen aldian azkar asmatzen den hitza «erraza» da: ikasitzat jotzen da eta ez da berriro aterako */
+function learnHook(it,ok,fresh,t){
+  if(!G) return;
+  if(t>=limS()*.8) G.slow=(G.slow||0)+1;
+  if(ok&&fresh&&it&&(it.type==="word"||it.type==="esaera")&&t<=limS()*.6){const p=P(it.id);p.easy=true;p.box=5;G.easyN=(G.easyN||0)+1;popup("Erraza! Ez da berriro aterako","hot");if(G.mode==="daily")dailyRefill()}
 }
 function award(ok,it){
-  mark(it,ok);
+  const fresh=status(it)==="new", t=G.askT?(Date.now()-G.askT)/1000:99;
+  mark(it,ok); learnHook(it,ok,fresh,t);
   if(G.mode==="quiz"&&hasVT(it)) G.verbNext=it;
   if(ok){G.combo++;G.right++;const g=10+Math.min(G.combo,5)*2;G.xp+=g;S.best=Math.max(S.best,G.combo);S.stats.correct=(S.stats.correct||0)+1;if(G.mode==='quiz')S.esCount=(S.esCount||0)+1;SFX.ok();popup("+"+g);if(G.combo===5||G.combo===10)confetti(50)}
-  else{G.combo=0;G.missed.push(it);SFX.bad();buzz(100);if(G.mode!=="cards")G.hearts--;requeue(it)}
+  else{G.combo=0;G.missed.push(it);SFX.bad();buzz(100);if(G.mode!=="cards"&&G.mode!=="daily")G.hearts--;requeue(it)}
   save();
 }
 function feedback(ok,title,body,ex,given,toEs){
@@ -614,7 +633,7 @@ const BAD_MSG=["Ez da hori","Ia-ia...","Hurrengoan!"];
 const rnd=a=>a[Math.random()*a.length|0];
 
 function qQuiz(){
-  const it=G.qs[G.i]; const toEs=S.diff===3?Math.random()<.5:S.dir==="eu";
+  const it=G.qs[G.i]; const toEs=G.mode==="daily"?!!G.dirs[it.id]:(S.diff===3?Math.random()<.5:S.dir==="eu");
   const q=toEs?it.eu:it.es, ans=toEs?it.es:it.eu;
   let cand=G.list.filter(x=>x.id!==it.id&&!sharesMeaning(x,it));
   if(S.diff>=2||G.i>=G.qs.length/2){const A=norm(alts(ans)[0]);const sc=x=>{const B=norm(alts(toEs?x.es:x.eu)[0]);return (x.cat===it.cat?0:2)+lev(A,B)/Math.max(A.length,B.length)+Math.random()*.6};cand=cand.sort((a,b)=>sc(a)-sc(b)).slice(0,6)}
@@ -632,10 +651,23 @@ function qQuiz(){
   });
 }
 function qEsaera(){
-  const it=G.qs[G.i];
-  const askMeaning = Math.random()<.4 || !it.gap;
-  if(askMeaning){
-    const opts=shuffle([it.es,...shuffle(G.list.filter(x=>x.id!==it.id)).slice(0,3).map(x=>x.es)]);
+  const it=G.qs[G.i], EL=(G.esList||G.list).filter(x=>x.type==="esaera");
+  const r=Math.random(), kind=r<.35?"meaning":(r<.7||!it.gap)?"reverse":"gap";
+  if(kind==="reverse"){
+    /* gaztelaniaz ematen da esanahia, eta euskarazko esaera aukeratu behar da */
+    const opts=shuffle([it.eu,...shuffle(EL.filter(x=>x.id!==it.id)).slice(0,3).map(x=>x.eu)]);
+    shell(`<div class="prompt"><div class="eyebrow">Zein esaerak esan nahi du hau?</div><div class="q long">${esc(it.es)}</div></div>
+    <div class="opts">${opts.map(o=>`<button class="opt" style="font-size:16px">${esc(o)}</button>`).join("")}</div>`);
+    document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+      const ok=b.textContent===it.eu;
+      document.querySelectorAll(".opt").forEach(o=>{o.disabled=true;if(o.textContent===it.eu)o.classList.add("ok")});
+      if(!ok)b.classList.add("bad"); award(ok,it); $(".opts").remove();
+      feedback(ok,ok?rnd(OK_MSG):rnd(BAD_MSG),`<b>${esc(it.eu)}</b>`,esc(it.es));
+    });
+    return;
+  }
+  if(kind==="meaning"){
+    const opts=shuffle([it.es,...shuffle(EL.filter(x=>x.id!==it.id)).slice(0,3).map(x=>x.es)]);
     shell(`<div class="prompt"><div class="eyebrow">Zer esan nahi du esaera honek?</div><div class="q long">«${esc(it.eu)}»</div></div>
     <div class="opts">${opts.map(o=>`<button class="opt" style="font-size:16px">${esc(o)}</button>`).join("")}</div>`);
     document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
@@ -647,9 +679,9 @@ function qEsaera(){
   } else {
     const gapRe=new RegExp(`\\b${it.gap}\\b`);
     const parts=it.eu.split(gapRe);
-    const others=shuffle(G.list.filter(x=>x.id!==it.id&&x.gap&&x.gap.toLowerCase()!==it.gap.toLowerCase())).slice(0,3).map(x=>x.gap.toLowerCase());
+    const others=shuffle(EL.filter(x=>x.id!==it.id&&x.gap&&x.gap.toLowerCase()!==it.gap.toLowerCase())).slice(0,3).map(x=>x.gap.toLowerCase());
     const opts=shuffle([it.gap.toLowerCase(),...others]);
-    shell(`<div class="prompt"><div class="eyebrow">Osatu esaera · Completa</div><div class="q long">«${esc(parts[0])}<span class="gap">&nbsp;?&nbsp;</span>${esc(parts.slice(1).join(it.gap))}»</div><div class="sub">${esc(it.es)}</div></div>
+    shell(`<div class="prompt"><div class="eyebrow">Osatu esaera</div><div class="q long">«${esc(parts[0])}<span class="gap">&nbsp;?&nbsp;</span>${esc(parts.slice(1).join(it.gap))}»</div><div class="sub">${esc(it.es)}</div></div>
     <div class="opts" style="grid-template-columns:1fr 1fr">${opts.map(o=>`<button class="opt">${esc(o)}</button>`).join("")}</div>`);
     document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
       const ok=b.textContent===it.gap.toLowerCase();
@@ -742,16 +774,51 @@ function seeded(seed){let h=1779033703^seed.length;for(let i=0;i<seed.length;i++
   return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return((h^=h>>>16)>>>0)/4294967296}}
 function dailyWords(){const r=seeded("hitz-"+today()+"-"+S.lvl);const l=DEFAULT_ITEMS.filter(i=>i.type==="word"&&i.maila===S.lvl).slice();
   for(let i=l.length-1;i>0;i--){const j=r()*(i+1)|0;[l[i],l[j]]=[l[j],l[i]]}return l.slice(0,10)}
+/* EGUNEKO ERRONKA: huts egindakoak + hitz berriak + esaera berriak, gehienez 50, errazetik zailera.
+   Badakizkizunak ez dira ateratzen; lehen aldian azkar asmatzen duzuna «erraza» da eta beste hitz berri bat sartzen da. */
+const DAILY_MAX=50;
+function dailyItems(){
+  const lv=S.lvl;
+  if(words().filter(i=>(i.maila||1)===lv&&status(i)==="new").length<25) renewWords(true);
+  const W=words(), fails=crescendo(W.filter(i=>!i.mine&&(i.maila||1)<=lv&&status(i)==="fail")).slice(0,20);
+  const fresh=crescendo(W.filter(i=>(i.maila||1)===lv&&status(i)==="new"));
+  const esa=shuffle(esaerak().filter(i=>!i.mine&&(i.maila||1)<=lv&&status(i)!=="ok"));
+  const room=DAILY_MAX-fails.length, nE=Math.min(esa.length,Math.max(esa.length?1:0,Math.round(room/8)));
+  const nw=fresh.slice(0,room-nE); const out=[]; let f=0,e=0;
+  nw.forEach((w,k)=>{out.push(w);if(k%3===2&&f<fails.length)out.push(fails[f++]);if(k%8===7&&e<nE)out.push(esa[e++])});
+  while(f<fails.length)out.push(fails[f++]); while(e<nE)out.push(esa[e++]);
+  return out.slice(0,DAILY_MAX);
+}
+function dailyRefill(){
+  const used=new Set(G.qs.map(q=>q.id));
+  const nx=crescendo(words().filter(i=>(i.maila||1)===S.lvl&&status(i)==="new"&&!used.has(i.id)))[0];
+  if(nx&&G.qs.length<DAILY_MAX+10){G.qs.push(nx);G.total=G.qs.length}
+}
+function startDaily(){
+  const qs=dailyItems();
+  if(!qs.length){toast("Gaur ez dago ikasteko ezer berririk. Bihar hitz berriak izango dituzu!");return}
+  const lv=S.lvl, list=words().filter(i=>(i.maila||1)<=lv);
+  G={mode:"daily",list,esList:esaerak(),qs,total:qs.length,i:0,hearts:3,maxH:3,combo:0,xp:0,right:0,missed:[],dirs:{}};
+  qs.forEach(q=>G.dirs[q.id]=Math.random()<.5);
+  touchStreak(); save(); renderGame();
+}
+function qDaily(){const it=G.qs[G.i]; return it.type==="esaera"?qEsaera():qQuiz()}
+function dailyInfo(){
+  const lv=S.lvl, W=words();
+  const nf=Math.min(20,W.filter(i=>!i.mine&&(i.maila||1)<=lv&&status(i)==="fail").length), nn=W.filter(i=>(i.maila||1)===lv&&status(i)==="new").length, ne=esaerak().filter(i=>!i.mine&&(i.maila||1)<=lv&&status(i)!=="ok").length;
+  return {nf,nn,ne,tot:Math.min(DAILY_MAX,nf+nn+Math.min(ne,6))};
+}
 function dailyDir(){return seeded("dir-"+today())()<.5?"eu":"es"}
 /* Denbora: galdera bakoitzeko 10 segundo beti. «Denbora murriztu» aktibatuta badago, zailtasuna eta maila igo ahala
    eta partidan aurrera egin ahala gutxitzen da, baina inoiz ez 5 segundotik behera. */
 const BASE_S=10, MIN_S=5;
 const dStep=()=>(S.diff-1)+(S.lvl-1)*.5;
-function qSecs(k=0,total=10){if(!S.shrink)return BASE_S;const ramp=total>1?k/(total-1):0;return Math.max(MIN_S,Math.round(BASE_S-dStep()-ramp*2))}
-const survSecs=r=>S.shrink?Math.max(MIN_S,BASE_S-dStep()-r*.2):BASE_S;
+function qSecs(k=0,total=10){const B=BASE_S+(S.extraS||0);if(!S.shrink)return B;const ramp=total>1?k/(total-1):0;return Math.max(MIN_S,Math.round(B-dStep()-ramp*2))}
+const survSecs=r=>{const B=BASE_S+(S.extraS||0);return S.shrink?Math.max(MIN_S,B-dStep()-r*.2):B};
 
 function startTyped(mode){
-  const list = mode==="daily"?dailyWords():pool("word");
+  if(mode==="write"&&["all","today","daily"].includes(S.cat)&&pool("word").filter(i=>status(i)!=="ok").length<10) renewWords(true);
+  const list = pool("word");
   if(!list.length){toast("Gai honek ez du hitzik");return}
   const n = mode==="surv"?Infinity:Math.min(10,list.length);
   G={mode,list,qs:mode==="surv"?[]:(mode==="daily"?list:pick(list,n)),total:n,i:0,hearts:maxHearts(),maxH:maxHearts(),sinceGram:0,combo:0,xp:0,right:0,missed:[],freeze:1,fast:0,
@@ -805,7 +872,7 @@ function nextTyped(first){
     G.secs = G.mode==="surv"?survSecs(G.right):qSecs(G.i,G.total);
   const q=toEs?it.eu:it.es;
   $("#qeye").textContent=toEs?"Idatzi gaztelaniaz":"Idatzi euskaraz";
-  const qe=$("#q"); qe.textContent=q; qe.className="q pop-in"+(q.length>18?" long":""); $("#qsay").innerHTML=toEs?sayBtn(it.eu):""; wireSay($("#qsay"));
+  G.askT=Date.now(); const qe=$("#q"); qe.textContent=q; qe.className="q pop-in"+(q.length>18?" long":""); $("#qsay").innerHTML=toEs?sayBtn(it.eu):""; wireSay($("#qsay"));
   $("#hint").textContent=""; $("#fb").innerHTML="";
   const inp=$("#win"); inp.value=""; inp.readOnly=false; inp.placeholder=toEs?"Zure erantzuna (gaztelaniaz)…":"Zure erantzuna…"; inp.className="inp";
   $("#go").textContent="Egiaztatu"; document.querySelector(".powers").hidden=false;
@@ -830,7 +897,7 @@ function finishTyped(timeout,skipped){
   if(G.phase!=="ask") return; G.phase="fb"; cancelAnimationFrame(timerRAF);
   const it=G.cur, toEs=G.dir==="eu", inp=$("#win"), used=G.secs-G.left;
   const r=timeout?{ok:false}:check(inp.value,G.ans,toEs);
-  mark(it,r.ok);
+  const fresh0=status(it)==="new"; mark(it,r.ok); learnHook(it,r.ok,fresh0,timeout?G.secs:used);
   if(hasVT(it)) G.verbNext=it;
   const q=toEs?it.eu:it.es;
   const list=`<span class="sub">${G.ans.length>1?"Erantzun zuzenak":"Erantzuna"}:</span> ${G.ans.map(a=>`<span class="tag${r.hit===a?" hit":""}">${esc(a)}</span>`).join(" ")}`;
@@ -862,7 +929,7 @@ function finishTyped(timeout,skipped){
   if(r.ok&&G.hearts>0&&G.i+1<G.total){const id=G.i;setTimeout(()=>{if(G&&G.phase==="fb"&&G.i===id)nextTyped()},r.typo||G.ans.length>1?1700:900)}
 }
 
-function requeue(it){G.again=G.again||{};if(G.mode==='surv'||G.mode==='daily'||G.again[it.id])return;G.again[it.id]=1;G.qs.push(it);if(G.total!==undefined)G.total=G.qs.length}
+function requeue(it){G.again=G.again||{};if(G.mode==='surv'||G.again[it.id]||(G.mode==="daily"&&G.qs.length>=60))return;G.again[it.id]=1;G.qs.push(it);if(G.total!==undefined)G.total=G.qs.length}
 /* ---------- TEST DE VERBO: tras cada verbo, una frase para conjugar ---------- */
 const isVerb=it=>it&&it.type==="word"&&(it.cat==="Aditzak"||/(ar|er|ir)(se)?$/.test(alts(it.es)[0]||""));
 const vqBusy={};
@@ -1199,7 +1266,7 @@ function qGram(){
   const q=G.qs[G.i];
   shell(`<div id="ghost" class="ghost"></div>`);
   const host=$("#ghost");
-  gramBody(host,q,S.shrink?Math.max(12,22-2*dStep()):22,(ok,val,timeout,used)=>{
+  gramBody(host,q,(S.shrink?Math.max(12,22-2*dStep()):22)+(S.extraS||0),(ok,val,timeout,used)=>{
     const it={id:q.id,eu:q.eu.replace("___",q.ans),es:q.es,type:"gram"};
     G.qs[G.i]={...q,eu:it.eu};
     award(ok,it);
@@ -1218,7 +1285,7 @@ function gramOverlay(done){
   ov.innerHTML=`<div class="bonus-in gram"><div class="bonus-tag gtag">${ic("pen")} Gramatika!</div><div id="gob" style="display:flex;flex-direction:column;gap:14px"></div></div>`;
   document.body.appendChild(ov); SFX.up();
   const host=ov.querySelector("#gob");
-  gramBody(host,q,S.shrink?Math.max(10,18-2*dStep()):18,(ok,val,timeout)=>{
+  gramBody(host,q,(S.shrink?Math.max(10,18-2*dStep()):18)+(S.extraS||0),(ok,val,timeout)=>{
     mark({id:q.id},ok);
     if(ok){if(G)G.xp+=30;S.stats[q.kind==="conj"?"gramConj":"gramDecl"]=(S.stats[q.kind==="conj"?"gramConj":"gramDecl"]||0)+1;LP()[q.kind==="conj"?"conj":"decl"]++;SFX.ok();popup("+30")}
     else{SFX.bad();buzz(120);if(G){G.hearts--;G.combo=0;G.missed.push({id:q.id,eu:q.eu.replace("___",q.ans),es:q.es})}}
@@ -1282,11 +1349,11 @@ function missingText(p){
   return "Falta zaizu: "+(m.length>1?m.slice(0,-1).join(", ")+" eta "+m[m.length-1]:m[0])+".";
 }
 function checkLevelUp(){let up=false;while(S.lvl<5&&lvlProgress().done){S.lvl++;up=true}if(up){S.maxLvl=Math.max(S.maxLvl||1,S.lvl);S.diff=1;S.dmax[S.lvl]=Math.max(1,S.dmax[S.lvl]||1);ensureDaily();save();syncSettings()}return up}
-function renewWords(){
-  const used=new Set(Object.values(S.unl||{}).flat());
-  const next=BANK.filter(b=>!used.has(b.id)&&(b.maila||1)===S.lvl).slice(0,30).map(b=>b.id);
-  if(!next.length){toast("Maila honetako hitz guztiak desblokeatuta daude");return}
-  S.unl[`${today()}#${S.lvl}#${Date.now()}`]=next; ensureDaily(); S.cat="today"; save(); renderHome(); toast(`${next.length} hitz berri prest`);
+function renewWords(quiet){
+  S.unl=S.unl||{};
+  const n=unlockFor(`${today()}#${S.lvl}#${Date.now()}`,quiet?DAY_N:30);
+  if(!n){if(!quiet)toast("Maila honetako hitz guztiak desblokeatuta daude");return 0}
+  ensureDaily(); save(); if(!quiet){S.cat="today";save();renderHome();toast(`${n} hitz berri prest`)} return n;
 }
 /* ---------- MEDALLAS ---------- */
 const MEDALS=[
@@ -1343,6 +1410,8 @@ function endGame(){
      <h2>${title}</h2>
      <p class="sub" style="margin:0">${sub}</p>
      ${extra?`<p class="sub" style="margin:0">${extra}</p>`:""}
+     ${(G.slow||0)>=3&&(S.extraS||0)<10?`<div class="lvlup slowbox"><small>Denbora gehiago?</small><span>Erantzuteko denbora gehiago behar duzula dirudi. ${BASE_S+(S.extraS||0)+5} segundo nahi dituzu galdera bakoitzeko?</span><button class="big" id="moretime" type="button">Bai, +5 segundo</button></div>`:""}
+     ${G.easyN?`<p class="sub" style="margin:0">${G.easyN} hitz «erraz» markatu dira: ikasitzat jotzen dira eta ez dira berriro aterako.</p>`:""}
      ${goalNew&&!leveled?`<div class="lvlup"><small>Erronka beteta</small><b>${goalNew}</b><span>Maila-bideko joko bat gehiago osatu duzu.</span></div>`:""}
      ${stepped&&!leveled?`<div class="lvlup"><small>Zailtasuna igo da</small><b>${["Normala","Zaila","Oso zaila"][S.diff-1]}</b><span>Hurrengo partidak zailagoak izango dira.</span></div>`:""}
      ${leveled?`<div class="lvlup"><small>Maila berria</small><b>${MAILA_NAMES[S.lvl]}</b><span>Hitz zailagoak desblokeatu dira${S.lvl>=4?" eta Txapelketa azkarragoa da":""}. Zailtasuna Normala mailatik hasiko da berriro.</span></div>`:(()=>{const p=lvlProgress();return S.lvl<5?`<p class="sub" style="margin:0">${MAILA_NAMES[S.lvl+1].split(" ")[0]} mailarantz: % ${p.pct} eginda. ${missingText(p)}</p>`:""})()}
@@ -1355,8 +1424,9 @@ function endGame(){
   if(leveled){setTimeout(()=>{confetti(180);SFX.up()},250)}
   else if(record||(!lost&&G.right===total&&total>=5)){setTimeout(()=>{confetti(140);SFX.up()},250)}
   const mode=G.mode, res=G.right, pts=G.xp;
-  const sh=$("#share"); if(sh) sh.onclick=()=>{const txt=`Hitz Jokoa · ${today()}\nEguneko erronka: ${res}/10 · ${pts} puntu`;
+  const sh=$("#share"); if(sh) sh.onclick=()=>{const txt=`Hitz Jokoa · ${today()}\nEguneko erronka: ${res} asmatze · ${pts} puntu`;
     navigator.clipboard.writeText(txt).then(()=>toast("Kopiatuta")).catch(()=>toast(txt))};
+  const mt=$("#moretime"); if(mt) mt.onclick=()=>{S.extraS=Math.min(10,(S.extraS||0)+5);save();mt.disabled=true;mt.textContent=`Eginda: ${BASE_S+S.extraS} segundo`;toast(`${BASE_S+S.extraS} segundo galdera bakoitzeko`)};
   $("#home").onclick=closeGame; $("#again").onclick=()=>{$("#layer").innerHTML="";start(mode)};
   wireSay(); checkMedals();
 }
@@ -1673,17 +1743,18 @@ const BANK_DAYS=[
  ["sarri","a menudo","Lokailuak",3,"Sinonimoa: maiz."],
  ["inoiz","nunca / alguna vez","Lokailuak",3,"Ezezkoarekin «nunca» da (ez dut inoiz ikusi); galderan, «alguna vez»."]]
 ];
+BANK_DAYS.push([["kafea", "el café", "Janaria", 1], ["azukrea", "el azúcar", "Janaria", 1], ["ilea", "el pelo", "Gorputza", 1], ["hortza", "el diente", "Gorputza", 1], ["gaur", "hoy", "Denbora", 1], ["astelehena", "el lunes", "Denbora", 1], ["asteartea", "el martes", "Denbora", 1], ["asteazkena", "el miércoles", "Denbora", 1], ["osteguna", "el jueves", "Denbora", 1], ["ostirala", "el viernes", "Denbora", 1], ["larunbata", "el sábado", "Denbora", 1], ["igandea", "el domingo", "Denbora", 1], ["urtea", "el año", "Denbora", 1], ["ordua", "la hora", "Denbora", 1], ["ona", "bueno", "Izenondoak", 1], ["txarra", "malo", "Izenondoak", 1], ["bat", "uno", "Zenbakiak", 1], ["bi", "dos", "Zenbakiak", 1], ["hiru", "tres", "Zenbakiak", 1], ["lau", "cuatro", "Zenbakiak", 1], ["bost", "cinco", "Zenbakiak", 1], ["sei", "seis", "Zenbakiak", 1], ["zazpi", "siete", "Zenbakiak", 1], ["zortzi", "ocho", "Zenbakiak", 1], ["bederatzi", "nueve", "Zenbakiak", 1], ["hamar", "diez", "Zenbakiak", 1], ["kaixo", "hola", "Agurrak", 1], ["agur", "adiós", "Agurrak", 1], ["eskerrik asko", "gracias", "Agurrak", 1], ["mesedez", "por favor", "Agurrak", 1], ["bai", "sí", "Agurrak", 1], ["ez", "no", "Agurrak", 1], ["autobusa", "el autobús", "Garraioa", 2], ["trena", "el tren", "Garraioa", 2], ["hegazkina", "el avión", "Garraioa", 2], ["dirua", "el dinero", "Erosketak", 2], ["prezioa", "el precio", "Erosketak", 2], ["merkea", "barato", "Erosketak", 2], ["garestia", "caro", "Erosketak", 2], ["arropa", "la ropa", "Arropa", 2], ["alkandora", "la camisa", "Arropa", 2], ["galtzak", "los pantalones", "Arropa", 2], ["oinetakoak", "los zapatos", "Arropa", 2], ["jertsea", "el jersey", "Arropa", 2], ["ospitalea", "el hospital", "Osasuna", 2], ["farmazia", "la farmacia", "Osasuna", 2], ["sendagaia", "el medicamento", "Osasuna", 2], ["sukarra", "la fiebre", "Osasuna", 2], ["eztula", "la tos", "Osasuna", 2], ["hotzeria", "el resfriado", "Osasuna", 2], ["bulegoa", "la oficina", "Lana", 2], ["ordenagailua", "el ordenador", "Lana", 2], ["telefonoa", "el teléfono", "Lana", 2], ["gutuna", "la carta", "Lana", 2], ["liburua", "el libro", "Ikasketak", 2], ["hiztegia", "el diccionario", "Ikasketak", 2], ["arkatza", "el lápiz", "Ikasketak", 2], ["udaberria", "la primavera", "Denbora", 2], ["uda", "el verano", "Denbora", 2], ["udazkena", "el otoño", "Denbora", 2], ["negua", "el invierno", "Denbora", 2], ["beti", "siempre", "Denbora", 2], ["batzuetan", "a veces", "Denbora", 2], ["askotan", "muchas veces", "Denbora", 2], ["hurbil", "cerca", "Lekua", 2], ["urrun", "lejos", "Lekua", 2], ["ezkerrean", "a la izquierda", "Lekua", 2], ["eskuinean", "a la derecha", "Lekua", 2], ["aurrean", "delante", "Lekua", 2], ["atzean", "detrás", "Lekua", 2], ["osasun-txartela", "la tarjeta sanitaria", "Osasuna", 3], ["txanda", "el turno", "Lana", 3], ["ordutegia", "el horario", "Lana", 3], ["lankidea", "el compañero de trabajo", "Lana", 3], ["kontratua", "el contrato", "Lana", 3], ["greba", "la huelga", "Lana", 3], ["sindikatua", "el sindicato", "Lana", 3], ["erizaina", "el enfermero / la enfermera", "Osasuna", 3], ["gaixoa", "el enfermo / el paciente", "Osasuna", 3], ["ebakuntza", "la operación (quirúrgica)", "Osasuna", 3], ["larrialdiak", "urgencias", "Osasuna", 3], ["hitzordua", "la cita", "Osasuna", 3], ["agiria", "el documento", "Lana", 3], ["baimena", "el permiso", "Lana", 3], ["ikastaroa", "el curso", "Ikasketak", 3], ["azterketa", "el examen", "Ikasketak", 3], ["oposizioa", "la oposición", "Lana", 3], ["lan-poltsa", "la bolsa de trabajo", "Lana", 3], ["lekualdaketa", "el traslado", "Lana", 3], ["erretiroa", "la jubilación", "Lana", 3], ["aldarrikapena", "la reivindicación", "Gizartea", 4], ["negoziazioa", "la negociación", "Gizartea", 4], ["hitzarmena", "el convenio", "Gizartea", 4], ["proposamena", "la propuesta", "Gizartea", 4], ["erabakia", "la decisión", "Gizartea", 4], ["pribatizazioa", "la privatización", "Gizartea", 4], ["lan-baldintzak", "las condiciones laborales", "Lana", 4], ["plantilla", "la plantilla", "Lana", 4], ["ahalmena", "la capacidad", "Abstraktuak", 5], ["ikuspegia", "el punto de vista", "Abstraktuak", 5], ["erronka", "el reto", "Abstraktuak", 5], ["iraunkortasuna", "la sostenibilidad", "Abstraktuak", 5], ["elkartasuna", "la solidaridad", "Abstraktuak", 5], ["konpromisoa", "el compromiso", "Abstraktuak", 5], ["eraginkortasuna", "la eficacia", "Abstraktuak", 5]]);
 const BANK=[]; BANK_DAYS.forEach((day,d)=>day.forEach(([eu,es,cat,maila,nota,ex],i)=>BANK.push({id:"k-"+d+"-"+i,eu,es,cat,maila,nota,ex,type:"word"})));
+/* Hitz berriak egunero, jolastu ala ez: falta den egun bakoitzeko DAY_N hitz (gehienez 5 egunekoak pilatzen dira) */
+const DAY_N=10;
+const addDays=(t,k)=>{const d=new Date(t+"T12:00:00");d.setDate(d.getDate()+k);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`};
+const dayDiff=(a,b)=>Math.round((new Date(b+"T12:00:00")-new Date(a+"T12:00:00"))/864e5);
+function unlockFor(key,n){const used=new Set(Object.values(S.unl).flat());const next=BANK.filter(b=>!used.has(b.id)&&(b.maila||1)===S.lvl).slice(0,n).map(b=>b.id);if(next.length)S.unl[key]=next;return next.length}
 function ensureDaily(){
   S.unl=S.unl||{};
-  // migración: las 30 del 29-10-2026 ya se mostraron ese día
-  const t=today();
-  const key=t+"#"+S.lvl;
-  if(!S.unl[key]&&!(S.unl[t]&&BANK.filter(b=>S.unl[t].includes(b.id)).every(b=>(b.maila||1)===S.lvl))){
-    const used=new Set(Object.values(S.unl).flat());
-    const next=BANK.filter(b=>!used.has(b.id)&&(b.maila||1)===S.lvl).slice(0,30).map(b=>b.id);
-    if(next.length){S.unl[key]=next;save()}
-  }
+  const t=today(); const miss=S.lastUnl?Math.min(5,Math.max(0,dayDiff(S.lastUnl,t))):1;
+  for(let k=Math.max(miss,1)-1;k>=0;k--){const d=addDays(t,-k);if(!S.unl[d+"#"+S.lvl]&&!(k===0&&S.unl[t]&&BANK.filter(b=>S.unl[t].includes(b.id)).every(b=>(b.maila||1)===S.lvl)))unlockFor(d+"#"+S.lvl,DAY_N)}
+  S.lastUnl=t; save();
   const dayOf={}; Object.entries(S.unl).forEach(([d,ids])=>ids.forEach(id=>dayOf[id]=d.split("#")[0]));
   DAILY=BANK.filter(b=>dayOf[b.id]).map(b=>({...b,day:dayOf[b.id]}));
 }
@@ -2108,27 +2179,26 @@ function findDef(eu){
     return null;
   });
 }
-function hwdWord(){
-  const l=items().filter(i=>i.type==="word"&&(i.maila||1)===(S.lvl||1)).sort((a,b)=>a.id<b.id?-1:1);
-  if(!l.length) return null;
-  return l[Math.floor(seeded("hwd-"+today())()*l.length)];
-}
+/* EGUNEKO BERTSOA. Jabari publikoko bertsoak bakarrik (XIX. mendeko egileak eta herri-bertso anonimoak):
+   gaur egungo bertsolarien bertsoek egile-eskubideak dituzte eta ez dira hemen sartzen. */
+const BERTSOAK=[
+  {t:"Gernikako arbola da bedeinkatua\neuskaldunen artean guztiz maitatua:\neman ta zabal zazu munduan frutua,\nadoratzen zaitugu, arbola santua.",a:"Jose Mari Iparragirre",y:"1853",w:"Gernikako arbola",g:[["bedeinkatua","bendito"],["guztiz","totalmente"],["eman ta zabal zazu","da y extiende"],["frutua","el fruto"]]},
+  {t:"Mila urte inguru da esaten dutela\nJainkoak jarri zuela Gernikako arbola:\nzaude bada zutikan, orain da denbora,\neroritzen bazera, erraz galdu gera.",a:"Jose Mari Iparragirre",y:"1853",w:"Gernikako arbola",g:[["mila urte inguru","unos mil años"],["zutikan","de pie"],["eroritzen bazera","si te caes"],["galdu gera","estamos perdidos"]]},
+  {t:"Nagusi jauna, auxen da lana,\namak bigaltzen nau berorrengana.\n— Ai, bigaldubo bazinduke maiz!\nZu ikusita konsolatzen naiz.",a:"Bilintx",y:"XIX. mendea",w:"Juana Bixenta Olabe",g:[["nagusi jauna","señor amo"],["bigaltzen nau","me envía (bidaltzen)"],["maiz","a menudo"],["konsolatzen naiz","me consuelo"]]},
+  {t:"Beraz bertatik nua etxera\npoz aundi bat amari ematera;\noraiñ ariyo, nagusi jauna,\npresaka juan biat amagana.",a:"Bilintx",y:"XIX. mendea",w:"Juana Bixenta Olabe",g:[["bertatik","enseguida"],["nua","voy (noa)"],["ariyo","adiós (adio)"],["presaka","deprisa"]]},
+  {t:"Amak ezkondu ninduen\nhamabost urtekin,\nsenarrak bazituen\nlarogei berakin,\neta ni, neskatila gaztea,\nagure zaharrakin.",a:"Herri-bertsoa (anonimoa)",y:"herrikoia",w:"Amak ezkondu ninduen",g:[["ezkondu ninduen","me casó"],["larogei","ochenta"],["neskatila","muchacha"],["agure zaharra","el anciano"]]},
+  {t:"Ama begira zazu\nleihotik plazara:\nni bezalakorikan\nplazan bai ote dan?",a:"Herri-bertsoa (anonimoa)",y:"herrikoia",w:"Ama begira zazu",g:[["begira zazu","mira"],["leihotik","desde la ventana"],["ni bezalakorik","alguien como yo"],["bai ote dan","si habrá"]]},
+  {t:"Begiak erne ditut,\nbi zangoak arin:\nhoinbertze dohainekin\nez nauke mutxurdin.",a:"Herri-bertsoa (anonimoa)",y:"herrikoia",w:"Ama begira zazu",g:[["erne","despiertos, atentos"],["zangoak","las piernas"],["dohainak","los dones"],["mutxurdin","solterona"]]}
+];
+function bertsoToday(){return BERTSOAK[Math.floor(seeded("bertso-"+today())()*BERTSOAK.length)]}
 function renderHwd(){
   const box=$("#hwd"); if(!box) return;
-  const it=hwdWord(); if(!it){box.remove();return}
-  const w=baseEu(it.eu);
-  box.innerHTML=`<div class="eyebrow">Hitza eguneko</div>
-    <div class="hwd"><div style="display:flex;flex-direction:column;gap:2px;min-width:0">
-      <div class="w"><b>${esc(it.eu)}</b>${sayBtn(it.eu)}</div>
-      <span class="es">${esc(it.es)}</span>${it.ex?`<span class="sub">${esc(it.ex)}</span>`:""}</div>
-      <img id="hwdimg" alt="" hidden referrerpolicy="no-referrer">
-      <p class="def sub" id="hwddef" hidden></p>
-      <div class="links"><a href="https://hiztegiak.elhuyar.eus/eu_es/${encodeURIComponent(w)}" target="_blank" rel="noopener">Elhuyar hiztegia</a><a href="https://www.euskaltzaindia.eus/hiztegibatua" target="_blank" rel="noopener">Hiztegi Batua</a></div>
-    </div>`;
-  wireSay(box);
-  if(S.net===false) return;
-  findImage(it).then(im=>{const el=$("#hwdimg");if(!im||!el)return;el.onload=()=>{el.hidden=false};el.alt=w;el.src=im.src});
-  findDef(it.eu).then(d=>{const el=$("#hwddef");if(!d||!el)return;el.hidden=false;el.innerHTML=`<b>Wikiztegia:</b> ${esc(d.t)} <a href="${esc(d.u)}" target="_blank" rel="noopener" style="color:var(--accent)">Gehiago</a>`});
+  const b=bertsoToday();
+  box.innerHTML=`<div class="eyebrow">Eguneko bertsoa</div>
+    <blockquote class="bertso">${esc(b.t).replace(/\n/g,"<br>")}</blockquote>
+    <p class="sub" style="margin:0"><b>${esc(b.a)}</b> · «${esc(b.w)}» · ${esc(b.y)}</p>
+    <details class="bgloss"><summary class="small-link">Hiztegitxoa</summary><div class="list">${b.g.map(([e,c])=>`<div class="li"><div class="t"><b>${esc(e)}</b><span>${esc(c)}</span></div></div>`).join("")}</div></details>
+    <p class="sub" style="margin:0;font-size:12px">Jabari publikoko bertsoak: idazkera zaharra jatorrizkoan bezala uzten da.</p>`;
 }
 
 /* ---------- ENTZUN: irratiak zuzenean eta GUAUko podcastak, jokatu bitartean ere ----------
@@ -2150,8 +2220,15 @@ const RADIO_OK=[
   [/antxeta/,"Antxeta Irratia","Bidasoa"],
   [/segura irratia/,"Segura Irratia","Goierri"],
   [/ataun irratia/,"Ataun Irratia","Ataun"],
-  [/oiartzun irratia/,"Oiartzun Irratia","Oiartzun"]
+  [/oiartzun irratia/,"Oiartzun Irratia","Oiartzun"],
+  [/^(eitb )?gaztea/,"Gaztea","EITB"],
+  [/bizkaia irratia/,"Bizkaia Irratia","Bilbo"],
+  [/bilbo hiria/,"Bilbo Hiria Irratia","Bilbo"],
+  [/xiberoko botza/,"Xiberoko Botza","Zuberoa · Euskal Irratiak"]
 ];
+/* Erabiltzaileak gomendatutako irrati eta podcast-plataformen webguneak */
+const RADIO_WEB=[["Euskadi Irratia","https://www.eitb.eus/eu/irratia/euskadi-irratia/"],["Gaztea","https://www.eitb.eus/eu/gaztea/"],["EITB Euskal Kantak","https://www.eitb.eus/eu/irratia/"],["Bizkaia Irratia","https://www.bizkaiairratia.eus/"],["Euskal Irratiak","https://www.euskalirratiak.eus/"],["Euskalerria Irratia","https://www.euskalerriairratia.eus/"],["Bilbo Hiria Irratia","https://www.bilbohiria.eus/"]];
+const POD_WEB=[["Podcastak.eus","https://podcastak.eus/"],["ZuZeu Podcast","https://podcast.eus/"],["Berria Podcastak","https://www.berria.eus/podcastak/"],["GUAU / EITB Audio","https://www.eitb.eus/eu/audioak/"],["ON! Podkastak","https://on.eus/euskaraz-goza/podkastak/"]];
 const RADIO_FALLBACK=[];
 const GUAU_PODS=[
   {id:1257,t:"Barruan gaude",d:"Oier Aranbalek gonbidatuen etxeetan egindako solasaldiak.",w:"https://guau.eus"},
@@ -2167,7 +2244,7 @@ async function tget(url,ms=12000){const c=new AbortController(),t=setTimeout(()=
   try{const r=await fetch(url,{signal:c.signal,credentials:"omit"});if(!r.ok)throw new Error("http "+r.status);return await r.text()}finally{clearTimeout(t)}}
 async function loadRadios(){
   if(radioList) return radioList;
-  const c=NC.r2; if(c&&Date.now()-c.t<864e5&&c.v&&c.v.length) return radioList=c.v;
+  const c=NC.r3; if(c&&Date.now()-c.t<864e5&&c.v&&c.v.length) return radioList=c.v;
   for(const sv of RB){
     try{
       const all=[];
@@ -2179,7 +2256,7 @@ async function loadRadios(){
         const ok=RADIO_OK.find(r=>r[0].test(k)); if(!ok) continue;
         if(!best[ok[1]]||(+x.clickcount||0)>(+best[ok[1]].clicks||0)) best[ok[1]]={n:ok[1],w:ok[2],u,clicks:+x.clickcount||0}}
       const out=RADIO_OK.map(r=>best[r[1]]).filter(Boolean).map(({n,w,u})=>({n,w,u}));
-      if(out.length){NC.r2={v:out,t:Date.now()};ncSave();return radioList=out}
+      if(out.length){NC.r3={v:out,t:Date.now()};ncSave();return radioList=out}
     }catch(e){}
   }
   radioErr=true; return radioList=RADIO_FALLBACK;
@@ -2235,11 +2312,13 @@ function renderListen(){
   <section style="display:flex;flex-direction:column;gap:4px"><h2 style="font-size:26px">Entzun</h2><p class="sub" style="margin:0">Euskarazko irratiak zuzenean eta GUAUko podcastak. Jolasten ari zaren bitartean ere entzuten jarraituko du.</p></section>
   ${!netOn()?`<p class="panel sub" style="margin:0">Atal honek internet behar du.${S.net===false?" Aktibatu «Sareko laguntza» Aurrerapena atalean.":""}</p>`:""}
   <section class="panel"><div class="eyebrow">Irratiak zuzenean · euskara hutsean</div><div class="list" id="radios"><p class="sub" style="margin:0">Irratiak kargatzen…</p></div>
+    <details><summary class="small-link" style="cursor:pointer">Irratien webguneak</summary><div class="weblinks">${RADIO_WEB.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`).join("")}</div></details>
     <p class="sub" style="margin:0" id="radnote">Euskara hutsean emititzen duten irratiak bakarrik. Seinalea: Radio Browser, irrati irekien direktorio librea.</p></section>
   <section class="panel"><div class="eyebrow">Podcastak · GUAU</div><div class="list" id="pods"></div>
     <details><summary class="small-link" style="cursor:pointer">Gehitu podcast bat</summary>
       <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px"><label for="rssin">RSS helbidea<input class="field" id="rssin" placeholder="https://guau.eus/series/1257/rss.xml" inputmode="url"></label>
       <p class="sub" style="margin:0">GUAUko edo beste edozein podcasten RSS helbidea.</p><button class="big ghost" type="button" id="rssadd">Gehitu</button></div></details>
+    <details><summary class="small-link" style="cursor:pointer">Podcast gehiago euskaraz</summary><div class="weblinks">${POD_WEB.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`).join("")}</div></details>
     <p class="sub" style="margin:0">Edukia: <a href="https://guau.eus" target="_blank" rel="noopener" style="color:var(--accent)">GUAU · EITB</a>.</p></section>`;
   const pods=GUAU_PODS.concat((S.pods||[]).map(p=>({...p,mine:true})));
   $("#pods").innerHTML=pods.map((p,i)=>`<div class="pod" data-i="${i}"><button class="li podh" data-open="${i}" aria-expanded="${podOpen===i}"><div class="t"><b>${esc(p.t)}</b><span>${esc(p.d||"")}</span></div><span class="sub">${podOpen===i?"▲":"▼"}</span></button><div class="eps" id="eps-${i}" ${podOpen===i?"":"hidden"}></div></div>`).join("");
