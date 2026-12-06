@@ -96,6 +96,7 @@ h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;font-weight:600}
 .ghead{display:flex;align-items:center;gap:12px}
 .ghead .bar{flex:1;height:14px}
 .x{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;color:var(--muted)}
+.xq{width:auto;height:40px;display:flex;align-items:center;gap:4px;padding:0 12px 0 8px;background:var(--surface2);color:var(--ink);font-weight:700;font-size:14px;flex:none}.xq svg{width:18px;height:18px}
 .x svg{width:24px;height:24px}
 .hearts{display:flex;gap:2px;color:var(--red)}
 .hearts svg{width:22px;height:22px}
@@ -220,6 +221,10 @@ body:not(.has-bg) #bgcred,body:has(#layer .game) #bgcred,body.has-player #bgcred
 @media(max-width:430px){.lv span{font-size:10.5px;letter-spacing:-.2px}.lv small{font-size:9px}}
 .jumpbox{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:14px;background:var(--surface2);border-inline-start:5px solid var(--lc)}
 .jumpbox>div{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}.jumpbox .mendi{width:34px;height:34px;flex:none}
+.introbox{display:flex;flex-direction:column;gap:12px;margin:auto 0;padding:20px;border-radius:20px;background:var(--surface);box-shadow:var(--shadow)}
+.introbox h2{margin:0;font-size:28px;font-family:var(--display)}
+.tchips{display:flex;flex-wrap:wrap;gap:8px}.tchips .chip{min-height:44px;padding:0 16px}
+#stb.low{background:var(--red)}
 .panel{background:var(--surface);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
 label{font-size:13px;font-weight:700;color:var(--muted);display:flex;flex-direction:column;gap:6px}
 .field{width:100%;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16px;font-weight:500}
@@ -585,7 +590,8 @@ function renderHome(){
 
 /* ---------- JUEGO ---------- */
 let G=null;
-function start(mode){
+function start(mode,go){
+  if(!go) return intro(mode,()=>start(mode,true));
   if(mode==="img") return startImg();
   if(mode==="daily") return startDaily();
   if(mode==="write"||mode==="surv") return startTyped(mode);
@@ -600,17 +606,20 @@ function start(mode){
   G={mode,list,qs,i:0,hearts:maxHearts(),maxH:maxHearts(),combo:0,xp:0,right:0,missed:[]};
   touchStreak(); save(); renderGame();
 }
-function closeGame(){cancelAnimationFrame(timerRAF);document.querySelectorAll(".bonus").forEach(b=>b.remove());G=null;$("#layer").innerHTML="";render()}
+function closeGame(){cancelAnimationFrame(timerRAF);stopQT();document.querySelectorAll(".bonus").forEach(b=>b.remove());G=null;$("#layer").innerHTML="";render()}
 function shell(inner){
   if(G) G.askT=Date.now();
+  stopQT();
   const pct=Math.round(G.i/G.qs.length*100);
   G.fast=G.fast||0;
   const hearts = G.mode!=="cards"&&G.mode!=="daily" ? `<div class="hearts" aria-label="${G.hearts} bizitza">${[...Array(G.maxH||3)].map((_,k)=>ic("heart",k<G.hearts?"":"off")).join("")}</div>`:`<span class="sub" style="font-variant-numeric:tabular-nums">${G.i+1}/${G.qs.length}</span>`;
   $("#layer").innerHTML=`<div class="game"><div class="game-in">
-    <div class="ghead"><button class="x" id="quit" aria-label="Irten">${ic("x")}</button><div class="bar"><i style="width:${pct}%"></i></div>${hearts}</div>
+    <div class="ghead"><button class="x xq" id="quit" aria-label="Irten jokotik">${ic("x")}<span>Irten</span></button><div class="bar"><i style="width:${pct}%"></i></div>${hearts}</div>
     <div class="combo">${G.combo>=3?`${G.combo} segidan!`:""}</div>
+    ${qLimit()?`<div class="tbar"><i id="stb"></i></div>`:""}
     <div id="prompt" style="position:relative;display:contents"></div>${inner}</div></div>`;
   $("#quit").onclick=closeGame;
+  startQT();
 }
 function renderGame(){
   if(G.i>=G.qs.length||G.hearts<=0) return endGame();
@@ -634,6 +643,7 @@ function award(ok,it){
   save();
 }
 function feedback(ok,title,body,ex,given,toEs){
+  stopQT(); if(G&&G.timedOut){title="Denbora amaitu!";given="";G.timedOut=false}
   const box=document.createElement("div");
   box.className="sheet "+(ok?"ok":"bad");
   const it=G.qs[G.i];
@@ -827,8 +837,8 @@ function dailyDir(){return seeded("dir-"+today())()<.5?"eu":"es"}
    eta partidan aurrera egin ahala gutxitzen da, baina inoiz ez 5 segundotik behera. */
 const BASE_S=10, MIN_S=5;
 const dStep=()=>(S.diff-1)+(S.lvl-1)*.5;
-function qSecs(k=0,total=10){const B=BASE_S+(S.extraS||0);if(!S.shrink)return B;const ramp=total>1?k/(total-1):0;return Math.max(MIN_S,Math.round(B-dStep()-ramp*2))}
-const survSecs=r=>{const B=BASE_S+(S.extraS||0);return S.shrink?Math.max(MIN_S,B-dStep()-r*.2):B};
+function qSecs(k=0,total=10){const B=tPref(G&&G.mode)||BASE_S+(S.extraS||0);if(!S.shrink)return B;const ramp=total>1?k/(total-1):0;return Math.max(MIN_S,Math.round(B-dStep()-ramp*2))}
+const survSecs=r=>{const B=tPref("surv")||BASE_S+(S.extraS||0);return S.shrink?Math.max(MIN_S,B-dStep()-r*.2):B};
 
 function startTyped(mode){
   if(mode==="write"&&["all","today","daily"].includes(S.cat)&&pool("word").filter(i=>status(i)!=="ok").length<10) renewWords(true);
@@ -839,7 +849,7 @@ function startTyped(mode){
      dir: mode==="daily"?dailyDir():S.dir};
   touchStreak(); save();
   $("#layer").innerHTML=`<div class="game"><div class="game-in">
-    <div class="ghead"><button class="x" id="quit" aria-label="Irten">${ic("x")}</button><div id="hudmid" style="flex:1;min-width:0"></div><div class="hearts" id="hearts"></div></div>
+    <div class="ghead"><button class="x xq" id="quit" aria-label="Irten jokotik">${ic("x")}<span>Irten</span></button><div id="hudmid" style="flex:1;min-width:0"></div><div class="hearts" id="hearts"></div></div>
     <div class="combo" id="combo"></div>
     <div class="prompt" id="prompt"><div class="eyebrow" id="qeye"></div><div class="q" id="q"></div><div id="qsay"></div><div class="clock" id="clock"></div><div class="hint" id="hint"></div></div>
     <div class="tbar"><i id="tb"></i></div>
@@ -1238,7 +1248,8 @@ function gramTable(q){
 const DM=()=>[1,.75,.55][(S.diff||2)-1];
 const maxHearts=()=>S.diff===3?2:3;
 const GRAM_NAMES={conj:"Aditzak",decl:"Deklinabidea",mix:"Nahastuta"};
-function startGram(which){
+function startGram(which,go){
+  if(!go) return intro("gram",()=>startGram(which,true),which);
   const qs=[],ids=new Set(); let guard=0;
   const lo=Math.max(1,S.lvl-1);
   while(qs.length<12&&guard++<600){const k=qs.length, L=k<4?lo:S.lvl; const q=gramQ(which,L,L);if(!ids.has(q.id)){ids.add(q.id);qs.push(q)}}
@@ -1280,7 +1291,7 @@ function qGram(){
   const q=G.qs[G.i];
   shell(`<div id="ghost" class="ghost"></div>`);
   const host=$("#ghost");
-  gramBody(host,q,(S.shrink?Math.max(12,22-2*dStep()):22)+(S.extraS||0),(ok,val,timeout,used)=>{
+  gramBody(host,q,tPref("gram")?(S.shrink?Math.max(10,tPref("gram")-2*dStep()):tPref("gram")):(S.shrink?Math.max(12,22-2*dStep()):22)+(S.extraS||0),(ok,val,timeout,used)=>{
     const it={id:q.id,eu:q.eu.replace("___",q.ans),es:q.es,type:"gram"};
     G.qs[G.i]={...q,eu:it.eu};
     award(ok,it);
@@ -1450,7 +1461,7 @@ function endGame(){
   const mode=G.mode, res=G.right, pts=G.xp;
   const sh=$("#share"); if(sh) sh.onclick=()=>{const txt=`Hitz Jokoa · ${today()}\nEguneko erronka: ${res} asmatze · ${pts} puntu`;
     navigator.clipboard.writeText(txt).then(()=>toast("Kopiatuta")).catch(()=>toast(txt))};
-  const mt=$("#moretime"); if(mt) mt.onclick=()=>{S.extraS=Math.min(10,(S.extraS||0)+5);save();mt.disabled=true;mt.textContent=`Eginda: ${BASE_S+S.extraS} segundo`;toast(`${BASE_S+S.extraS} segundo galdera bakoitzeko`)};
+  const mt=$("#moretime"); if(mt) mt.onclick=()=>{S.extraS=Math.min(10,(S.extraS||0)+5);if(tPref(mode)){S.tpref[mode]=tPref(mode)+5}save();mt.disabled=true;mt.textContent=`Eginda: ${BASE_S+S.extraS} segundo`;toast(`${BASE_S+S.extraS} segundo galdera bakoitzeko`)};
   $("#home").onclick=closeGame; $("#again").onclick=()=>{$("#layer").innerHTML="";start(mode)};
   wireSay(); checkMedals();
 }
@@ -2013,6 +2024,49 @@ function wireFix(root,it0,given,toEs){
       toast("Zuzenketa gordeta");
     };
   };
+}
+
+
+/* ---------- JOKOAREN AURRETIK: erantzuteko denbora aukeratu ---------- */
+const T_OPTS={write:[5,10,15,20,30],surv:[5,10,15,20,30],gram:[15,20,30,45],quiz:[0,10,15,20,30],esaera:[0,10,15,20,30],img:[0,10,15,20,30],daily:[0,10,15,20,30],cards:null};
+const T_DEF={write:10,surv:10,gram:22,quiz:0,esaera:0,img:0,daily:0};
+const MODE_INFO={daily:["Eguneko erronka","Huts egindakoak, hitz berriak eta esaerak, errazetik zailera."],quiz:["Azkar!","Aukeratu itzulpen zuzena 4 aukeren artean."],write:["Erlojupean","Idatzi itzulpena denbora amaitu baino lehen."],
+  surv:["Txapelketa","Amaierarik gabe, 3 bizitzarekin. Noraino iritsiko zara?"],cards:["Txartelak","Txartelak zure erritmoan errepasatzeko, erlojurik gabe."],esaera:["Esaerak","Ikasi esaerak bi norabideetan."],
+  img:["Irudiak","Argazkia ikusi eta hitza euskaraz idatzi."],gram:["Gramatika","Jokatu aditzak eta deklinatu hitzak esaldietan."]};
+const tPref=m=>{S.tpref=S.tpref||{};const v=S.tpref[m];return v===undefined?(T_DEF[m]||0):v};
+function qLimit(){return G&&["quiz","esaera","img","daily"].includes(G.mode)?tPref(G.mode):0}
+let qTimer=null;
+function stopQT(){if(qTimer){clearInterval(qTimer);qTimer=null}}
+function startQT(){
+  stopQT(); const lim=qLimit(); if(!lim) return;
+  const t0=Date.now();
+  qTimer=setInterval(()=>{const el=document.getElementById("stb");if(!el||!G){stopQT();return}
+    const left=1-(Date.now()-t0)/(lim*1000);el.style.width=Math.max(0,left*100)+"%";el.classList.toggle("low",left<.3);
+    if(left<=0){stopQT();qTimeout()}},100);
+}
+/* Denbora amaitzean: erantzun okertzat hartzen da (zure aukerarik markatu gabe) */
+function qTimeout(){
+  if(!G) return; const it=G.qs[G.i]; G.timedOut=true;
+  const right=[it.es,it.eu,(it.gap||"").toLowerCase()].filter(Boolean);
+  const wrong=[...document.querySelectorAll(".opts .opt:not([disabled])")].find(b=>!right.includes(b.textContent));
+  if(wrong){wrong.click();setTimeout(()=>wrong.classList.remove("bad"),0);return}
+  const f=document.getElementById("imf"); if(f){const i=document.getElementById("iin");i.value=i.value.trim()||"—";f.requestSubmit();return}
+  G.timedOut=false;
+}
+function intro(mode,go,which){
+  const info=MODE_INFO[mode]||[mode,""], opts=T_OPTS[mode];
+  const cur=tPref(mode);
+  $("#layer").innerHTML=`<div class="game"><div class="game-in intro">
+    <div class="ghead"><button class="x xq" id="iback" aria-label="Atzera">${ic("x")}<span>Atzera</span></button></div>
+    <div class="introbox"><h2>${esc(info[0])}${which?` · ${which==="conj"?"Aditzak":which==="decl"?"Deklinabidea":"Nahastua"}`:""}</h2><p class="sub" style="margin:0">${esc(info[1])}</p>
+    ${opts?`<div class="eyebrow" style="margin-top:6px">Erantzuteko denbora</div>
+      <div class="tchips" id="tchips">${opts.map(v=>`<button type="button" class="chip" data-t="${v}" aria-pressed="${v===cur}">${v?`${v} s`:"Erlojurik gabe"}</button>`).join("")}</div>
+      <p class="sub" style="margin:0;font-size:13px">${S.shrink&&mode!=="cards"?"«Denbora murriztu» aktibatuta dago: zailtasunarekin batera gutxituko da (gutxienez 5 s).":"Aukera hau gorde egingo da joko honetarako."}</p>`:`<p class="sub" style="margin:0">Joko honek ez du erlojurik.</p>`}
+    <button class="big" id="igo" type="button">Hasi</button></div></div></div>`;
+  $("#iback").onclick=()=>{$("#layer").innerHTML="";render()};
+  document.querySelectorAll("#tchips [data-t]").forEach(b=>b.onclick=()=>{S.tpref=S.tpref||{};S.tpref[mode]=+b.dataset.t;save();document.querySelectorAll("#tchips [data-t]").forEach(x=>x.setAttribute("aria-pressed",x===b))});
+  $("#igo").onclick=()=>{$("#layer").innerHTML="";go()};
+  $("#igo").focus();
 }
 
 /* ---------- SAREKO LAGUNTZA: APIs públicas y gratuitas, sin registro ----------
