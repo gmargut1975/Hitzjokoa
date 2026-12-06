@@ -213,6 +213,10 @@ body.has-player #app{padding-bottom:150px}
 .bertso{margin:0;font-family:var(--display);font-size:19px;line-height:1.45;border-inline-start:4px solid var(--accent);padding:4px 0 4px 14px}
 .bgloss summary{cursor:pointer;list-style:none}.bgloss .list{margin-top:6px}
 .weblinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.weblinks a{padding:8px 12px;border-radius:999px;background:var(--surface2);color:var(--accent);font-weight:600;font-size:14px;text-decoration:none}
+html:has(body.has-bg),body.has-bg{background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 30%,transparent) 0%,color-mix(in srgb,var(--bg) 62%,transparent) 50%,color-mix(in srgb,var(--bg) 86%,transparent) 100%),var(--bgimg) center/cover no-repeat fixed;background-color:var(--bg)}
+body.has-bg .top{background:color-mix(in srgb,var(--bg) 72%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:0 0 16px 16px}
+#bgcred{position:fixed;right:8px;bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:3;font-size:11px;color:#fff;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:999px;text-decoration:none}
+body:not(.has-bg) #bgcred,body:has(#layer .game) #bgcred,body.has-player #bgcred{display:none}
 .panel{background:var(--surface);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
 label{font-size:13px;font-weight:700;color:var(--muted);display:flex;flex-direction:column;gap:6px}
 .field{width:100%;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16px;font-weight:500}
@@ -301,9 +305,11 @@ textarea.field{min-height:110px;resize:vertical;font-family:ui-monospace,Menlo,m
 .bonus-tag svg{width:18px;height:18px}
 .bonus .q{font-size:clamp(22px,6.4vw,28px);line-height:1.25;overflow-wrap:anywhere}
 .lvls{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
-.lv{padding:7px 0;border-radius:10px;background:var(--surface2);font-weight:700;font-size:13px;color:var(--muted)}
-.lv.done{color:var(--accent)}
-.lv.cur{background:var(--accent);color:var(--accent-ink)}
+.lv{padding:6px 2px;border-radius:12px;background:var(--surface2);font-weight:700;font-size:12px;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;border-bottom:4px solid var(--lc)}
+.lv span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lv small{font-size:10px;font-weight:600;opacity:.8}.lv .mendi{width:22px;height:22px}
+.lv.done{color:var(--lc)}
+.lv.cur{background:var(--lc);color:#fff}.lv.cur .mendi path:first-child{fill:#fff}
+.mname{display:inline-flex;align-items:center;gap:6px;color:var(--lc)}.mname .mendi{width:26px;height:26px}
 .lvlup{width:100%;border:3px solid var(--gold);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:2px;background:var(--surface);animation:popin .4s ease-out}
 .lvlup small{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
 .lvlup b{font-family:var(--display);font-size:26px;font-weight:700;color:var(--accent)}
@@ -417,8 +423,11 @@ const BASE_ESAERAK = [
   ["Hobe da eskuko txoria, airean dauden bi baino","Más vale pájaro en mano que ciento volando.","txoria"],
   ["Urrutiko intxaurrak hamalau, hurbildu eta lau","De lejos todo parece mejor de lo que es (las nueces de lejos son catorce y, al acercarte, cuatro).","intxaurrak"]
 ];
-/* Zailtasun-maila: 1=A1 … 5=C1 */
-const MAILA_NAMES=["","A1 · Hasiera","A2 · Oinarria","B1 · Erdi-maila","B2 · Aurreratua","C1 · Gaitasuna"];
+/* Mailak: Euskal Herriko mendiak, garaieraren arabera (1=Jaizkibel … 5=Auñamendi) */
+const MAILA_NAMES=["","Jaizkibel · 547 m","Larrun · 905 m","Anboto · 1.331 m","Aizkorri · 1.551 m","Auñamendi · 2.507 m"];
+const MAILA_COL=["","#2e9e5b","#2f7fd1","#7b4fc9","#e07b20","#c8323a"];
+const MAILA_KOL=["","Berdea","Urdina","Morea","Laranja","Gorria"];
+const mendiIc=c=>`<svg viewBox="0 0 24 24" class="mendi" aria-hidden="true"><path fill="${c}" d="M2 20 9.5 7l3.6 6.2L15.5 9 22 20Z"/><path fill="#fff" opacity=".85" d="m9.5 7 2.1 3.6-1.3-.8-1 1.4-1.1-1.3-.9.6Z"/></svg>`;
 const LVL={};
 [[1,"sukaldea logela komuna leihoa atea giltza ohea mahaia etxea aulkia mendia euria elurra haizea zuhaitza itsasoa poza ikasi eskatu polita zaila erraza ogia gazta sagarra arrautza esnea ura ardoa atzo bihar astea goiza gaua eguna garbia zikina"],
  [2,"teilatua eskailerak ispilua ibaia hodeia hondartza basoa hostoa tristura beldurra haserrea maitasuna mina ahaztu gogoratu aurkitu galdu itxaron lagundu ulertu utzi lasaia urduria astuna arina haragia arraina babarrunak gatza garagardoa etzi herenegun hilabetea arratsaldea beraz gainera oraindik"],
@@ -495,7 +504,7 @@ function renderTabs(){
   $("#tabs").innerHTML=T.map(([k,l,i])=>`<button data-tab="${k}" ${tab===k?'aria-current="page"':""}>${ic(i)}${l}</button>`).join("");
   $("#tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render();window.scrollTo(0,0)});
 }
-function render(){renderTabs();$("#app").className="app pg-"+tab;({home:renderHome,words:renderWords,prog:renderProg,listen:renderListen})[tab]();const b=$("#snd");if(b)b.onclick=()=>{S.sound=!S.sound;save();if(S.sound)SFX.ok();render()}}
+function render(){renderTabs();$("#app").className="app pg-"+tab;try{applyBg()}catch(_){}({home:renderHome,words:renderWords,prog:renderProg,listen:renderListen})[tab]();const b=$("#snd");if(b)b.onclick=()=>{S.sound=!S.sound;save();if(S.sound)SFX.ok();render()}}
 
 function topBar(){
   return `<header class="top"><div class="brand"><svg style="color:var(--accent)"><use href="#lauburu"/></svg><h1>Hitz Jokoa</h1></div>
@@ -516,13 +525,13 @@ function renderHome(){
   if(todayN) cats.splice(1,0,["today","Gaurkoak",todayN]);
   $("#app").innerHTML = topBar()+`
   ${(()=>{const p=lvlProgress();return `<section class="level">
-    <div class="level-row"><strong>${MAILA_NAMES[S.lvl]}</strong><span class="sub">${S.lvl<5?`${MAILA_NAMES[S.lvl+1].split(" ")[0]} mailarako: % ${p.pct}`:"Goreneko maila"}</span></div>
-    <div class="bar"><i style="width:${S.lvl<5?p.pct:100}%"></i></div>
+    <div class="level-row"><strong class="mname" style="--lc:${MAILA_COL[S.lvl]}">${mendiIc(MAILA_COL[S.lvl])}${MAILA_NAMES[S.lvl]}</strong><span class="sub">${S.lvl<5?`${MAILA_NAMES[S.lvl+1].split(" ")[0]} mailarako: % ${p.pct}`:"Goreneko maila"}</span></div>
+    <div class="bar"><i style="width:${S.lvl<5?p.pct:100}%;background:${MAILA_COL[S.lvl]}"></i></div>
     ${S.lvl<5?`<div class="goals">${p.rows.map(r=>`<button class="goal${r.ok>=r.need?" done":""}"${r.go?` data-go="${r.go}"`:""}><span class="qgi">${r.ok>=r.need?ic("check"):""}</span><span class="qgt"><b>${r.t}</b><small>${r.k==="modes"?GOAL_MODES.map(([m,n])=>`<i class="${LP().modes[m]?"y":""}">${LP().modes[m]?"✓ ":""}${n}</i>`).join(""):esc(r.d)}</small></span><span class="qgn">${r.ok}/${r.need}</span><span class="qgb"><i style="width:${Math.round(r.ok/r.need*100)}%"></i></span></button>`).join("")}</div>
     <p class="sub" style="margin:0"><b>${missingText(p)}</b></p>`:""}
     <div class="seg" id="diff">${["Normala","Zaila","Oso zaila"].map((t,k)=>`<button data-d="${k+1}" aria-pressed="${S.diff===k+1}"${k+1>(S.dmax[S.lvl]||1)?' class="lock"':""}>${k+1>(S.dmax[S.lvl]||1)?"🔒︎ ":""}${t}</button>`).join("")}</div>
     <p class="sub" style="margin:0">${["3 bizitza eta akats txikiak onartzen dira.","Akatsik gabe, aukera antzekoagoak eta gramatika-galdera bat 5 asmatzeko behin.","2 bizitza, norabidea ausaz eta gramatika eskuz idatzita."][S.diff-1]} ${S.diff<3?"Partida bat % 80 asmatuz gero, hurrengo zailtasuna desblokeatzen da.":""}</p>
-    <div class="lvls" id="lvls">${[1,2,3,4,5].map(l=>`<button class="lv${l===S.lvl?" cur":""}${l<S.lvl?" done":""}${l>(S.maxLvl||1)?" lock":""}" data-l="${l}" aria-pressed="${l===S.lvl}">${MAILA_NAMES[l].split(" ")[0]}</button>`).join("")}</div>
+    <div class="lvls" id="lvls">${[1,2,3,4,5].map(l=>`<button class="lv${l===S.lvl?" cur":""}${l<S.lvl?" done":""}${l>(S.maxLvl||1)?" lock":""}" data-l="${l}" aria-pressed="${l===S.lvl}" style="--lc:${MAILA_COL[l]}" title="${MAILA_NAMES[l]} · ${MAILA_KOL[l]}">${mendiIc(MAILA_COL[l])}<span>${MAILA_NAMES[l].split(" ")[0]}</span><small>${MAILA_NAMES[l].split("· ")[1]}</small></button>`).join("")}</div>
     <div class="level-row"><span class="sub">${ic("star")} ${L.l}. jokalari-maila · ${LEVEL_NAMES[Math.min(L.l-1,LEVEL_NAMES.length-1)]}</span><span class="sub">${L.cur}/${L.need} XP</span></div>
   </section>`})()}
   <section class="panel" id="hwd"></section>
@@ -1370,8 +1379,8 @@ const MEDALS=[
   ["streak7","Astebete","7 egun jarraian jolasten",s=>S.streak>=7],
   ["es5","Esaera zalea","Asmatu 5 esaera bonus",s=>(s.esOk||0)>=5],
   ["es20","Esaera maisua","Asmatu 20 esaera bonus",s=>(s.esOk||0)>=20],
-  ["lvl3","B1 maila","Iritsi B1 mailara",s=>S.lvl>=3],
-  ["lvl5","C1 maila","Iritsi C1 mailara",s=>S.lvl>=5],
+  ["lvl3","Anboto","Iritsi Anboto mailara",s=>S.lvl>=3],
+  ["lvl5","Auñamendi","Iritsi Auñamendira, goreneko mailara",s=>S.lvl>=5],
   ["verb10","Aditz trebea","Asmatu aditzak dituzten 10 esaldi",s=>(s.verbOk||0)>=10],
   ["conj25","Aditz-maisua","25 aditz ondo jokatuta",s=>(s.gramConj||0)>=25],
   ["decl25","Deklinabide-maisua","25 deklinabide zuzen",s=>(s.gramDecl||0)>=25],
@@ -1414,7 +1423,7 @@ function endGame(){
      ${G.easyN?`<p class="sub" style="margin:0">${G.easyN} hitz «erraz» markatu dira: ikasitzat jotzen dira eta ez dira berriro aterako.</p>`:""}
      ${goalNew&&!leveled?`<div class="lvlup"><small>Erronka beteta</small><b>${goalNew}</b><span>Maila-bideko joko bat gehiago osatu duzu.</span></div>`:""}
      ${stepped&&!leveled?`<div class="lvlup"><small>Zailtasuna igo da</small><b>${["Normala","Zaila","Oso zaila"][S.diff-1]}</b><span>Hurrengo partidak zailagoak izango dira.</span></div>`:""}
-     ${leveled?`<div class="lvlup"><small>Maila berria</small><b>${MAILA_NAMES[S.lvl]}</b><span>Hitz zailagoak desblokeatu dira${S.lvl>=4?" eta Txapelketa azkarragoa da":""}. Zailtasuna Normala mailatik hasiko da berriro.</span></div>`:(()=>{const p=lvlProgress();return S.lvl<5?`<p class="sub" style="margin:0">${MAILA_NAMES[S.lvl+1].split(" ")[0]} mailarantz: % ${p.pct} eginda. ${missingText(p)}</p>`:""})()}
+     ${leveled?`<div class="lvlup"><small>Maila berria · ${MAILA_KOL[S.lvl]}</small><b>${mendiIc(MAILA_COL[S.lvl])} ${MAILA_NAMES[S.lvl]}</b><span>Hitz zailagoak desblokeatu dira${S.lvl>=4?" eta Txapelketa azkarragoa da":""}. Zailtasuna Normala mailatik hasiko da berriro.</span></div>`:(()=>{const p=lvlProgress();return S.lvl<5?`<p class="sub" style="margin:0">${MAILA_NAMES[S.lvl+1].split(" ")[0]} mailarantz: % ${p.pct} eginda. ${missingText(p)}</p>`:""})()}
      <div class="stats" style="width:100%"><div class="stat"><b>+${G.xp}</b><span>${G.mode==="surv"?"Puntuak":"XP"}</span></div><div class="stat"><b>${G.right}</b><span>Ondo</span></div><div class="stat"><b>${G.fast}</b><span>Tximistak</span></div></div>
      ${G.mode==="daily"&&!extra?`<button class="small-link" id="share" style="text-align:center">Kopiatu emaitza partekatzeko</button>`:""}
      ${missed.length?`<div class="panel" style="width:100%;text-align:left"><div class="eyebrow">Errepasatzeko</div><div class="list">${missed.map(m=>`<div class="li"><div class="t"><b>${esc(m.eu)}</b><span>${esc(m.es)}</span></div>${sayBtn(m.eu)}</div>`).join("")}</div></div>`:""}
@@ -1938,11 +1947,13 @@ function renderProg(){
     ${hard.length?`<div class="list">${hard.map(m=>`<div class="li"><div class="t"><b>${esc(m.eu)}</b><span>${esc(m.es)}</span></div><span class="sub" style="font-variant-numeric:tabular-nums">${P(m.id).r}✓ ${P(m.id).w}✗</span>${sayBtn(m.eu)}</div>`).join("")}</div>`:`<p class="sub" style="margin:0">Jokatu partida batzuk, eta hemen ikusiko dituzu gehien huts egiten dituzun hitzak.</p>`}
   </section>
   <section class="panel"><div class="eyebrow">Sareko laguntza</div>
+    <label class="chk" for="bgchk"><input type="checkbox" id="bgchk" ${S.bg!==false?"checked":""}> Atzeko argazkia: zure mailako mendia</label>
     <label class="chk" for="netchk"><input type="checkbox" id="netchk" ${S.net!==false?"checked":""}> Erabili internet ahoskera, irudiak, itzulpen-iradokizunak, eguneko hitza eta irratiak entzuteko</label>
     <p class="sub" style="margin:0">Iturri libre eta doakoak: Lingua Libreko grabazioak, Wikimedia Commons eta Wikidatako argazkiak, euskarazko Wikiztegia, MyMemoryren itzulpenak, Radio Browser eta GUAU. Konexiorik gabe, jokoak lehen bezala funtzionatzen du.</p>
   </section>
   <button class="big ${pendingReset?"danger":"ghost"}" id="reset">${pendingReset?"Ukitu berriro aurrerapena ezabatzeko":"Hasi berriro hutsetik"}</button>
   <p class="sub" style="margin:0;text-align:center">Zure hitzak eta aurrerapena gailu honetan gordetzen dira.</p>`;
+  $("#bgchk").onchange=e=>{S.bg=e.target.checked;save();bgShown="";applyBg()};
   $("#netchk").onchange=e=>{S.net=e.target.checked;save();toast(S.net?"Sareko laguntza aktibatuta":"Internetik gabe: jokoa bakarrik")};wireSay();
   $("#reset").onclick=()=>{if(!pendingReset){pendingReset=true;renderProg();setTimeout(()=>{if(pendingReset){pendingReset=false;if(tab==="prog")renderProg()}},3000);return}
     S.prog={};S.xp=0;S.streak=0;S.best=0;S.lastDay=null;S.stats={};S.medals={};S.survBest=0;S.daily={};pendingReset=false;save();toast("Aurrerapena ezabatuta");renderProg()};
@@ -1997,7 +2008,7 @@ function wireFix(root,it0,given,toEs){
    Sin conexión, o si la página no puede salir a internet, todo esto se oculta y el juego sigue igual. */
 const NK="hitzjoko-net", NET_TTL=14*864e5;
 let NC=(()=>{try{return JSON.parse(localStorage.getItem(NK))||{}}catch(e){return {}}})();
-["a","i","d"].forEach(k=>{if(!NC[k]||typeof NC[k]!=="object")NC[k]={}});
+["a","i","d","bg"].forEach(k=>{if(!NC[k]||typeof NC[k]!=="object")NC[k]={}});
 let ncT=null;
 function ncSave(){clearTimeout(ncT);ncT=setTimeout(()=>{
   for(const k of ["a","i","d"]){const e=Object.entries(NC[k]);if(e.length>1500)NC[k]=Object.fromEntries(e.sort((x,y)=>y[1].t-x[1].t).slice(0,1000))}
@@ -2133,6 +2144,24 @@ function qImg(){
   $("#iin").focus();
 }
 
+/* --- Atzeko argazkia: uneko mailako mendiaren argazkia (Wikidata + Wikimedia Commons, lizentzia librea) --- */
+function mendiPhoto(l){
+  const name=MAILA_NAMES[l].split(" ")[0];
+  return cached("bg",name,async()=>{
+    const ents=await wdGet(await wdSearch(name,"eu"));
+    const e=ents.find(x=>p18(x)&&labs(x,"eu").concat(labs(x,"es")).some(v=>norm(v)===norm(name)))||ents.find(x=>p18(x));
+    if(!e) return null; const f=p18(e);
+    return {src:`https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f)}?width=1600`,page:`https://commons.wikimedia.org/wiki/File:${encodeURIComponent(f.replace(/ /g,"_"))}`,name};
+  });
+}
+let bgShown="";
+function applyBg(){
+  const b=document.body;
+  if(S.bg===false||S.net===false){b.classList.remove("has-bg");bgShown="";return}
+  const l=S.lvl; if(bgShown===String(l)) return;
+  mendiPhoto(l).then(im=>{if(!im||S.lvl!==l)return;const pic=new Image();pic.referrerPolicy="no-referrer";pic.onload=()=>{b.style.setProperty("--bgimg",`url("${im.src}")`);b.classList.add("has-bg");bgShown=String(l);
+    let c=document.getElementById("bgcred");if(!c){c=document.createElement("a");c.id="bgcred";c.target="_blank";c.rel="noopener";b.appendChild(c)}c.href=im.page;c.textContent=`Argazkia: ${im.name} · Wikimedia Commons`};pic.src=im.src});
+}
 /* --- 3. Iradokizunak (MyMemory) --- */
 async function suggest(box){
   const euI=$("#f-eu"), esI=$("#f-es"), eu=euI.value.trim(), es=esI.value.trim();
