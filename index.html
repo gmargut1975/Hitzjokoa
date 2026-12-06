@@ -2200,7 +2200,7 @@ function wireFix(root,it0,given,toEs){
 /* ---------- JOKOAREN AURRETIK: erantzuteko denbora aukeratu ---------- */
 const T_OPTS={zamundi:[5,8,10,15],write:[5,10,15,20,30],surv:[5,10,15,20,30],gram:[15,20,30,45],quiz:[0,10,15,20,30],esaera:[0,10,15,20,30],img:[0,10,15,20,30],daily:[0,10,15,20,30],cards:null};
 const T_DEF={zamundi:8,write:10,surv:10,gram:22,quiz:0,esaera:0,img:0,daily:0};
-const MODE_INFO={zamundi:["Zamundirantz Bidea · Ausartzen zara?","Zailtasun gorena: joko guztiak proba bakarrean, maila honetakoak eta hurrengokoak. Huts bakarra eginez gero, sorgina agertuko da eta bidearen behetik hasi beharko duzu. Huts eginez gero, ezin izango duzu berriro jolastu hurrengo ordura arte."],daily:["Eguneko erronka","Huts egindakoak, hitz berriak eta esaerak, errazetik zailera."],quiz:["Azkar!","Aukeratu itzulpen zuzena 4 aukeren artean."],write:["Erlojupean","Idatzi itzulpena denbora amaitu baino lehen."],
+const MODE_INFO={zamundi:["Zamundirako bidea · Ausartzen zara?","Zailtasun gorena: joko guztiak proba bakarrean, maila honetakoak eta hurrengokoak. Huts bakarra eginez gero, sorgina agertuko da eta bidearen behetik hasi beharko duzu. Huts eginez gero, ezin izango duzu berriro jolastu hurrengo ordura arte."],daily:["Eguneko erronka","Huts egindakoak, hitz berriak eta esaerak, errazetik zailera."],quiz:["Azkar!","Aukeratu itzulpen zuzena 4 aukeren artean."],write:["Erlojupean","Idatzi itzulpena denbora amaitu baino lehen."],
   surv:["Txapelketa","Amaierarik gabe, 3 bizitzarekin. Noraino iritsiko zara?"],cards:["Txartelak","Txartelak zure erritmoan errepasatzeko, erlojurik gabe."],esaera:["Esaerak","Ikasi esaerak bi norabideetan."],
   img:["Irudiak","Argazkia ikusi eta hitza euskaraz idatzi."],gram:["Gramatika","Jokatu aditzak eta deklinatu hitzak esaldietan."]};
 const tPref=m=>{S.tpref=S.tpref||{};const v=S.tpref[m];return v===undefined?(T_DEF[m]||0):v};
@@ -2426,7 +2426,7 @@ function zamHero(){
   const pts=[...Array(N+1)].map((_,k)=>{const t=k/N;return [20+t*300+Math.sin(t*9)*18, 150-t*118+Math.cos(t*7)*8]});
   const path="M"+pts.map(p=>p.map(v=>v.toFixed(1)).join(" ")).join(" L");
   const me=pts[Math.min(best,N)];
-  return `<section class="zhero${lk?" locked":""}" data-mode="zamundi" role="button" tabindex="0" aria-label="Zamundirantz Bidea">
+  return `<section class="zhero${lk?" locked":""}" data-mode="zamundi" role="button" tabindex="0" aria-label="Zamundirako bidea">
     <svg class="zsky" viewBox="0 0 340 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       <defs><linearGradient id="zg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1030"/><stop offset="1" stop-color="#5b2d6e"/></linearGradient></defs>
       <rect width="340" height="170" fill="url(#zg)"/>
@@ -2442,7 +2442,7 @@ function zamHero(){
     <div class="zhw" aria-hidden="true">${witchSVG()}</div>
     <div class="zbody">
       <small class="ztag">${lk?"🔒 Itxita":"Erronka gorena"}</small>
-      <h2>Zamundirantz Bidea</h2><em class="zdare">Ausartzen zara?</em>
+      <h2>Zamundirako bidea</h2><em class="zdare">Ausartzen zara?</em>
       <p>${lk?`Sorginak bidea itxi dizu. Berriro saiatu ahal izango zara <b>${lk}</b>etan.`:`${N} pauso Alonsotegitik Zamundira. Joko guztiak nahastuta, huts bakarra eta… sorgina!`}</p>
       <div class="zstats"><span>Errekorra <b>${best}/${N}</b></span>${top?`<span>Gailurrera <b>${top}×</b></span>`:""}</div>
       <span class="zcta">${lk?`<span id="zcount">${zamLeft()}</span>`:"Igo Zamundira ›"}</span>
