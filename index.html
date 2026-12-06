@@ -161,7 +161,7 @@ h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;font-weight:600}
 .hwd .links a{color:var(--accent);font-weight:600}
 .sugg{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .sugg .chip{box-shadow:none;border:2px solid var(--line)}
-.lvls .lock,#diff .lock{opacity:.45}
+#diff .lock{opacity:.45}.lvls .lock{opacity:.7}
 #player{position:fixed;left:0;right:0;bottom:calc(70px + env(safe-area-inset-bottom,0px));z-index:7;padding:0 10px}
 body:has(#layer .game) #player,body:has(.bonus) #player{display:none}
 body.has-player #app{padding-bottom:150px}
@@ -217,6 +217,9 @@ html:has(body.has-bg),body.has-bg{background:linear-gradient(180deg,color-mix(in
 body.has-bg .top{background:color-mix(in srgb,var(--bg) 72%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:0 0 16px 16px}
 #bgcred{position:fixed;right:8px;bottom:calc(74px + env(safe-area-inset-bottom,0px));z-index:3;font-size:11px;color:#fff;background:rgba(0,0,0,.45);padding:2px 8px;border-radius:999px;text-decoration:none}
 body:not(.has-bg) #bgcred,body:has(#layer .game) #bgcred,body.has-player #bgcred{display:none}
+@media(max-width:430px){.lv span{font-size:10.5px;letter-spacing:-.2px}.lv small{font-size:9px}}
+.jumpbox{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:14px;background:var(--surface2);border-inline-start:5px solid var(--lc)}
+.jumpbox>div{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}.jumpbox .mendi{width:34px;height:34px;flex:none}
 .panel{background:var(--surface);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:12px;box-shadow:var(--shadow)}
 label{font-size:13px;font-weight:700;color:var(--muted);display:flex;flex-direction:column;gap:6px}
 .field{width:100%;padding:12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:16px;font-weight:500}
@@ -469,7 +472,7 @@ const ic=(n,c="")=>`<svg class="${c}" aria-hidden="true"><use href="#i-${n}"/></
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-zñ0-9 ]/g,"").replace(/\s+/g," ").trim();
 function toast(m){const t=document.createElement("div");t.className="toast";t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2000)}
-const DLOCK="Zailtasun hau desblokeatzeko, amaitu partida bat % 80 asmatuz.", LLOCK="Maila hau desblokeatzeko, menderatu zure mailako hitzen % 70.";
+const DLOCK="Zailtasun hau desblokeatzeko, amaitu partida bat % 80 asmatuz.";
 function pool(type){
   /* Maila bakoitzak bere hitzak ditu: uneko mailakoak + aurreko mailetan huts egindakoak (errepasoa) */
   const lv=S.lvl, src=type==="esaera"?esaerak():words();
@@ -532,6 +535,8 @@ function renderHome(){
     <div class="seg" id="diff">${["Normala","Zaila","Oso zaila"].map((t,k)=>`<button data-d="${k+1}" aria-pressed="${S.diff===k+1}"${k+1>(S.dmax[S.lvl]||1)?' class="lock"':""}>${k+1>(S.dmax[S.lvl]||1)?"🔒︎ ":""}${t}</button>`).join("")}</div>
     <p class="sub" style="margin:0">${["3 bizitza eta akats txikiak onartzen dira.","Akatsik gabe, aukera antzekoagoak eta gramatika-galdera bat 5 asmatzeko behin.","2 bizitza, norabidea ausaz eta gramatika eskuz idatzita."][S.diff-1]} ${S.diff<3?"Partida bat % 80 asmatuz gero, hurrengo zailtasuna desblokeatzen da.":""}</p>
     <div class="lvls" id="lvls">${[1,2,3,4,5].map(l=>`<button class="lv${l===S.lvl?" cur":""}${l<S.lvl?" done":""}${l>(S.maxLvl||1)?" lock":""}" data-l="${l}" aria-pressed="${l===S.lvl}" style="--lc:${MAILA_COL[l]}" title="${MAILA_NAMES[l]} · ${MAILA_KOL[l]}">${mendiIc(MAILA_COL[l])}<span>${MAILA_NAMES[l].split(" ")[0]}</span><small>${MAILA_NAMES[l].split("· ")[1]}</small></button>`).join("")}</div>
+    <div id="jump"></div>
+    ${(S.maxLvl||1)<5?`<p class="sub" style="margin:0;font-size:13px">Euskara badakizu? Sakatu goragoko mendi bat maila horretan hasteko.</p>`:""}
     <div class="level-row"><span class="sub">${ic("star")} ${L.l}. jokalari-maila · ${LEVEL_NAMES[Math.min(L.l-1,LEVEL_NAMES.length-1)]}</span><span class="sub">${L.cur}/${L.need} XP</span></div>
   </section>`})()}
   <section class="panel" id="hwd"></section>
@@ -567,7 +572,7 @@ function renderHome(){
   $("#dir").querySelectorAll("button").forEach(b=>b.onclick=()=>{S.dir=b.dataset.dir;save();renderHome()});
   $("#diff").querySelectorAll("button").forEach(b=>b.onclick=()=>{const d=+b.dataset.d;if(d>(S.dmax[S.lvl]||1)){toast(DLOCK);return}S.diff=d;save();renderHome()});
   document.querySelectorAll("[data-gram]").forEach(b=>b.onclick=()=>startGram(b.dataset.gram));
-  $("#lvls").querySelectorAll("button").forEach(b=>b.onclick=()=>{const l=+b.dataset.l;if(l===S.lvl)return;if(l>(S.maxLvl||1)){toast(LLOCK);return}S.lvl=l;S.diff=S.dmax[l]||1;ensureDaily();save();syncSettings();toast(`Maila: ${MAILA_NAMES[l]}`);renderHome()});
+  $("#lvls").querySelectorAll("button").forEach(b=>b.onclick=()=>{const l=+b.dataset.l;if(l===S.lvl)return;if(l>(S.maxLvl||1)){askJump(l);return}S.lvl=l;S.diff=S.dmax[l]||1;ensureDaily();save();syncSettings();toast(`Maila: ${MAILA_NAMES[l]}`);renderHome()});
   const nd=$("#newday"); if(nd) nd.onclick=()=>{S.cat="today";save();start("write")};
   const rt=$("#resettime"); if(rt) rt.onclick=()=>{S.extraS=0;save();renderHome();toast("10 segundo galdera bakoitzeko")};
   $("#shrink").onchange=e=>{S.shrink=e.target.checked;save();toast(S.shrink?`Orain ${qSecs(0)} s hasieran, gutxienez 5 s`:"10 segundo galdera bakoitzeko")};
@@ -1358,6 +1363,16 @@ function missingText(p){
   return "Falta zaizu: "+(m.length>1?m.slice(0,-1).join(", ")+" eta "+m[m.length-1]:m[0])+".";
 }
 function checkLevelUp(){let up=false;while(S.lvl<5&&lvlProgress().done){S.lvl++;up=true}if(up){S.maxLvl=Math.max(S.maxLvl||1,S.lvl);S.diff=1;S.dmax[S.lvl]=Math.max(1,S.dmax[S.lvl]||1);ensureDaily();save();syncSettings()}return up}
+/* Oinarrizkoa ez den maila batean hasi: aurreko mailak saltatzen dira, baina beti itzul zaitezke haietara */
+function askJump(l){
+  const box=$("#jump"); if(!box) return;
+  box.innerHTML=`<div class="jumpbox" style="--lc:${MAILA_COL[l]}">${mendiIc(MAILA_COL[l])}<div><b>${MAILA_NAMES[l]} mailan hasi?</b>
+    <span class="sub">Aurreko mailak saltatu egingo dira. Nahi duzunean itzul zaitezke haietara errepasatzeko, eta zure aurrerapena gordeta geratuko da.</span>
+    <div class="row2"><button type="button" class="big ghost" id="jno">Utzi</button><button type="button" class="big" id="jyes">Bai, hasi</button></div></div></div>`;
+  $("#jno").onclick=()=>{box.innerHTML=""};
+  $("#jyes").onclick=()=>{S.maxLvl=Math.max(S.maxLvl||1,l);S.lvl=l;S.dmax[l]=S.dmax[l]||1;S.diff=S.dmax[l];ensureDaily();save();syncSettings&&syncSettings();renderHome();toast(`${MAILA_NAMES[l].split(" ")[0]} mailan zaude`)};
+  box.scrollIntoView({block:"nearest"});
+}
 function renewWords(quiet){
   S.unl=S.unl||{};
   const n=unlockFor(`${today()}#${S.lvl}#${Date.now()}`,quiet?DAY_N:30);
