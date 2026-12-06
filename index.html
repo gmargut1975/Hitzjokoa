@@ -266,7 +266,7 @@ body:not(.has-bg) #bgcred,body:has(#layer .game) #bgcred,body.has-player #bgcred
 .goal{transition:transform .15s}.goal:active{transform:scale(.98)}
 .goal.done .qgi{animation:pop .4s ease}
 .level,.panel,.renew,.newday{animation:rise .45s both}
-.feedcard{gap:8px}
+.feedcard{gap:8px}.zdare{font-style:normal;font-family:var(--display);font-weight:800;font-size:17px;color:#ffd166;margin-top:-4px;transform:rotate(-2deg);transform-origin:left;display:inline-block;animation:zdare 2.4s ease-in-out infinite}@keyframes zdare{50%{transform:rotate(-2deg) scale(1.06)}}
 #app::after{content:"Gontzal Martínezek sortua";display:block;grid-column:1/-1;text-align:center;font-size:12px;color:var(--muted);opacity:.8;padding:18px 0 6px}
 .replay{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:6px 12px;text-align:left;width:100%;border:0;cursor:pointer;color:var(--ink);background:color-mix(in srgb,var(--lc) 14%,var(--surface));border-radius:20px;padding:14px 16px;box-shadow:0 5px 0 color-mix(in srgb,var(--lc) 60%,var(--line));animation:rise .45s both;transition:transform .12s;font:inherit}
 .replay:active{transform:translateY(3px)}.replay>svg{width:44px;height:44px;flex:none}
@@ -2200,7 +2200,7 @@ function wireFix(root,it0,given,toEs){
 /* ---------- JOKOAREN AURRETIK: erantzuteko denbora aukeratu ---------- */
 const T_OPTS={zamundi:[5,8,10,15],write:[5,10,15,20,30],surv:[5,10,15,20,30],gram:[15,20,30,45],quiz:[0,10,15,20,30],esaera:[0,10,15,20,30],img:[0,10,15,20,30],daily:[0,10,15,20,30],cards:null};
 const T_DEF={zamundi:8,write:10,surv:10,gram:22,quiz:0,esaera:0,img:0,daily:0};
-const MODE_INFO={zamundi:["Zamundirantz Bidea","Zailtasun gorena: joko guztiak proba bakarrean, maila honetakoak eta hurrengokoak. Huts bakarra eginez gero, sorgina agertuko da eta bidearen behetik hasi beharko duzu. Huts eginez gero, ezin izango duzu berriro jolastu hurrengo ordura arte."],daily:["Eguneko erronka","Huts egindakoak, hitz berriak eta esaerak, errazetik zailera."],quiz:["Azkar!","Aukeratu itzulpen zuzena 4 aukeren artean."],write:["Erlojupean","Idatzi itzulpena denbora amaitu baino lehen."],
+const MODE_INFO={zamundi:["Zamundirantz Bidea · Ausartzen zara?","Zailtasun gorena: joko guztiak proba bakarrean, maila honetakoak eta hurrengokoak. Huts bakarra eginez gero, sorgina agertuko da eta bidearen behetik hasi beharko duzu. Huts eginez gero, ezin izango duzu berriro jolastu hurrengo ordura arte."],daily:["Eguneko erronka","Huts egindakoak, hitz berriak eta esaerak, errazetik zailera."],quiz:["Azkar!","Aukeratu itzulpen zuzena 4 aukeren artean."],write:["Erlojupean","Idatzi itzulpena denbora amaitu baino lehen."],
   surv:["Txapelketa","Amaierarik gabe, 3 bizitzarekin. Noraino iritsiko zara?"],cards:["Txartelak","Txartelak zure erritmoan errepasatzeko, erlojurik gabe."],esaera:["Esaerak","Ikasi esaerak bi norabideetan."],
   img:["Irudiak","Argazkia ikusi eta hitza euskaraz idatzi."],gram:["Gramatika","Jokatu aditzak eta deklinatu hitzak esaldietan."]};
 const tPref=m=>{S.tpref=S.tpref||{};const v=S.tpref[m];return v===undefined?(T_DEF[m]||0):v};
@@ -2442,7 +2442,7 @@ function zamHero(){
     <div class="zhw" aria-hidden="true">${witchSVG()}</div>
     <div class="zbody">
       <small class="ztag">${lk?"🔒 Itxita":"Erronka gorena"}</small>
-      <h2>Zamundirantz Bidea</h2>
+      <h2>Zamundirantz Bidea</h2><em class="zdare">Ausartzen zara?</em>
       <p>${lk?`Sorginak bidea itxi dizu. Berriro saiatu ahal izango zara <b>${lk}</b>etan.`:`${N} pauso Alonsotegitik Zamundira. Joko guztiak nahastuta, huts bakarra eta… sorgina!`}</p>
       <div class="zstats"><span>Errekorra <b>${best}/${N}</b></span>${top?`<span>Gailurrera <b>${top}×</b></span>`:""}</div>
       <span class="zcta">${lk?`<span id="zcount">${zamLeft()}</span>`:"Igo Zamundira ›"}</span>
