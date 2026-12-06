@@ -267,6 +267,7 @@ body:not(.has-bg) #bgcred,body:has(#layer .game) #bgcred,body.has-player #bgcred
 .goal.done .qgi{animation:pop .4s ease}
 .level,.panel,.renew,.newday{animation:rise .45s both}
 .feedcard{gap:8px}
+#app::after{content:"Gontzal Martínezek sortua";display:block;grid-column:1/-1;text-align:center;font-size:12px;color:var(--muted);opacity:.8;padding:18px 0 6px}
 .replay{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:6px 12px;text-align:left;width:100%;border:0;cursor:pointer;color:var(--ink);background:color-mix(in srgb,var(--lc) 14%,var(--surface));border-radius:20px;padding:14px 16px;box-shadow:0 5px 0 color-mix(in srgb,var(--lc) 60%,var(--line));animation:rise .45s both;transition:transform .12s;font:inherit}
 .replay:active{transform:translateY(3px)}.replay>svg{width:44px;height:44px;flex:none}
 .replay div{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}.replay small{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--lc)}
