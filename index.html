@@ -266,7 +266,7 @@ body:not(.has-bg) #bgcred,body:has(#layer .game) #bgcred,body.has-player #bgcred
 .goal{transition:transform .15s}.goal:active{transform:scale(.98)}
 .goal.done .qgi{animation:pop .4s ease}
 .level,.panel,.renew,.newday{animation:rise .45s both}
-.feedcard{gap:8px}.zdare{font-style:normal;font-family:var(--display);font-weight:800;font-size:17px;color:#ffd166;margin-top:-4px;transform:rotate(-2deg);transform-origin:left;display:inline-block;animation:zdare 2.4s ease-in-out infinite}@keyframes zdare{50%{transform:rotate(-2deg) scale(1.06)}}
+.feedcard{gap:8px}.zwrite{display:flex;flex-direction:column;gap:10px}.zdare{font-style:normal;font-family:var(--display);font-weight:800;font-size:17px;color:#ffd166;margin-top:-4px;transform:rotate(-2deg);transform-origin:left;display:inline-block;animation:zdare 2.4s ease-in-out infinite}@keyframes zdare{50%{transform:rotate(-2deg) scale(1.06)}}
 #app::after{content:"Gontzal Martínezek sortua";display:block;grid-column:1/-1;text-align:center;font-size:12px;color:var(--muted);opacity:.8;padding:18px 0 6px}
 .replay{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:6px 12px;text-align:left;width:100%;border:0;cursor:pointer;color:var(--ink);background:color-mix(in srgb,var(--lc) 14%,var(--surface));border-radius:20px;padding:14px 16px;box-shadow:0 5px 0 color-mix(in srgb,var(--lc) 60%,var(--line));animation:rise .45s both;transition:transform .12s;font:inherit}
 .replay:active{transform:translateY(3px)}.replay>svg{width:44px;height:44px;flex:none}
@@ -2200,11 +2200,11 @@ function wireFix(root,it0,given,toEs){
 /* ---------- JOKOAREN AURRETIK: erantzuteko denbora aukeratu ---------- */
 const T_OPTS={zamundi:[5,8,10,15],write:[5,10,15,20,30],surv:[5,10,15,20,30],gram:[15,20,30,45],quiz:[0,10,15,20,30],esaera:[0,10,15,20,30],img:[0,10,15,20,30],daily:[0,10,15,20,30],cards:null};
 const T_DEF={zamundi:8,write:10,surv:10,gram:22,quiz:0,esaera:0,img:0,daily:0};
-const MODE_INFO={zamundi:["Zamundirako bidea · Ausartzen zara?","Zailtasun gorena: joko guztiak proba bakarrean, maila honetakoak eta hurrengokoak. Huts bakarra eginez gero, sorgina agertuko da eta bidearen behetik hasi beharko duzu. Huts eginez gero, ezin izango duzu berriro jolastu hurrengo ordura arte."],daily:["Eguneko erronka","Huts egindakoak, hitz berriak eta esaerak, errazetik zailera."],quiz:["Azkar!","Aukeratu itzulpen zuzena 4 aukeren artean."],write:["Erlojupean","Idatzi itzulpena denbora amaitu baino lehen."],
+const MODE_INFO={zamundi:["Zamundirako bidea · Ausartzen zara?","Zailtasun gorena: joko guztiak proba bakarrean, zure mailatik bi maila gorago, hitz zailenekin. 12. pausotik aurrera hitzak idatzi egin behar dira, akatsik gabe, eta denbora gero eta laburragoa da. Huts bakarra eginez gero, sorgina agertuko da eta bidearen behetik hasi beharko duzu. Huts eginez gero, ezin izango duzu berriro jolastu hurrengo ordura arte."],daily:["Eguneko erronka","Huts egindakoak, hitz berriak eta esaerak, errazetik zailera."],quiz:["Azkar!","Aukeratu itzulpen zuzena 4 aukeren artean."],write:["Erlojupean","Idatzi itzulpena denbora amaitu baino lehen."],
   surv:["Txapelketa","Amaierarik gabe, 3 bizitzarekin. Noraino iritsiko zara?"],cards:["Txartelak","Txartelak zure erritmoan errepasatzeko, erlojurik gabe."],esaera:["Esaerak","Ikasi esaerak bi norabideetan."],
   img:["Irudiak","Argazkia ikusi eta hitza euskaraz idatzi."],gram:["Gramatika","Jokatu aditzak eta deklinatu hitzak esaldietan."]};
 const tPref=m=>{S.tpref=S.tpref||{};const v=S.tpref[m];return v===undefined?(T_DEF[m]||0):v};
-function qLimit(){if(G&&G.mode==="zamundi"){const it=G.qs[G.i];return it&&it.kind?0:tPref("zamundi")}return G&&["quiz","esaera","img","daily"].includes(G.mode)?tPref(G.mode):0}
+function qLimit(){if(G&&G.mode==="zamundi"){const it=G.qs[G.i];if(!it||it.kind)return 0;const base=tPref("zamundi");if(!base)return 0;const t=Math.max(5,base-Math.floor(G.i/8));return it.type==="word"&&G.i>=ZAM_WRITE_FROM?t+6:t}return G&&["quiz","esaera","img","daily"].includes(G.mode)?tPref(G.mode):0}
 let qTimer=null;
 function stopQT(){if(qTimer){clearInterval(qTimer);qTimer=null}}
 function startQT(){
@@ -2250,24 +2250,38 @@ const ZAM_STEPS=40;
 function zamLocked(){const t=S.zamLock||0;if(Date.now()>=t)return "";const d=new Date(t);return `${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`}
 const zamIcon=()=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 21 10 6l4 7 2-3 6 11Z" opacity=".35"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-dasharray="2 3" d="M4 20c4-1 5-4 8-5s4-4 7-8"/><circle cx="19" cy="6.5" r="2" fill="currentColor"/></svg>`;
 function zamItems(){
-  const lv=S.lvl, up=Math.min(5,lv+1), fail=new Set(S.zamFail||[]);
+  /* Zailtasun handia: lehen 14 pausoak zure mailaren hurrengoan, gainerakoak bi maila gorago; hitz zailenak bakarrik */
+  const lv=S.lvl, L1=Math.min(5,lv+1), L2=Math.min(5,lv+2), fail=new Set(S.zamFail||[]);
   const ok=i=>!fail.has(i.id);
-  const W=words().concat(BANK.filter(b=>(b.maila||1)===up)).filter(i=>i.type==="word"&&((i.maila||1)===lv||(i.maila||1)===up)&&ok(i));
-  let w1=shuffle(W.filter(i=>(i.maila||1)===lv)).sort((a,b)=>wScore(a)-wScore(b)), w2=shuffle(W.filter(i=>(i.maila||1)===up)).sort((a,b)=>wScore(a)-wScore(b));
-  if(up===lv){const h=Math.ceil(w1.length/2);w2=w1.slice(h);w1=w1.slice(0,h)}
-  const E=shuffle(esaerak().filter(i=>(i.maila||1)<=up&&ok(i))).sort((a,b)=>(a.maila||1)-(b.maila||1));
-  const ids=new Set(); const gram=(k,l,lo)=>{for(let g=0;g<60;g++){const q=gramQ(k,l,lo);if(!ids.has(q.id)&&!fail.has(q.id)){ids.add(q.id);return q}}return null};
-  /* 40 pauso: lehen erdia zure mailan, bigarrena hurrengoan; hitzak, esaerak, aditzak eta deklinabidea tartekatuta */
-  const half=Math.ceil(ZAM_STEPS/2), pat=["w","g","w","e","g","w","g","w","e","g"]; const out=[];
+  const all=words().concat(BANK).filter(i=>i.type==="word"&&ok(i));
+  const seen=new Set(); const uniq=a=>a.filter(i=>{const k=(alts(i.eu)[0]||"").toLowerCase();if(seen.has(k))return false;seen.add(k);return true});
+  const hardest=(arr,keep)=>{const a=arr.slice().sort((x,y)=>wDiff(y)-wDiff(x));return shuffle(a.slice(0,Math.max(keep,Math.ceil(a.length*.5))))};
+  let w1=uniq(hardest(all.filter(i=>(i.maila||1)===L1),20)), w2=uniq(hardest(all.filter(i=>(i.maila||1)===L2&&!w1.includes(i)),30));
+  if(L1===L2){const h=Math.ceil(w1.length/3);w2=w1.slice(h);w1=w1.slice(0,h)}
+  w1.sort((a,b)=>wDiff(a)-wDiff(b)); w2.sort((a,b)=>wDiff(a)-wDiff(b));
+  const E=shuffle(esaerak().filter(i=>(i.maila||1)>=Math.min(L1,4)&&ok(i))).concat(shuffle(esaerak().filter(i=>(i.maila||1)<Math.min(L1,4)&&(i.maila||1)>=lv&&ok(i))));
+  const ids=new Set(); const gram=(k,l,lo)=>{for(let g=0;g<80;g++){const q=gramQ(k,l,lo);if(!ids.has(q.id)&&!fail.has(q.id)){ids.add(q.id);return q}}return null};
+  const cut=14, pat=["w","g","w","e","g","w","g","w","e","g"]; const out=[];
   for(let k=0;k<ZAM_STEPS;k++){
-    const hard=k>=half, t=pat[k%pat.length]; let it=null;
+    const hard=k>=cut, t=pat[k%pat.length]; let it=null;
     if(t==="w") it=(hard?w2.shift():w1.shift())||w2.shift()||w1.shift();
     else if(t==="e") it=E.shift();
-    else it=gram(k%4<2?"conj":"decl",hard?up:lv,hard?lv:Math.max(1,lv-1));
-    if(!it) it=(hard?w2.shift():w1.shift())||w1.shift()||w2.shift()||gram("conj",up,lv);
+    else it=gram(k%4<2?"conj":"decl",hard?L2:L1,hard?L2:L1)||gram(k%4<2?"conj":"decl",hard?L2:L1,lv);
+    if(!it) it=(hard?w2.shift():w1.shift())||w2.shift()||w1.shift()||gram("conj",L2,lv);
     if(it&&!out.some(o=>o.id===it.id)) out.push(it);
   }
   return out.slice(0,ZAM_STEPS);
+}
+/* 12. pausotik aurrera hitzak idatzi egin behar dira (gaztelaniatik euskarara), aukerarik gabe eta akatsik onartu gabe */
+const ZAM_WRITE_FROM=12;
+function qZamWrite(){
+  const it=G.qs[G.i], ans=[...new Set(accepted(it,false).concat(alts(it.eu)))];
+  shell(`<div class="prompt"><div class="eyebrow">Idatzi euskaraz · aukerarik gabe</div><div class="q">${esc(it.es)}</div><div class="sub">${esc(it.cat||"")}</div></div>
+  <form id="imf" class="imform" autocomplete="off"><input class="inp" id="iin" enterkeyhint="go" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Idatzi hemen…" aria-label="Erantzuna euskaraz"><button class="big" type="submit">Egiaztatu</button></form>`);
+  const inp=$("#iin"); setTimeout(()=>inp.focus(),50);
+  $("#imf").onsubmit=e=>{e.preventDefault();const v=inp.value.trim();if(!v)return;
+    const okk=ans.some(a=>euEq(v,a)); inp.readOnly=true; $("#imf").querySelector("button").remove();
+    award(okk,it); feedback(okk,okk?rnd(OK_MSG):rnd(BAD_MSG),`<b>${esc(it.eu)}</b> = ${esc(it.es)}`,it.ex?esc(it.ex):"",v,false)};
 }
 function startZam(){
   const lk=zamLocked(); if(lk){zamLockScreen(lk);return}
@@ -2281,7 +2295,7 @@ function qZam(){
   if(G.anim){G.anim=false;return zamClimb(()=>qZam())}
   if(G.i>=G.qs.length) return zamWin();
   const it=G.qs[G.i];
-  if(it.kind) qGram(); else if(it.type==="esaera") qEsaera(); else qQuiz();
+  if(it.kind) qGram(); else if(it.type==="esaera") qEsaera(); else if(G.i>=ZAM_WRITE_FROM) qZamWrite(); else qQuiz();
   zamBar(); zamBg();
 }
 function zamBar(){
@@ -2443,7 +2457,7 @@ function zamHero(){
     <div class="zbody">
       <small class="ztag">${lk?"🔒 Itxita":"Erronka gorena"}</small>
       <h2>Zamundirako bidea</h2><em class="zdare">Ausartzen zara?</em>
-      <p>${lk?`Sorginak bidea itxi dizu. Berriro saiatu ahal izango zara <b>${lk}</b>etan.`:`${N} pauso Alonsotegitik Zamundira. Joko guztiak nahastuta, huts bakarra eta… sorgina!`}</p>
+      <p>${lk?`Sorginak bidea itxi dizu. Berriro saiatu ahal izango zara <b>${lk}</b>etan.`:`${N} pauso Alonsotegitik Zamundira, zure mailatik bi maila gorago. 12. pausotik aurrera, idatzi egin beharko duzu. Huts bakarra eta… sorgina!`}</p>
       <div class="zstats"><span>Errekorra <b>${best}/${N}</b></span>${top?`<span>Gailurrera <b>${top}×</b></span>`:""}</div>
       <span class="zcta">${lk?`<span id="zcount">${zamLeft()}</span>`:"Igo Zamundira ›"}</span>
     </div>
