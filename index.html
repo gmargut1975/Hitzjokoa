@@ -890,6 +890,32 @@ function beep(notes,type="sine",vol=.12){
   }catch(e){}
 }
 /* Trumoia: zarata zuria + iragazki baxua, tximista-kraska eta burrunba luzea (fitxategirik gabe) */
+/* Sorgin-barrea: «ha-ha-ha» sintetizatua (bi formante, bibratoa eta tonu jaitsiera), fitxategirik gabe */
+function cackle(ctx){
+  if(S.sound===false&&!ctx) return;
+  try{if(!ctx){AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==="suspended")AC.resume()}
+    const AC_=ctx||AC; const AC2=AC_;
+    const t0=AC2.currentTime+.05, out=AC2.createGain(); out.gain.value=1.4;
+    const comp=AC2.createDynamicsCompressor(); out.connect(comp).connect(AC2.destination);
+    const f1=AC2.createBiquadFilter(),f2=AC2.createBiquadFilter(); f1.type=f2.type="bandpass"; f1.Q.value=6; f2.Q.value=8;
+    f1.frequency.value=850; f2.frequency.value=1250;
+    f1.connect(out); f2.connect(out);
+    const N=9;
+    for(let k=0;k<N;k++){
+      const st=t0+k*.17, dur=.12, p=980-k*45+(k%2?40:0);
+      const o=AC2.createOscillator(); o.type="sawtooth";
+      o.frequency.setValueAtTime(p*1.08,st); o.frequency.exponentialRampToValueAtTime(p*.82,st+dur);
+      const vib=AC2.createOscillator(),vg=AC2.createGain(); vib.frequency.value=28; vg.gain.value=p*.035; vib.connect(vg).connect(o.frequency);
+      const g=AC2.createGain(); g.gain.setValueAtTime(.0001,st); g.gain.exponentialRampToValueAtTime(1-k/(N*1.6),st+.015); g.gain.exponentialRampToValueAtTime(.0001,st+dur);
+      /* «h» hasierako arnasa */
+      const nb=AC2.createBuffer(1,AC2.sampleRate*.04,AC2.sampleRate),nd=nb.getChannelData(0);for(let i=0;i<nd.length;i++)nd[i]=(Math.random()*2-1)*(1-i/nd.length)*.5;
+      const ns=AC2.createBufferSource(); ns.buffer=nb; const ng=AC2.createGain(); ng.gain.value=.35*(1-k/N*.5);
+      ns.connect(ng).connect(f2); ns.start(st-.03);
+      o.connect(g); g.connect(f1); g.connect(f2);
+      o.start(st); vib.start(st); o.stop(st+dur+.02); vib.stop(st+dur+.02);
+    }
+  }catch(e){}
+}
 function flash(){const f=document.createElement("div");f.className="zflash";document.body.appendChild(f);setTimeout(()=>f.remove(),900)}
 function thunder(){
   if(S.sound===false) return;
@@ -2289,6 +2315,7 @@ function startZam(){
   G={mode:"zamundi",list:words(),esList:esaerak(),qs,i:0,hearts:1,maxH:1,combo:0,xp:0,right:0,missed:[],dirs:{},photos:[]};
   qs.forEach(q=>G.dirs[q.id]=Math.random()<.5);
   zamPhotos().then(ph=>{if(G&&G.mode==="zamundi"){G.photos=ph;zamBg()}});
+  cackle();
   touchStreak(); save(); renderGame();
 }
 function qZam(){
