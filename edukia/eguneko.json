@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-06",
+ "updated": "2026-12-07",
  "days": [
   {
    "date": "2026-12-06",
@@ -143,6 +143,188 @@
      "es": "Cara a cara",
      "gap": "buru",
      "maila": 3
+    }
+   ]
+  },
+  {
+   "date": "2026-12-07",
+   "sources": [
+    {
+     "site": "Argia",
+     "title": "Antifaxismoa independentziarekin lotuta egin du manifestazioa Ernaik",
+     "url": "https://www.argia.eus/albistea/antifaxismoa-independentziarekin-lotuta-egin-du-manifestazioa-ernaik"
+    },
+    {
+     "site": "Berria",
+     "title": "«Hemen erabakitzen ditugu gure lehentasunak, inork ez ditu gure ordez aukeratzen»",
+     "url": "https://www.berria.eus/ekonomia/hemen-erabakitzen-ditugu-gure-lehentasunak-inork-ez-ditu-gure-ordez-aukeratzen_2167555_102.html"
+    },
+    {
+     "site": "Argia",
+     "title": "Musika Berria aurkeztu du 'Berria'-k, euskal musikaren streaming plataforma",
+     "url": "https://www.argia.eus/albistea/musika-berria-aurkeztu-du-berria-k-euskal-musikaren-streaming-plataforma"
+    }
+   ],
+   "words": [
+    {
+     "eu": "borroka",
+     "es": "la lucha",
+     "cat": "Politika",
+     "maila": 2,
+     "ex": "Langileen borroka luzea izan da."
+    },
+    {
+     "eu": "emaitza",
+     "es": "el resultado",
+     "cat": "Ikasketak",
+     "maila": 2,
+     "ex": "Azterketaren emaitza bihar jakingo dugu."
+    },
+    {
+     "eu": "kazetaritza",
+     "es": "el periodismo",
+     "cat": "Lanbideak",
+     "maila": 2,
+     "ex": "Nire ahizpak kazetaritza ikasi du."
+    },
+    {
+     "eu": "egoitza",
+     "es": "la sede",
+     "cat": "Ekonomia",
+     "maila": 3,
+     "ex": "Enpresaren egoitza Donostian dago."
+    },
+    {
+     "eu": "izendatu",
+     "es": "nombrar (designar para un cargo)",
+     "cat": "Lanbideak",
+     "maila": 3,
+     "ex": "Ana zuzendari izendatu dute."
+    },
+    {
+     "eu": "antolakundea",
+     "es": "la organización",
+     "cat": "Gizartea",
+     "maila": 3,
+     "ex": "Antolakunde horrek gazteak biltzen ditu."
+    },
+    {
+     "eu": "jendetza",
+     "es": "la multitud",
+     "cat": "Gizartea",
+     "maila": 3,
+     "ex": "Jendetza bildu zen plazan."
+    },
+    {
+     "eu": "urratsa",
+     "es": "el paso",
+     "cat": "Gizartea",
+     "maila": 3,
+     "ex": "Lehen urratsa ematea da zailena."
+    },
+    {
+     "eu": "aterpea",
+     "es": "el refugio",
+     "cat": "Gizartea",
+     "maila": 3,
+     "ex": "Euria hasi zuenean, aterpe bat bilatu genuen."
+    },
+    {
+     "eu": "katalogatu",
+     "es": "catalogar",
+     "cat": "Kultura",
+     "maila": 3,
+     "ex": "Liburutegiko liburu guztiak katalogatu dituzte."
+    },
+    {
+     "eu": "zibersegurtasuna",
+     "es": "la ciberseguridad",
+     "cat": "Zientzia",
+     "maila": 3,
+     "ex": "Zibersegurtasuna gero eta garrantzitsuagoa da."
+    },
+    {
+     "eu": "ausaz",
+     "es": "al azar",
+     "cat": "Aisia",
+     "maila": 4,
+     "ex": "Abesti bat ausaz aukeratu dut."
+    },
+    {
+     "eu": "dohaintza",
+     "es": "la donación",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Dohaintza txiki batek ere asko laguntzen du."
+    },
+    {
+     "eu": "garaikidea",
+     "es": "contemporáneo",
+     "cat": "Kultura",
+     "maila": 4,
+     "ex": "Arte garaikideko erakusketa bisitatu dugu."
+    },
+    {
+     "eu": "askapena",
+     "es": "la liberación",
+     "cat": "Politika",
+     "maila": 4,
+     "ex": "Herriaren askapena zuen helburu."
+    },
+    {
+     "eu": "ikurra",
+     "es": "el símbolo",
+     "cat": "Politika",
+     "maila": 4,
+     "ex": "Usoa bakearen ikurra da."
+    },
+    {
+     "eu": "agintaldia",
+     "es": "el mandato (período de gobierno)",
+     "cat": "Politika",
+     "maila": 4,
+     "ex": "Alkatearen agintaldia lau urtekoa da."
+    },
+    {
+     "eu": "eskarmentua",
+     "es": "la experiencia (adquirida)",
+     "cat": "Lanbideak",
+     "maila": 4,
+     "ex": "Eskarmentu handiko sukaldaria da."
+    },
+    {
+     "eu": "buruhaustea",
+     "es": "el quebradero de cabeza",
+     "cat": "Sentimenduak",
+     "maila": 4,
+     "ex": "Etxebizitza bilatzea buruhauste handia da."
+    },
+    {
+     "eu": "burujabetza",
+     "es": "la soberanía",
+     "cat": "Politika",
+     "maila": 5,
+     "ex": "Elikadura burujabetza aldarrikatzen dute baserritarrek."
+    }
+   ],
+   "esaerak": [
+    {
+     "eu": "Aurre egin",
+     "es": "Hacer frente",
+     "gap": "aurre",
+     "maila": 3
+    },
+    {
+     "eu": "Eskuz esku",
+     "es": "Codo con codo",
+     "gap": "esku",
+     "maila": 3
+    },
+    {
+     "eu": "Hortik harago",
+     "es": "Más allá de eso",
+     "gap": "harago",
+     "maila": 4
     }
    ]
   }

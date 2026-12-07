@@ -9,6 +9,7 @@ adostasuna
 afaria
 agerian utzi
 agian
+agintaldia
 agiria
 agur
 ahal den neurrian
@@ -44,6 +45,7 @@ ama
 amaitu
 amona
 anaia
+antolakundea
 antolatu
 antzerkia
 apala
@@ -74,6 +76,7 @@ arreba
 arriskua
 arropa
 arroza
+askapena
 askatasuna
 askotan
 astea
@@ -82,6 +85,7 @@ asteazkena
 astelehena
 astuna
 atea
+aterpea
 atsekabea
 atzean
 atzerritarra
@@ -92,12 +96,14 @@ aulkia
 aurkeztu
 aurkitu
 aurpegia
+aurre egin
 aurrean
 aurreikusi
 aurreikuspena
 aurrekaria
 aurrekontua
 ausarta
+ausaz
 autobusa
 auzoa
 auzolana
@@ -181,6 +187,7 @@ bitartekoa
 bizi izan
 bizilaguna
 bizkarra
+borroka
 bost
 bost axola
 bukatu
@@ -190,6 +197,8 @@ buru-belarri
 burua
 burua galdu
 burugogorra
+buruhaustea
+burujabetza
 buruz buru
 buruz ikasi
 dagoeneko
@@ -200,6 +209,7 @@ denda
 diru-sarrerak
 dirua
 distira egiten duen guztia ez da urrea
+dohaintza
 duintasuna
 ebakuntza
 ebazpena
@@ -209,6 +219,7 @@ egarria
 egia esan eta adiskidea galdu
 egiaztatu
 egin
+egoitza
 egongela
 egonkortasuna
 eguerdia
@@ -227,6 +238,7 @@ eliza
 elkartasuna
 elkartea
 elurra
+emaitza
 emakumea
 eman
 emaztea
@@ -258,6 +270,7 @@ esan eta egin
 eseri
 eskaera
 eskailerak
+eskarmentua
 eskatu
 eskerrik asko
 eskola
@@ -265,6 +278,7 @@ eskua
 eskubidea
 eskuinean
 eskutik eskura
+eskuz esku
 esnatu
 esnea
 estua
@@ -304,6 +318,7 @@ galdu
 galera
 galtzak
 garagardoa
+garaikidea
 garapena
 garatu
 garbia
@@ -401,6 +416,7 @@ horia
 horma
 hornitzailea
 horrenbestez
+hortik harago
 hortza
 hostoa
 hotela
@@ -421,6 +437,7 @@ ikaslea
 ikastaroa
 ikastetxea
 ikerketa
+ikurra
 ikusi
 ikusi eta ikasi
 ikuspegia
@@ -459,6 +476,7 @@ izarra
 izeba
 izena
 izena duenak izana du
+izendatu
 izotza
 jaia
 jaiki
@@ -470,6 +488,7 @@ jatetxea
 jatorra
 jazarpena
 jendea
+jendetza
 jertsea
 joan
 joera
@@ -480,7 +499,9 @@ kaixo
 kalea
 kaleratu
 kantua
+katalogatu
 katua
+kazetaritza
 kezkatu
 kirola
 kiroldegia
@@ -726,6 +747,7 @@ ur handitan arrain handiak
 ura
 urdina
 urduria
+urratsa
 urria
 urrun
 urrutiko intxaurrak hamalau
@@ -761,6 +783,7 @@ zerga
 zergatik
 zerrenda
 zerua
+zibersegurtasuna
 zikina
 zilegitasuna
 zintzoa
