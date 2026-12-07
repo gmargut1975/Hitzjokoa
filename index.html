@@ -112,6 +112,13 @@ h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;font-weight:600}
 .opt.ok{background:var(--good-soft);box-shadow:0 4px 0 var(--accent);color:var(--ink)}
 .opt.bad{background:var(--red-soft);box-shadow:0 4px 0 var(--red);animation:shake .35s}
 .opt:disabled{cursor:default}
+.pairs{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:10px}.pairs>div{display:flex;flex-direction:column;gap:8px}
+.opt.pr{padding:11px 10px;font-size:15px;line-height:1.25;min-height:48px}.opt.pr.sel{outline:3px solid var(--accent);outline-offset:-3px;background:var(--good-soft)}.opt.pr.ok{opacity:.55;animation:none}
+.pill.who{font-size:18px;line-height:1;padding:6px 10px}
+.brand h1{white-space:nowrap}@media(max-width:430px){.top{gap:6px}.brand{gap:6px}.brand svg{width:30px;height:30px}.brand h1{font-size:20px}.top .pill{padding-inline:8px}.pill.who{padding:5px 7px;font-size:16px}}
+.pform{display:flex;flex-direction:column;gap:10px}.pform label{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:14px}
+.avs{display:flex;flex-wrap:wrap;gap:8px}.av{font-size:22px;width:44px;height:44px;border-radius:50%;background:var(--surface);box-shadow:0 2px 0 var(--line)}.av[aria-pressed="true"]{outline:3px solid var(--accent)}
+#bkarea{width:100%;font:12px/1.4 monospace;resize:vertical}
 @keyframes shake{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
 .big{width:100%;padding:16px;border-radius:16px;font-family:var(--display);font-size:20px;font-weight:600;background:var(--accent);color:var(--accent-ink);box-shadow:0 4px 0 var(--accent-deep)}
 .big:active{transform:translateY(3px);box-shadow:0 1px 0 var(--accent-deep)}
@@ -556,7 +563,13 @@ for (const [cat, list] of Object.entries(BASE_WORDS)) list.forEach(([eu,es],i)=>
 BASE_ESAERAK.forEach(([eu,es,gap],i)=>DEFAULT_ITEMS.push({id:"e-"+i,eu,es,cat:"Esaerak",type:"esaera",gap,maila:ES_LVL[i]||3}));
 
 /* ---------- ESTADO ---------- */
-const KEY="hitzjoko-v1";
+/* Jokalariak: gailu berean hainbat pertsona, bakoitza bere aurrerapenarekin */
+const PK="hitzjoko-jokalariak", AVATARS=["🐑","🦊","🦉","🐻","🐦","🐟"];
+let PROF=(()=>{try{const p=JSON.parse(localStorage.getItem(PK));if(p&&Array.isArray(p.list)&&p.list.some(x=>x.id===p.active))return p}catch(e){}return {active:"main",list:[{id:"main",name:"Ni",av:"🐑"}]}})();
+const profKey=id=>id==="main"?"hitzjoko-v1":"hitzjoko-v1@"+id;
+const me=()=>PROF.list.find(x=>x.id===PROF.active);
+function profSave(){try{localStorage.setItem(PK,JSON.stringify(PROF))}catch(e){}}
+const KEY=profKey(PROF.active);
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.prog)return s}catch(e){}return null}
 let S = load() || {mine:[],prog:{},xp:0,streak:0,lastDay:null,dir:"eu",cat:"all",best:0};
 S.stats=S.stats||{};S.lvl=S.lvl||1;if(!S.diff)S.diff=1;S.maxLvl=Math.max(S.maxLvl||1,S.lvl);S.dmax=S.dmax||{};if(!S.dmax[S.lvl])S.dmax[S.lvl]=S.diff;if(S.diff>S.dmax[S.lvl])S.diff=S.dmax[S.lvl];S.medals=S.medals||{};if(S.sound===undefined)S.sound=true;
@@ -630,10 +643,11 @@ function renderTabs(){
   $("#tabs").innerHTML=T.map(([k,l,i])=>`<button data-tab="${k}" ${tab===k?'aria-current="page"':""}>${ic(i)}${l}</button>`).join("");
   $("#tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render();window.scrollTo(0,0)});
 }
-function render(){renderTabs();$("#app").className="app pg-"+tab;try{applyBg()}catch(_){}({home:renderHome,words:renderWords,prog:renderProg,listen:renderListen})[tab]();const b=$("#snd");if(b)b.onclick=()=>{S.sound=!S.sound;save();if(S.sound)SFX.ok();render()}}
+function render(){renderTabs();$("#app").className="app pg-"+tab;try{applyBg()}catch(_){}({home:renderHome,words:renderWords,prog:renderProg,listen:renderListen})[tab]();const wb=$("#who");if(wb)wb.onclick=()=>{tab="prog";render();setTimeout(()=>{const e=$("#players");if(e)e.scrollIntoView({behavior:"smooth"})},50)};const b=$("#snd");if(b)b.onclick=()=>{S.sound=!S.sound;save();if(S.sound)SFX.ok();render()}}
 
 function topBar(){
   return `<header class="top"><div class="brand"><svg style="color:var(--accent)"><use href="#lauburu"/></svg><h1>Hitz Jokoa</h1></div>
+  <button class="pill who" id="who" title="Jokalaria: ${esc(me().name)}" aria-label="Jokalaria: ${esc(me().name)}">${me().av}</button>
   <span class="pill" title="Egun jarraian" style="color:var(--gold)">${ic("flame")}<span style="color:var(--ink)">${S.streak}</span></span>
   <span class="pill" title="Puntuak" style="color:var(--accent)">${ic("star")}<span style="color:var(--ink)">${S.xp}</span></span>
   <button class="pill snd" id="snd" aria-label="${S.sound?"Isildu":"Soinua piztu"}">${ic(S.sound?"sound":"mute")}</button></header>`;
@@ -688,6 +702,7 @@ function renderHome(){
     </div>
     <button class="mode" data-mode="quiz"><span class="ic">${ic("bolt")}</span><b>Azkar!</b><span>Aukeratu itzulpena 4 aukeren artean.</span></button>
     <button class="mode" data-mode="cards"><span class="ic">${ic("cards")}</span><b>Txartelak</b><span>Txartelak zure erritmoan errepasatzeko.</span></button>
+    <button class="mode" data-mode="pairs" style="grid-column:1/-1;flex-direction:row;align-items:center;gap:14px;min-height:0"><span class="ic">${ic("check")}</span><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><b>Hitz bikoteak</b><span>Lotu 6 hitz bere itzulpenarekin. Erlojurik gabe.</span></div></button>
     <div class="mode gram-card" style="grid-column:1/-1;gap:12px">
       <div style="display:flex;align-items:center;gap:14px"><span class="ic">${ic("pen")}</span><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><b>Gramatika</b><span>Jokatu aditzak eta deklinatu hitzak benetako esaldietan. 12 galdera, errazetik zailera. Maila: ${MAILA_NAMES[S.lvl].split(" ")[0]}.</span></div></div>
       <div class="grams">${Object.entries(GRAM_NAMES).map(([k,v])=>`<button class="gbtn" data-gram="${k}">${v}</button>`).join("")}</div>
@@ -718,6 +733,7 @@ function start(mode,go){
   if(mode==="zamundi"&&zamLocked()) return zamLockScreen(zamLocked());
   if(!go) return intro(mode,()=>start(mode,true));
   if(mode==="img") return startImg();
+  if(mode==="pairs") return startPairs();
   if(mode==="daily") return startDaily();
   if(mode==="zamundi") return startZam();
   if(mode==="write"||mode==="surv") return startTyped(mode);
@@ -738,7 +754,7 @@ function shell(inner){
   stopQT();
   const pct=Math.round(G.i/G.qs.length*100);
   G.fast=G.fast||0;
-  const hearts = G.mode!=="cards"&&G.mode!=="daily"&&G.mode!=="zamundi" ? `<div class="hearts" aria-label="${G.hearts} bizitza">${[...Array(G.maxH||3)].map((_,k)=>ic("heart",k<G.hearts?"":"off")).join("")}</div>`:`<span class="sub" style="font-variant-numeric:tabular-nums">${G.i+1}/${G.qs.length}</span>`;
+  const hearts = G.mode!=="cards"&&G.mode!=="daily"&&G.mode!=="zamundi"&&G.mode!=="pairs" ? `<div class="hearts" aria-label="${G.hearts} bizitza">${[...Array(G.maxH||3)].map((_,k)=>ic("heart",k<G.hearts?"":"off")).join("")}</div>`:`<span class="sub" style="font-variant-numeric:tabular-nums">${G.i+1}/${G.qs.length}</span>`;
   $("#layer").innerHTML=`<div class="game"><div class="game-in">
     <div class="ghead"><button class="x xq" id="quit" aria-label="Irten jokotik">${ic("x")}<span>Irten</span></button><div class="bar"><i style="width:${pct}%"></i></div>${hearts}</div>
     <div class="combo">${G.combo>=3?`${G.combo} segidan!`:""}</div>
@@ -752,7 +768,7 @@ function renderGame(){
   if(G.i>=G.qs.length||G.hearts<=0) return endGame();
   if(G.mode==="quiz"&&G.verbNext&&G.hearts>0){const v=G.verbNext;G.verbNext=null;return verbTest(v,()=>renderGame())}
   if(G.mode==="quiz"&&(S.esCount||0)>=ES_EVERY&&pool('esaera').length>=4) return esaeraBonus(()=>renderGame());
-  ({quiz:qQuiz,esaera:qEsaera,cards:qCard,gram:qGram,img:qImg,daily:qDaily,zamundi:qZam})[G.mode]();
+  ({quiz:qQuiz,esaera:qEsaera,cards:qCard,gram:qGram,img:qImg,daily:qDaily,zamundi:qZam,pairs:qPairs})[G.mode]();
 }
 const limS=()=>G&&G.secs?G.secs:BASE_S+(S.extraS||0);
 /* Lehen aldian azkar asmatzen den hitza «erraza» da: ikasitzat jotzen da eta ez da berriro aterako */
@@ -850,6 +866,41 @@ function qEsaera(){
       feedback(ok,ok?rnd(OK_MSG):rnd(BAD_MSG),`<b>${esc(it.eu)}</b>`,esc(it.es));
     });
   }
+}
+/* ---------- HITZ BIKOTEAK: euskarazko hitza bere itzulpenarekin lotu ---------- */
+function startPairs(){
+  if(["all","today","daily"].includes(S.cat)&&pool("word").filter(i=>status(i)!=="ok").length<10) renewWords(true);
+  const list=pool("word"), out=[];
+  for(const it of pick(list,24)){if(out.length>=6)break;if(!out.some(o=>sharesMeaning(o,it)))out.push(it)}
+  if(out.length<4){toast("Gai honek gutxienez 4 hitz behar ditu");return}
+  G={mode:"pairs",list,qs:out,i:0,hearts:3,maxH:3,combo:0,xp:0,right:0,missed:[],done:{},bad:{},sel:null,order:shuffle(out.map(x=>x.id))};
+  touchStreak(); save(); renderGame();
+}
+function qPairs(){
+  const byId=Object.fromEntries(G.qs.map(x=>[x.id,x])), clean=t=>String(t).replace(/\s*\([^)]*\)/g,"").trim()||String(t);
+  const btn=(side,it)=>{const d=G.done[it.id],s=G.sel&&G.sel.side===side&&G.sel.id===it.id;
+    return `<button type="button" class="opt pr${d?" ok":""}${s?" sel":""}" data-side="${side}" data-id="${esc(it.id)}" aria-pressed="${!!s}" ${d?"disabled":""}>${esc(side==="eu"?clean(it.eu):clean(it.es))}</button>`};
+  const msg=G.msg||(G.sel?(G.sel.side==="eu"?"Orain ukitu haren esanahia.":"Orain ukitu euskarazko hitza."):"Ukitu hitz bat eta gero haren esanahia.");
+  shell(`<div class="prompt"><div class="eyebrow">Lotu bikoteak · ${G.i}/${G.qs.length}</div><div class="sub" role="status">${esc(msg)}</div></div>
+  <div class="pairs"><div>${G.qs.map(it=>btn("eu",it)).join("")}</div><div>${G.order.map(id=>btn("es",byId[id])).join("")}</div></div>`);
+  G.msg="";
+  document.querySelectorAll(".pairs .opt").forEach(el=>el.onclick=()=>{
+    const side=el.dataset.side,id=el.dataset.id;
+    if(!G.sel||G.sel.side===side){G.sel={side,id};return qPairs()}
+    const a=G.sel; G.sel=null;
+    if(a.id===id){const it=byId[id];G.done[id]=1;G.i++;
+      if(!G.bad[id]){mark(it,true);G.right++;G.combo++;const g=10+Math.min(G.combo,5)*2;G.xp+=g;S.stats.correct=(S.stats.correct||0)+1;popup("+"+g)}
+      SFX.ok(); save(); G.msg="Ondo lotuta!";
+      if(G.i>=G.qs.length){qPairs();setTimeout(()=>{if(G&&G.mode==="pairs")endGame()},600);return}
+      return qPairs()}
+    const euId=side==="eu"?id:a.id, it=byId[euId];
+    if(!G.bad[euId]){G.bad[euId]=1;mark(it,false);G.missed.push(it)}
+    G.combo=0; SFX.bad(); buzz(100); save();
+    const other=document.querySelector(`.pairs .opt[data-side="${a.side}"][data-id="${CSS.escape(a.id)}"]`);
+    [el,other].forEach(x=>{if(x){x.classList.add("bad")}});
+    document.querySelectorAll(".pairs .opt").forEach(x=>x.disabled=true);
+    setTimeout(()=>{if(G&&G.mode==="pairs"){G.msg="Ez dira bikote. Saiatu berriro.";qPairs()}},650);
+  });
 }
 function qCard(){
   const it=G.qs[G.i]; const front=S.dir==="eu"?it.eu:it.es, back=S.dir==="eu"?it.es:it.eu;
@@ -1115,7 +1166,7 @@ function nextTyped(first){
   cancelAnimationFrame(timerRAF);
   const tick=now=>{
     if(!G||G.phase!=="ask") return;
-    const dt=(now-last)/1000; last=now;
+    const dt=Math.min(.25,(now-last)/1000); last=now; /* aplikazioa ezkutuan egon bada, erlojua geldirik */
     if(G.frozen>0){G.frozen-=dt; if(G.frozen<=0){$("#tb").classList.remove("ice");$("#clock").classList.remove("ice")}}
     else G.left-=dt;
     const left=Math.max(0,G.left);
@@ -1501,7 +1552,7 @@ function gramBody(host,q,secs,onAnswer){
     <div class="tbar"><i id="gtb"></i></div>
     ${typed?`<form id="gf" style="display:flex;flex-direction:column;gap:10px" autocomplete="off"><input class="inp" id="gin" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="Idatzi forma…"><button class="big" type="submit">Egiaztatu</button></form>`
       :`<div class="opts g2">${shuffle(q.opts).map(o=>`<button class="opt">${esc(o)}</button>`).join("")}</div>`}`;
-  let done=false; const t0=performance.now();
+  let done=false; const t0=performance.now(); let gEl=0,gLast=t0;
   const finish=(ok,val,timeout)=>{if(done)return;done=true;cancelAnimationFrame(timerRAF);
     host.querySelectorAll(".opt").forEach(o=>{o.disabled=true;if(o.textContent===q.ans)o.classList.add("ok")});
     const g=host.querySelector(".gapw"); if(g){g.textContent=q.ans;g.classList.remove("empty");g.classList.add(ok?"good":"bad")}
@@ -1509,7 +1560,7 @@ function gramBody(host,q,secs,onAnswer){
     onAnswer(ok,val,timeout,(performance.now()-t0)/1000)};
   host.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const ok=b.textContent===q.ans;if(!ok)b.classList.add("bad");finish(ok,b.textContent,false)});
   const gf=host.querySelector("#gf"); if(gf){const gi=host.querySelector("#gin");gi.focus();gf.onsubmit=e=>{e.preventDefault();if(!gi.value.trim())return;finish(norm(gi.value)===norm(q.ans),gi.value,false)}}
-  const tick=now=>{if(done)return;const left=Math.max(0,secs-(now-t0)/1000);const tb=host.querySelector("#gtb");if(!tb)return;
+  const tick=now=>{if(done)return;gEl+=Math.min(.25,(now-gLast)/1000);gLast=now;const left=Math.max(0,secs-gEl);const tb=host.querySelector("#gtb");if(!tb)return;
     tb.style.width=(left/secs*100)+"%";tb.classList.toggle("warn",left<=4);if(left<=0)return finish(false,"",true);timerRAF=requestAnimationFrame(tick)};
   timerRAF=requestAnimationFrame(tick);
 }
@@ -2209,12 +2260,65 @@ function renderProg(){
     <label class="chk" for="netchk"><input type="checkbox" id="netchk" ${S.net!==false?"checked":""}> Erabili internet ahoskera, irudiak, itzulpen-iradokizunak, eguneko hitza eta irratiak entzuteko</label>
     <p class="sub" style="margin:0">Iturri libre eta doakoak: Lingua Libreko grabazioak, Wikimedia Commons eta Wikidatako argazkiak, euskarazko Wikiztegia, MyMemoryren itzulpenak, Radio Browser eta GUAU. Konexiorik gabe, jokoak lehen bezala funtzionatzen du.</p>
   </section>
+  <section class="panel" id="players"><div class="eyebrow">Jokalariak</div>
+    <div class="list">${PROF.list.map(x=>`<div class="li"><div class="t"><b>${x.av} ${esc(x.name)}</b><span>${x.id===PROF.active?"Orain jolasten":"Gailu honetan gordeta"}</span></div>${x.id===PROF.active?`<span class="pill">Unekoa</span>`:`<button class="small-link" data-pl="${esc(x.id)}">Aldatu</button>${x.id!=="main"?`<button class="small-link" data-pdel="${esc(x.id)}">${pendingPDel===x.id?"Ziur? Ezabatu":"Ezabatu"}</button>`:""}`}</div>`).join("")}</div>
+    <form id="pform" class="pform" autocomplete="off"><label>Zure izena<input class="field" id="pname" maxlength="24" value="${esc(me().name)}"></label>
+      <div class="avs">${AVATARS.map(a=>`<button type="button" class="av" data-av="${a}" aria-pressed="${a===me().av}">${a}</button>`).join("")}</div>
+      <div class="row2"><button class="big ghost" type="submit">Gorde izena</button><button class="big ghost" type="button" id="pnew">Jokalari berria</button></div></form>
+    <p class="sub" style="margin:0">Bakoitzak bere hitzak, maila eta errekorrak ditu.</p>
+  </section>
+  <section class="panel"><div class="eyebrow">Segurtasun-kopia</div>
+    <p class="sub" style="margin:0">Gorde zure aurrerapena fitxategi batean, eta kargatu beste gailu edo nabigatzaile batean jarraitzeko.</p>
+    <div class="row2"><button class="big ghost" id="bkdown">Deskargatu kopia</button><button class="big ghost" id="bkup">Kargatu kopia</button></div>
+    <button class="small-link" id="bktxt" style="align-self:flex-start">Fitxategirik ez? Kopiatu edo itsatsi testu gisa</button>
+    <div id="bkbox" hidden style="display:flex;flex-direction:column;gap:8px"><textarea class="field" id="bkarea" rows="4" spellcheck="false" placeholder="Itsatsi hemen kopia…"></textarea><div class="row2"><button class="big ghost" id="bkcopy">Kopiatu nirea</button><button class="big" id="bkload">Kargatu itsatsitakoa</button></div></div>
+    <input type="file" id="bkfile" accept=".json,application/json" hidden>
+  </section>
   <button class="big ${pendingReset?"danger":"ghost"}" id="reset">${pendingReset?"Ukitu berriro aurrerapena ezabatzeko":"Hasi berriro hutsetik"}</button>
   <p class="sub" style="margin:0;text-align:center">Zure hitzak eta aurrerapena gailu honetan gordetzen dira.</p>`;
   $("#bgchk").onchange=e=>{S.bg=e.target.checked;save();bgShown="";applyBg()};
   $("#netchk").onchange=e=>{S.net=e.target.checked;save();toast(S.net?"Sareko laguntza aktibatuta":"Internetik gabe: jokoa bakarrik")};wireSay();
   $("#reset").onclick=()=>{if(!pendingReset){pendingReset=true;renderProg();setTimeout(()=>{if(pendingReset){pendingReset=false;if(tab==="prog")renderProg()}},3000);return}
     S.prog={};S.xp=0;S.streak=0;S.best=0;S.lastDay=null;S.stats={};S.medals={};S.survBest=0;S.daily={};pendingReset=false;save();toast("Aurrerapena ezabatuta");renderProg()};
+  wirePlayers(); wireBackup();
+}
+let pendingPDel=null;
+function switchPlayer(id){save();PROF.active=id;profSave();location.reload()}
+function wirePlayers(){
+  document.querySelectorAll("[data-pl]").forEach(b=>b.onclick=()=>switchPlayer(b.dataset.pl));
+  document.querySelectorAll("[data-pdel]").forEach(b=>b.onclick=()=>{const id=b.dataset.pdel;
+    if(pendingPDel!==id){pendingPDel=id;renderProg();setTimeout(()=>{if(pendingPDel===id){pendingPDel=null;if(tab==="prog")renderProg()}},3000);return}
+    pendingPDel=null;PROF.list=PROF.list.filter(x=>x.id!==id);profSave();try{localStorage.removeItem(profKey(id))}catch(e){}toast("Jokalaria ezabatuta");renderProg()});
+  document.querySelectorAll("[data-av]").forEach(b=>b.onclick=()=>{me().av=b.dataset.av;profSave();render()});
+  $("#pform").onsubmit=e=>{e.preventDefault();const n=$("#pname").value.trim().slice(0,24);if(!n){toast("Idatzi izen bat");return}me().name=n;profSave();toast("Gordeta");render()};
+  $("#pnew").onclick=()=>{const n=($("#pname").value.trim()&&$("#pname").value.trim()!==me().name?$("#pname").value.trim():"Jokalaria "+(PROF.list.length+1)).slice(0,24);
+    const id="p"+Date.now().toString(36);PROF.list.push({id,name:n,av:AVATARS[PROF.list.length%AVATARS.length]});switchPlayer(id)};
+}
+const BK_FORMAT="hitz-jokoa-kopia";
+const bkText=()=>JSON.stringify({format:BK_FORMAT,v:1,saved:new Date().toISOString(),player:{name:me().name,av:me().av},data:S});
+function bkRestore(raw){
+  let o; try{o=JSON.parse(raw)}catch(e){toast("Kopia hau ez da baliozkoa");return}
+  const d=o&&o.format===BK_FORMAT?o.data:o; /* kopia zaharrak: S zuzenean */
+  if(!d||typeof d!=="object"||!d.prog||typeof d.prog!=="object"||Array.isArray(d.prog)||(d.mine&&!Array.isArray(d.mine))){toast("Kopia hau ez da Hitz Jokoarena");return}
+  d.mine=(d.mine||[]).filter(m=>m&&typeof m.eu==="string"&&typeof m.es==="string");
+  const learned=Object.values(d.prog).filter(p=>p&&p.box>=3).length;
+  if(!confirmBk(learned,d.xp||0))return;
+  S=d; save(); if(o.player&&typeof o.player.name==="string"){me().name=o.player.name.slice(0,24);if(AVATARS.includes(o.player.av))me().av=o.player.av;profSave()}
+  toast("Aurrerapena berreskuratuta"); setTimeout(()=>location.reload(),700);
+}
+let bkPending=null;
+function confirmBk(learned,xp){const k=learned+"|"+xp;if(bkPending===k){bkPending=null;return true}bkPending=k;setTimeout(()=>{if(bkPending===k)bkPending=null},6000);
+  toast(`Kopia: ${learned} hitz ikasita, ${xp} XP. Sakatu berriro ${me().name} jokalariaren aurrerapena ordezkatzeko.`);return false}
+function wireBackup(){
+  $("#bkdown").onclick=async()=>{const fn=`Hitz-Jokoa-${me().name.replace(/[^\p{L}\d_-]/gu,"_")}-${today()}.json`;
+    if(window.HJAndroid){window.hjSaved=ok=>toast(ok?"Kopia gordeta":"Ez da kopia gorde");HJAndroid.saveFile(fn,bkText());return}
+    if(window.claude&&window.claude.use){try{const dl=await window.claude.use("downloads");if(dl){await dl.save({filename:fn,data:bkText()});toast("Kopia gordeta");return}}catch(e){toast("Ez da gorde: erabili testu gisa");return}}
+    try{const a=document.createElement("a"),u=URL.createObjectURL(new Blob([bkText()],{type:"application/json"}));a.href=u;a.download=`Hitz-Jokoa-${me().name.replace(/[^\p{L}\d_-]/gu,"_")}-${today()}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),3000);toast("Kopia deskargatuta")}catch(e){toast("Ezin da deskargatu: erabili testu gisa")}};
+  $("#bkup").onclick=()=>{const f=$("#bkfile");f.value="";f.click()};
+  $("#bkfile").onchange=e=>{const f=e.target.files[0];if(!f)return;if(f.size>5e6){toast("Fitxategia handiegia da");return}f.text().then(bkRestore).catch(()=>toast("Ezin da fitxategia irakurri"))};
+  $("#bktxt").onclick=()=>{const b=$("#bkbox");b.hidden=!b.hidden;if(!b.hidden)$("#bkarea").focus()};
+  $("#bkcopy").onclick=()=>{const t=bkText();$("#bkarea").value=t;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast("Kopiatuta: gorde ohar batean")).catch(()=>{$("#bkarea").select();toast("Hautatuta: kopiatu eskuz")})};
+  $("#bkload").onclick=()=>{const t=$("#bkarea").value.trim();if(!t){toast("Itsatsi kopia lehenik");return}bkRestore(t)};
 }
 
 
@@ -2260,9 +2364,9 @@ function wireFix(root,it0,given,toEs){
 
 
 /* ---------- JOKOAREN AURRETIK: erantzuteko denbora aukeratu ---------- */
-const T_OPTS={zamundi:[5,8,10,15],write:[5,10,15,20,30],surv:[5,10,15,20,30],gram:[15,20,30,45],quiz:[0,10,15,20,30],esaera:[0,10,15,20,30],img:[0,10,15,20,30],daily:[0,10,15,20,30],cards:null};
+const T_OPTS={pairs:null,zamundi:[5,8,10,15],write:[5,10,15,20,30],surv:[5,10,15,20,30],gram:[15,20,30,45],quiz:[0,10,15,20,30],esaera:[0,10,15,20,30],img:[0,10,15,20,30],daily:[0,10,15,20,30],cards:null};
 const T_DEF={zamundi:8,write:10,surv:10,gram:22,quiz:0,esaera:0,img:0,daily:0};
-const MODE_INFO={zamundi:["Zamundirako bidea · Ausartzen zara?","Zailtasun gorena: joko guztiak proba bakarrean, zure mailatik bi maila gorago, hitz zailenekin. 12. pausotik aurrera hitzak idatzi egin behar dira, akatsik gabe, eta denbora gero eta laburragoa da. Huts bakarra eginez gero, sorgina agertuko da eta bidearen behetik hasi beharko duzu. Huts eginez gero, ezin izango duzu berriro jolastu hurrengo ordura arte."],daily:["Eguneko erronka","Huts egindakoak, hitz berriak eta esaerak, errazetik zailera."],quiz:["Azkar!","Aukeratu itzulpen zuzena 4 aukeren artean."],write:["Erlojupean","Idatzi itzulpena denbora amaitu baino lehen."],
+const MODE_INFO={pairs:["Hitz bikoteak","Lotu euskarazko 6 hitz bakoitza bere itzulpenarekin: ukitu hitz bat eta gero haren esanahia. Lehen saiakeran lotutakoak bakarrik kontatzen dira asmatutzat."],zamundi:["Zamundirako bidea · Ausartzen zara?","Zailtasun gorena: joko guztiak proba bakarrean, zure mailatik bi maila gorago, hitz zailenekin. 12. pausotik aurrera hitzak idatzi egin behar dira, akatsik gabe, eta denbora gero eta laburragoa da. Huts bakarra eginez gero, sorgina agertuko da eta bidearen behetik hasi beharko duzu. Huts eginez gero, ezin izango duzu berriro jolastu hurrengo ordura arte."],daily:["Eguneko erronka","Huts egindakoak, hitz berriak eta esaerak, errazetik zailera."],quiz:["Azkar!","Aukeratu itzulpen zuzena 4 aukeren artean."],write:["Erlojupean","Idatzi itzulpena denbora amaitu baino lehen."],
   surv:["Txapelketa","Amaierarik gabe, 3 bizitzarekin. Noraino iritsiko zara?"],cards:["Txartelak","Txartelak zure erritmoan errepasatzeko, erlojurik gabe."],esaera:["Esaerak","Ikasi esaerak bi norabideetan."],
   img:["Irudiak","Argazkia ikusi eta hitza euskaraz idatzi."],gram:["Gramatika","Jokatu aditzak eta deklinatu hitzak esaldietan."]};
 const tPref=m=>{S.tpref=S.tpref||{};const v=S.tpref[m];return v===undefined?(T_DEF[m]||0):v};
@@ -2271,9 +2375,10 @@ let qTimer=null;
 function stopQT(){if(qTimer){clearInterval(qTimer);qTimer=null}}
 function startQT(){
   stopQT(); const lim=qLimit(); if(!lim) return;
-  const t0=Date.now();
+  let spent=0,last=Date.now();
   qTimer=setInterval(()=>{const el=document.getElementById("stb");if(!el||!G){stopQT();return}
-    const left=1-(Date.now()-t0)/(lim*1000);el.style.width=Math.max(0,left*100)+"%";el.classList.toggle("low",left<.3);
+    const now=Date.now();spent+=document.hidden?0:Math.min(.5,(now-last)/1000);last=now;
+    const left=1-spent/lim;el.style.width=Math.max(0,left*100)+"%";el.classList.toggle("low",left<.3);
     if(left<=0){stopQT();qTimeout()}},100);
 }
 /* Denbora amaitzean: erantzun okertzat hartzen da (zure aukerarik markatu gabe) */
@@ -2351,7 +2456,6 @@ function startZam(){
   G={mode:"zamundi",list:words(),esList:esaerak(),qs,i:0,hearts:1,maxH:1,combo:0,xp:0,right:0,missed:[],dirs:{},photos:[]};
   qs.forEach(q=>G.dirs[q.id]=Math.random()<.5);
   zamPhotos().then(ph=>{if(G&&G.mode==="zamundi"){G.photos=ph;zamBg()}});
-  cackle();
   touchStreak(); save(); renderGame();
 }
 function qZam(){
