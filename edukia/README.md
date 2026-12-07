@@ -22,7 +22,8 @@
 
 1. Read 3–5 articles of the day, published in Basque on public sites: berria.eus, eitb.eus/eu, argia.eus, naiz.eus/eu, eu.wikipedia.org (featured article).
 2. Choose 15–20 useful new words or set phrases (lemmas, Basque citation form with -a for nouns) across levels 2–5, plus 1–3 expressions or idioms if they appear.
-3. The Spanish translation must be accurate and unambiguous (`goiza` = la mañana, `bihar` = mañana). Use public dictionaries (Elhuyar, Euskaltzaindia) when unsure.
+   Aim for a hard mix: at most 3 words at level 2, and at least half at levels 4–5. Avoid transparent cognates of Spanish (e.g. kooperatiba, zibersegurtasuna, katalogatu) unless their meaning differs; prefer genuinely Basque words.
+3. The Spanish translation must be accurate and unambiguous (`goiza` = la mañana, `bihar` = mañana). Use public dictionaries (Elhuyar, Euskaltzaindia) when unsure. Keep it short: one translation, no explanations in parentheses (the game shows the options side by side, and a longer option gives the answer away).
 4. `ex` is an **original** short sentence written by the task. Never copy text from the articles. Store only the title and the link to each article.
 5. For an esaera, `gap` must be one word that appears in `eu`.
 6. Validate the JSON before pushing.

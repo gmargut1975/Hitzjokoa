@@ -573,7 +573,7 @@ function touchStreak(){
   const y=new Date(Date.now()-864e5).toISOString().slice(0,10);
   S.streak = S.lastDay===y ? S.streak+1 : 1; S.lastDay=t;
 }
-function mark(it,ok){const p=P(it.id); p.ok=ok; if(ok){p.r++;p.box=Math.min(5,p.box+1)} else {p.w++;p.box=Math.max(0,p.box-2)} p.last=Date.now()}
+function mark(it,ok){const p=P(it.id); p.ok=ok; if(ok){p.r++;p.box=Math.min(5,p.box+1);p.days=(p.days||[]).filter(d=>d!==today()).concat(today()).slice(-3)} else {p.w++;p.box=Math.max(0,p.box-2);p.days=[];p.easy=false} p.last=Date.now()}
 const level=xp=>{let l=1,need=100,acc=0;while(xp>=acc+need){acc+=need;l++;need=Math.round(need*1.25)}return{l,cur:xp-acc,need}};
 const LEVEL_NAMES=["Hasiberria","Ikaslea","Hiztuna","Bertsolari gaztea","Euskalduna","Hizkuntz maisua"];
 
@@ -599,7 +599,9 @@ function pool(type){
 }
 /* repetición espaciada: priorizar cajas bajas */
 /* Solo se repiten las falladas: falladas primero, luego nuevas; las acertadas solo si no queda nada */
-function status(it){const p=S.prog[it.id];if(p&&p.easy)return"ok";if(!p||p.r+p.w===0)return"new";const ok=p.ok!==undefined?p.ok:p.box>=1;return ok?"ok":"fail"}
+/* Ikasitzat jotzeko, bi egun desberdinetan asmatu behar da. Gaur asmatutakoa ez da gaur berriro ateratzen, baina beste egun batean bai (errepasoa).
+   p.days ez duten hitzak (aldaketa honen aurretik ikasitakoak) ikasitzat jarraitzen dute. */
+function status(it){const p=S.prog[it.id];if(!p||p.r+p.w===0)return p&&p.easy&&!p.days?"ok":"new";const ok=p.ok!==undefined?p.ok:p.box>=1;if(!ok)return"fail";if(!p.days)return"ok";return p.days.length>=2||p.days.includes(today())?"ok":"fail"}
 function pick(list,n,noFill){
   /* Badakizkizun hitzak ez dira errepikatzen: lehenik huts egindakoak eta berriak */
   const fails=shuffle(list.filter(i=>status(i)==="fail")), fresh=shuffle(list.filter(i=>status(i)==="new")).sort((a,b)=>(b.maila||0)-(a.maila||0));
@@ -782,18 +784,25 @@ const OK_MSG=["Oso ondo!","Bikain!","Primeran!","Zuzen!","Hori da!"];
 const BAD_MSG=["Ez da hori","Ia-ia...","Hurrengoan!"];
 const rnd=a=>a[Math.random()*a.length|0];
 
+/* Hitz-mota, gaztelaniazko itzulpenetik: izena (artikuluarekin), aditza (infinitiboa) edo bestelakoa */
+function wType(x){const e=String(alts(x.es)[0]||"").toLowerCase().replace(/\([^)]*\)/g,"").trim();
+  if(/^(el|la|los|las|lo) /.test(e))return"n";if(/^[a-záéíóúñü]+(ar|er|ir|ír)(se)?( |$)/.test(e))return"v";return"o"}
 function qQuiz(){
   const it=G.qs[G.i]; const toEs=(G.mode==="daily"||G.mode==="zamundi")?!!G.dirs[it.id]:(S.diff===3?Math.random()<.5:S.dir==="eu");
   const q=toEs?it.eu:it.es, ans=toEs?it.es:it.eu;
   let cand=G.list.filter(x=>x.id!==it.id&&!sharesMeaning(x,it));
-  if(S.diff>=2||G.mode==="zamundi"||G.i>=G.qs.length/2){const A=norm(alts(ans)[0]);const sc=x=>{const B=norm(alts(toEs?x.es:x.eu)[0]);return (x.cat===it.cat?0:2)+lev(A,B)/Math.max(A.length,B.length)+Math.random()*.6};cand=cand.sort((a,b)=>sc(a)-sc(b)).slice(0,6)}
-  const distract=shuffle(cand).slice(0,3).map(x=>toEs?x.es:x.eu);
-  const opts=shuffle([ans,...distract]);
-  shell(`<div class="prompt"><div class="eyebrow">${toEs?"Zer esan nahi du?":"Nola esaten da euskaraz?"}</div><div class="q">${esc(q)}${toEs?sayBtn(it.eu):""}</div><div class="sub">${esc(it.cat)}</div></div>
+  /* Aukera okerrak beti gai eta hitz-mota berekoak (aditza aditzarekin, izena izenarekin), eta ahalik eta antzekoenak; parentesiak kenduta, luzerak ez salatzeko */
+  {const A=norm(alts(ans)[0]),T=wType(it),hard=S.diff>=2||G.mode==="zamundi"||G.i>=G.qs.length/2;
+   const sc=x=>{const B=norm(alts(toEs?x.es:x.eu)[0]);return (wType(x)===T?0:4)+(x.cat===it.cat?0:2)+(hard?lev(A,B)/Math.max(A.length,B.length):0)+Math.random()*(hard?.6:1.5)};
+   cand=cand.sort((a,b)=>sc(a)-sc(b))}
+  const clean=t=>String(t).replace(/\s*\([^)]*\)/g,"").trim()||String(t);
+  const distract=cand.slice(0,3).map(x=>clean(toEs?x.es:x.eu));
+  const opts=shuffle([clean(ans),...distract]);
+  shell(`<div class="prompt"><div class="eyebrow">${toEs?"Zer esan nahi du?":"Nola esaten da euskaraz?"}</div><div class="q">${esc(q)}${toEs?sayBtn(it.eu):""}</div></div>
   <div class="opts">${opts.map(o=>`<button class="opt">${esc(o)}</button>`).join("")}</div>`);wireSay();
   document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
-    const ok=b.textContent===ans;
-    document.querySelectorAll(".opt").forEach(o=>{o.disabled=true;if(o.textContent===ans)o.classList.add("ok")});
+    const ok=b.textContent===clean(ans);
+    document.querySelectorAll(".opt").forEach(o=>{o.disabled=true;if(o.textContent===clean(ans))o.classList.add("ok")});
     if(!ok)b.classList.add("bad");
     award(ok,it);
     $(".opts").remove();
@@ -1668,7 +1677,7 @@ function endGame(){
      <p class="sub" style="margin:0">${sub}</p>
      ${extra?`<p class="sub" style="margin:0">${extra}</p>`:""}
      ${(G.slow||0)>=3&&(S.extraS||0)<10?`<div class="lvlup slowbox"><small>Denbora gehiago?</small><span>Erantzuteko denbora gehiago behar duzula dirudi. ${BASE_S+(S.extraS||0)+5} segundo nahi dituzu galdera bakoitzeko?</span><button class="big" id="moretime" type="button">Bai, +5 segundo</button></div>`:""}
-     ${G.easyN?`<p class="sub" style="margin:0">${G.easyN} hitz «erraz» markatu dira: ikasitzat jotzen dira eta ez dira berriro aterako.</p>`:""}
+     ${G.easyN?`<p class="sub" style="margin:0">${G.easyN} hitz «erraz» markatu dira: beste egun batean behin errepasatuko dituzu, eta orduan ikasitzat joko dira.</p>`:""}
      ${goalNew&&!leveled?`<div class="lvlup"><small>Erronka beteta</small><b>${goalNew}</b><span>Maila-bideko joko bat gehiago osatu duzu.</span></div>`:""}
      ${stepped&&!leveled?`<div class="lvlup"><small>Zailtasuna igo da</small><b>${["Normala","Zaila","Oso zaila"][S.diff-1]}</b><span>Hurrengo partidak zailagoak izango dira.</span></div>`:""}
      ${leveled?`<div class="lvlup">${txuri("joy","dance")}<small>Maila berria · ${MAILA_KOL[S.lvl]}</small><b>${mendiIc(MAILA_COL[S.lvl])} ${MAILA_NAMES[S.lvl]}</b><span>Hitz zailagoak desblokeatu dira${S.lvl>=4?" eta Txapelketa azkarragoa da":""}. Zailtasuna Normala mailatik hasiko da berriro.</span></div>`:(()=>{const p=lvlProgress();return S.lvl<5?`<p class="sub" style="margin:0">${MAILA_NAMES[S.lvl+1].split(" ")[0]} mailarantz: % ${p.pct} eginda. ${missingText(p)}</p>`:""})()}
