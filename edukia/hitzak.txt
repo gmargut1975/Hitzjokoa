@@ -110,6 +110,7 @@ auzolana
 azaroa
 azeria
 azkarra
+azkenaurrekoa
 azoka
 azpimarratu
 azterketa
@@ -126,6 +127,7 @@ baldintzak
 baliabidea
 baratxuria
 barazkiak
+baretu
 barre egin
 baserria
 basoa
@@ -165,6 +167,7 @@ berria
 berrikuntza
 berriz
 berrogei
+bertaratu
 besoa
 bestalde
 beste behin
@@ -175,9 +178,11 @@ betekizunak
 beti
 bezeroa
 bi
+bi hitzetan
 bidaia
 bidali
 bidea
+bideragarritasuna
 bihar
 bihotza
 bikotea
@@ -188,6 +193,7 @@ bizi izan
 bizilaguna
 bizkarra
 borroka
+bortitza
 bost
 bost axola
 bukatu
@@ -206,6 +212,7 @@ deialdia
 deitu
 denbora urrea da
 denda
+desadostasuna
 diru-sarrerak
 dirua
 distira egiten duen guztia ez da urrea
@@ -275,6 +282,7 @@ eskatu
 eskerrik asko
 eskola
 eskua
+eskua luzatu
 eskubidea
 eskuinean
 eskutik eskura
@@ -286,6 +294,7 @@ etorri
 etxea
 etxean otso
 etzi
+euren kabuz
 euria
 euskaltegia
 ez
@@ -313,6 +322,7 @@ futbola
 gainera
 gaixoa
 gaixotasuna
+galdategia
 galdetu
 galdu
 galera
@@ -325,6 +335,7 @@ garbia
 garbitu
 gardentasuna
 garestia
+garra
 garratza
 gastua
 gatazka
@@ -448,6 +459,7 @@ iloba
 ilunabarra
 inbertsioa
 indarkeria
+industrialdea
 ingurumena
 inkesta
 inoiz
@@ -470,6 +482,7 @@ itsasoa
 itsusia
 itxaron
 itxi
+itxiera
 itzuli
 izan ere
 izarra
@@ -503,8 +516,10 @@ katalogatu
 katua
 kazetaritza
 kezkatu
+kinka larrian egon
 kirola
 kiroldegia
+kolokan egon
 komuna
 konfiantza
 konponbidea
@@ -542,6 +557,7 @@ laster
 lau
 legea
 lehen
+lehenetsi
 lehengusua
 lehia
 lehiaketa
@@ -562,6 +578,7 @@ lorpena
 lortu
 lotsa
 lotsatia
+lotunea
 luzea
 mahaia
 maiatza
@@ -595,6 +612,7 @@ nabarmendu
 nagusia
 nagusitu
 nahi eta nahi ez
+nahigabea
 nahiko
 nahitaezkoa
 nahiz eta
@@ -616,9 +634,11 @@ nolanahi ere
 nomina
 non
 nor
+noranzkoa
 noski
 odol-analisia
 ogia
+ohartarazi
 ohea
 ohitura
 oholtza
@@ -639,6 +659,7 @@ oposizioa
 orain
 oraindik
 ordaindu
+ordainlekua
 ordainsaria
 ordenagailua
 ordezkapena
@@ -690,6 +711,7 @@ saioa
 salatu
 saldu
 salmenta
+sarbidea
 sardexka
 sarri
 sartu
@@ -737,6 +759,7 @@ txoria
 uda
 udaberria
 udala
+udalbatza
 udazkena
 uhina
 ukatu

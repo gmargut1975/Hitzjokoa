@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "days": [
   {
    "date": "2026-12-06",
@@ -325,6 +325,193 @@
      "es": "Más allá de eso",
      "gap": "harago",
      "maila": 4
+    }
+   ]
+  },
+  {
+   "date": "2026-12-08",
+   "sources": [
+    {
+     "site": "EITB",
+     "title": "Arrasateko Fagor Ederlanen galdategiko sutea kontrolatu eta itzali dute",
+     "url": "https://orain.eus/eu/aktualitatea/gizartea/2026/12/07/arrasateko-fagor-ederlanen-galdategiko-sutea-kontrolatu-itzali-dute/"
+    },
+    {
+     "site": "EITB",
+     "title": "AP-8 autobidearen Zarauzko eta Irungo lotuneek itxierak izango dituzte asfaltatze lanengatik",
+     "url": "https://orain.eus/eu/aktualitatea/gizartea/2026/12/07/AP8-autobidearen-zarauzko-eta-irungo-lotuneek-itxierak-izango-dituzte-asfaltatze-lanengatik/"
+    },
+    {
+     "site": "EITB",
+     "title": "Albiste izango dira: Durangoko Azoka, Espainiako Gobernu berria eta aldaketa Israelen",
+     "url": "https://orain.eus/eu/aktualitatea/gizartea/2026/12/07/albiste-izango-dira-durangoko-azoka-espainiako-gobernu-berria-aldaketa-israelen/"
+    },
+    {
+     "site": "EITB",
+     "title": "Urruñako Udalbatzak diru-laguntza murriztu dio Ikastolari, protesta artean",
+     "url": "https://orain.eus/eu/aktualitatea/gizartea/2026/12/07/urrunako-udalbatzak-diru-laguntza-murriztu-dio-ikastolari-protesta-artean/"
+    }
+   ],
+   "words": [
+    {
+     "eu": "itxiera",
+     "es": "el cierre",
+     "cat": "Ekonomia",
+     "maila": 2,
+     "ex": "Dendaren itxiera iragarri dute urtarrilerako."
+    },
+    {
+     "eu": "garra",
+     "es": "la llama",
+     "cat": "Etxea",
+     "maila": 3,
+     "ex": "Kandelaren garra mugitu egin da haizearekin."
+    },
+    {
+     "eu": "sarbidea",
+     "es": "el acceso",
+     "cat": "Hiria",
+     "maila": 3,
+     "ex": "Parkerako sarbidea itxita dago gaur."
+    },
+    {
+     "eu": "industrialdea",
+     "es": "el polígono industrial",
+     "cat": "Ekonomia",
+     "maila": 3,
+     "ex": "Nire aitak industrialdeko tailer batean egiten du lan."
+    },
+    {
+     "eu": "azkenaurrekoa",
+     "es": "el penúltimo",
+     "cat": "Denbora",
+     "maila": 3,
+     "ex": "Azkenaurreko geltokian jaitsi behar dugu."
+    },
+    {
+     "eu": "desadostasuna",
+     "es": "el desacuerdo",
+     "cat": "Politika",
+     "maila": 3,
+     "ex": "Bi alderdien arteko desadostasuna handia da."
+    },
+    {
+     "eu": "galdategia",
+     "es": "la fundición",
+     "cat": "Ekonomia",
+     "maila": 4,
+     "ex": "Galdategian burdina urtu eta piezak egiten dituzte."
+    },
+    {
+     "eu": "bortitza",
+     "es": "violento",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Ekaitz bortitzak zuhaitz asko bota zituen."
+    },
+    {
+     "eu": "bertaratu",
+     "es": "acudir",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Suhiltzaileak berehala bertaratu ziren."
+    },
+    {
+     "eu": "ordainlekua",
+     "es": "el peaje",
+     "cat": "Hiria",
+     "maila": 4,
+     "ex": "Ordainlekuan ilara luzea zegoen goizean."
+    },
+    {
+     "eu": "baretu",
+     "es": "calmar",
+     "cat": "Sentimenduak",
+     "maila": 4,
+     "ex": "Musika lasaiak haurra baretu zuen."
+    },
+    {
+     "eu": "ohartarazi",
+     "es": "advertir",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Medikuak ohartarazi dit gatz gutxiago jateko."
+    },
+    {
+     "eu": "lehenetsi",
+     "es": "priorizar",
+     "cat": "Politika",
+     "maila": 4,
+     "ex": "Udalak etxebizitza publikoa lehenetsi du aurten."
+    },
+    {
+     "eu": "udalbatza",
+     "es": "la corporación municipal",
+     "cat": "Politika",
+     "maila": 4,
+     "ex": "Udalbatzak aho batez onartu du proposamena."
+    },
+    {
+     "eu": "bideragarritasuna",
+     "es": "la viabilidad",
+     "cat": "Ekonomia",
+     "maila": 4,
+     "ex": "Proiektuaren bideragarritasuna aztertzen ari dira."
+    },
+    {
+     "eu": "euren kabuz",
+     "es": "por su cuenta",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Ikasleek euren kabuz antolatu dute txangoa."
+    },
+    {
+     "eu": "lotunea",
+     "es": "el enlace",
+     "cat": "Hiria",
+     "maila": 5,
+     "ex": "Hurrengo lotunean hartu behar duzu errepide nagusia."
+    },
+    {
+     "eu": "noranzkoa",
+     "es": "el sentido",
+     "cat": "Hiria",
+     "maila": 5,
+     "ex": "Kale honek noranzko bakarra du."
+    },
+    {
+     "eu": "nahigabea",
+     "es": "el disgusto",
+     "cat": "Sentimenduak",
+     "maila": 5,
+     "ex": "Albisteak nahigabe handia eman zion amonari."
+    },
+    {
+     "eu": "kolokan egon",
+     "es": "peligrar",
+     "cat": "Gizartea",
+     "maila": 5,
+     "ex": "Herriko eskolaren etorkizuna kolokan dago."
+    }
+   ],
+   "esaerak": [
+    {
+     "eu": "Kinka larrian egon",
+     "es": "Estar en un aprieto",
+     "gap": "kinka",
+     "maila": 5
+    },
+    {
+     "eu": "Eskua luzatu",
+     "es": "Tender la mano",
+     "gap": "eskua",
+     "maila": 3
+    },
+    {
+     "eu": "Bi hitzetan",
+     "es": "En dos palabras",
+     "gap": "hitzetan",
+     "maila": 3
     }
    ]
   }
