@@ -4,6 +4,7 @@ abestu
 abokatua
 abuztua
 adarra jo
+adingabea
 ados
 adostasuna
 afaria
@@ -116,6 +117,7 @@ azpimarratu
 azterketa
 azukrea
 babarrunak
+babesgabea
 bai
 baieztatu
 baimena
@@ -184,12 +186,14 @@ bidali
 bidea
 bideragarritasuna
 bihar
+biharamuna
 bihotza
 bikotea
 bilatu
 bilera
 bitartekoa
 bizi izan
+bizikidetza
 bizilaguna
 bizkarra
 borroka
@@ -212,6 +216,7 @@ deialdia
 deitu
 denbora urrea da
 denda
+derrigortu
 desadostasuna
 diru-sarrerak
 dirua
@@ -226,6 +231,7 @@ egarria
 egia esan eta adiskidea galdu
 egiaztatu
 egin
+egitaraua
 egoitza
 egongela
 egonkortasuna
@@ -268,12 +274,14 @@ erosahalmena
 erosi
 erraza
 erreklamazioa
+erreparatu
 erretiroa
 errezeta
 erronka
 errukia
 esan
 esan eta egin
+esanguratsua
 eseri
 eskaera
 eskailerak
@@ -291,6 +299,7 @@ esnatu
 esnea
 estua
 etorri
+etsi
 etxea
 etxean otso
 etzi
@@ -329,6 +338,7 @@ galera
 galtzak
 garagardoa
 garaikidea
+garaikurra
 garapena
 garatu
 garbia
@@ -437,6 +447,7 @@ hotzeria
 hozkailua
 hurbil
 hutsa
+hutsunea
 ibaia
 ibili
 idatzi
@@ -477,6 +488,7 @@ irizpidea
 irratia
 irrika
 irten
+iruzurra
 ispilua
 itsasoa
 itsusia
@@ -499,10 +511,13 @@ jarrera
 jaso
 jatetxea
 jatorra
+jauzia
 jazarpena
 jendea
+jendetsua
 jendetza
 jertsea
+jo eta su
 joan
 joera
 jokoa
@@ -680,6 +695,7 @@ osteguna
 ostirala
 otsaila
 otsoa
+otu
 parkea
 parte hartu
 patata
@@ -709,6 +725,7 @@ saihestu
 sailkatu
 saioa
 salatu
+salbuespena
 saldu
 salmenta
 sarbidea
@@ -733,6 +750,7 @@ suhiltzailea
 sukaldaria
 sukaldea
 sukarra
+susmoa
 sustatu
 taberna
 teilatua
@@ -762,6 +780,7 @@ udala
 udalbatza
 udazkena
 uhina
+ukaezina
 ukatu
 ulertu
 unibertsitatea
@@ -776,9 +795,11 @@ urrun
 urrutiko intxaurrak hamalau
 urtarrila
 urtea
+urtez urte
 ustekabea
 utzi
 uztaila
+uztartu
 xumea
 zabala
 zahar hitza
@@ -792,6 +813,7 @@ zakarra
 zalantza
 zalantzan jarri
 zaldia
+zaurgarritasuna
 zauria
 zazpi
 zehaztu
@@ -820,5 +842,6 @@ zortzi
 zubia
 zuhaitza
 zuhurra
+zur eta lur geratu
 zuria
 zuzendaritza

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-08",
+ "updated": "2026-12-09",
  "days": [
   {
    "date": "2026-12-06",
@@ -511,6 +511,188 @@
      "eu": "Bi hitzetan",
      "es": "En dos palabras",
      "gap": "hitzetan",
+     "maila": 3
+    }
+   ]
+  },
+  {
+   "date": "2026-12-09",
+   "sources": [
+    {
+     "site": "Berria",
+     "title": "Etorkizunaz erabaki artean, gozatzen ari da Ainhoa Jauregi",
+     "url": "https://www.berria.eus/kirola/etorkizunaz-erabaki-artean-gozatzen-ari-da-ainhoa-jauregi_2167729_102.html"
+    },
+    {
+     "site": "Berria",
+     "title": "Etorkin adingabeak haientzako zentroetatik kanporatzen ari dira Bizkaian, pasaporteak auzitan jarrita",
+     "url": "https://www.berria.eus/euskal-herria/etorkin-adingabeak-haientzako-zentroetatik-ateratzen-ari-da-bizkaiko-aldundia-haien-pasaporteak-auzitan-jarrita_2167604_102.html"
+    },
+    {
+     "site": "Argia",
+     "title": "Durangoko Azoka, urtez urte gero eta gazteagoa",
+     "url": "https://www.argia.eus/albistea/durangoko-azoka-urtez-urte-gero-eta-gazteagoa"
+    }
+   ],
+   "words": [
+    {
+     "eu": "garaikurra",
+     "es": "el trofeo",
+     "cat": "Kirola",
+     "maila": 4,
+     "ex": "Txapeldunak garaikurra altxatu zuen zaleen aurrean."
+    },
+    {
+     "eu": "otu",
+     "es": "ocurrírsele",
+     "cat": "Sentimenduak",
+     "maila": 5,
+     "ex": "Atzo gauean ideia bikaina otu zitzaidan."
+    },
+    {
+     "eu": "ukaezina",
+     "es": "innegable",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Haren talentua ukaezina da, inork ez du zalantzan jartzen."
+    },
+    {
+     "eu": "erreparatu",
+     "es": "fijarse",
+     "cat": "Ikasketak",
+     "maila": 4,
+     "ex": "Erreparatu ondo xehetasun txiki horiei."
+    },
+    {
+     "eu": "derrigortu",
+     "es": "obligar",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Euriak etxean geratzera derrigortu gintuen."
+    },
+    {
+     "eu": "uztartu",
+     "es": "compaginar",
+     "cat": "Lanbideak",
+     "maila": 5,
+     "ex": "Zaila da lana eta ikasketak uztartzea."
+    },
+    {
+     "eu": "jauzia",
+     "es": "el salto",
+     "cat": "Kirola",
+     "maila": 2,
+     "ex": "Atletak jauzi luze bat egin zuen."
+    },
+    {
+     "eu": "etsi",
+     "es": "rendirse",
+     "cat": "Sentimenduak",
+     "maila": 4,
+     "ex": "Ez du etsi nahi, nahiz eta gogorra izan."
+    },
+    {
+     "eu": "adingabea",
+     "es": "el menor de edad",
+     "cat": "Jendea",
+     "maila": 3,
+     "ex": "Adingabeek ezin dute alkoholik erosi."
+    },
+    {
+     "eu": "babesgabea",
+     "es": "desprotegido",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Txakurkumea babesgabe zegoen kalean."
+    },
+    {
+     "eu": "susmoa",
+     "es": "la sospecha",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Poliziak susmo handiak ditu bizilagunaz."
+    },
+    {
+     "eu": "zaurgarritasuna",
+     "es": "la vulnerabilidad",
+     "cat": "Gizartea",
+     "maila": 5,
+     "ex": "Adinekoen zaurgarritasuna handiagoa da neguan."
+    },
+    {
+     "eu": "hutsunea",
+     "es": "el vacío",
+     "cat": "Gizartea",
+     "maila": 3,
+     "ex": "Aitonaren heriotzak hutsune handia utzi du etxean."
+    },
+    {
+     "eu": "salbuespena",
+     "es": "la excepción",
+     "cat": "Politika",
+     "maila": 4,
+     "ex": "Arau hori guztiontzat da, salbuespenik gabe."
+    },
+    {
+     "eu": "iruzurra",
+     "es": "el fraude",
+     "cat": "Ekonomia",
+     "maila": 4,
+     "ex": "Telefono deia iruzur bat zela konturatu nintzen."
+    },
+    {
+     "eu": "bizikidetza",
+     "es": "la convivencia",
+     "cat": "Gizartea",
+     "maila": 3,
+     "ex": "Auzoko bizikidetza hobetzeko bilera egin dugu."
+    },
+    {
+     "eu": "jendetsua",
+     "es": "concurrido",
+     "cat": "Hiria",
+     "maila": 4,
+     "ex": "Larunbat goizean merkatua oso jendetsua egoten da."
+    },
+    {
+     "eu": "egitaraua",
+     "es": "el programa",
+     "cat": "Kultura",
+     "maila": 3,
+     "ex": "Jaietako egitaraua udaletxean banatu dute."
+    },
+    {
+     "eu": "biharamuna",
+     "es": "el día siguiente",
+     "cat": "Denbora",
+     "maila": 4,
+     "ex": "Ezteien biharamunean denok nekatuta geunden."
+    },
+    {
+     "eu": "esanguratsua",
+     "es": "significativo",
+     "cat": "Kultura",
+     "maila": 5,
+     "ex": "Aurtengo datuak oso esanguratsuak dira."
+    }
+   ],
+   "esaerak": [
+    {
+     "eu": "Zur eta lur geratu",
+     "es": "Quedarse atónito",
+     "gap": "lur",
+     "maila": 5
+    },
+    {
+     "eu": "Jo eta su",
+     "es": "Sin parar",
+     "gap": "su",
+     "maila": 4
+    },
+    {
+     "eu": "Urtez urte",
+     "es": "Año tras año",
+     "gap": "urtez",
      "maila": 3
     }
    ]
