@@ -22,6 +22,7 @@ aho batez
 ahoa
 ahoa bete hortz geratu
 ahoz aho
+ahulgunea
 aintzat hartu
 aireportua
 aita
@@ -29,6 +30,7 @@ aitona
 aitortu
 akordioa
 akta
+akuilua
 alaba
 alabaina
 alaia
@@ -49,6 +51,7 @@ anaia
 antolakundea
 antolatu
 antzerkia
+antzezlana
 apala
 aparteko orduak
 apirila
@@ -101,6 +104,7 @@ aurre egin
 aurrean
 aurreikusi
 aurreikuspena
+aurreiritzia
 aurrekaria
 aurrekontua
 ausarta
@@ -154,6 +158,7 @@ behintzat
 belarra
 belarria
 belauna
+belaunaldia
 beldurra
 beltza
 benetan
@@ -189,6 +194,7 @@ bihar
 biharamuna
 bihotza
 bikotea
+bilakatu
 bilatu
 bilera
 bitartekoa
@@ -227,6 +233,7 @@ ebakuntza
 ebazpena
 edan
 ederra
+edukiera
 egarria
 egia esan eta adiskidea galdu
 egiaztatu
@@ -254,6 +261,7 @@ elurra
 emaitza
 emakumea
 eman
+emanaldia
 emaztea
 enpresa
 entzun
@@ -331,6 +339,7 @@ futbola
 gainera
 gaixoa
 gaixotasuna
+gakoa
 galdategia
 galdetu
 galdu
@@ -367,6 +376,7 @@ gidaria
 giltza
 gizartea
 gizona
+gizontasuna
 gobernua
 gogoeta
 gogoratu
@@ -445,6 +455,7 @@ hots
 hotza
 hotzeria
 hozkailua
+hunkidura
 hurbil
 hutsa
 hutsunea
@@ -487,6 +498,7 @@ iritzia
 irizpidea
 irratia
 irrika
+irristada
 irten
 iruzurra
 ispilua
@@ -503,6 +515,7 @@ izena
 izena duenak izana du
 izendatu
 izotza
+izutu
 jaia
 jaiki
 jakintza
@@ -524,6 +537,7 @@ jokoa
 jolastu
 kafea
 kaixo
+kale edo bale
 kalea
 kaleratu
 kantua
@@ -600,6 +614,7 @@ maiatza
 maitasuna
 maite izan
 maltzurra
+mamua
 manifestazioa
 marrazkia
 martxoa
@@ -688,6 +703,7 @@ osaba
 osasun-txartela
 osasun-zentroa
 osasuna
+osotasuna
 ospatu
 ospitalea
 ospitaleratzea
@@ -740,10 +756,12 @@ sendagaia
 sendagilea
 sendatu
 sentitu
+sinadura
 sinatu
 sindikatua
 sinetsi
 solairua
+solasaldia
 soldata
 sudurra
 suhiltzailea
@@ -753,7 +771,9 @@ sukarra
 susmoa
 sustatu
 taberna
+taularatu
 teilatua
+tekla egokia sakatu
 telebista
 telefonoa
 tipula
@@ -819,6 +839,7 @@ zazpi
 zehaztu
 zein
 zeladorea
+zenbaki lehena
 zenbat
 zer
 zer moduz?
@@ -832,6 +853,7 @@ zibersegurtasuna
 zikina
 zilegitasuna
 zintzoa
+zirrikitua
 ziurgabetasuna
 ziztu bizian
 zoriona

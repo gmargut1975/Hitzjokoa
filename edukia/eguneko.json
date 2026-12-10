@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-09",
+ "updated": "2026-12-10",
  "days": [
   {
    "date": "2026-12-06",
@@ -694,6 +694,187 @@
      "es": "Año tras año",
      "gap": "urtez",
      "maila": 3
+    }
+   ]
+  },
+  {
+   "date": "2026-12-10",
+   "sources": [
+    {
+     "site": "Berria",
+     "title": "Sareetako indarkeria matxista biluzten",
+     "url": "https://www.berria.eus/bizigiro/sareetako-indarkeria-matxista-biluzten_2167472_102.html"
+    },
+    {
+     "site": "Berria",
+     "title": "Lehen urratsak egiten ari diren sortzaile gazteengan jarriko du arreta Emergenteak antzerki zikloak",
+     "url": "https://www.berria.eus/kultura/lehen-urratsak-egiten-ari-diren-sortzaile-gazteengan-jarriko-du-arreta-emergenteak-antzerki-zikloak_2167654_102.html"
+    },
+    {
+     "site": "Berria",
+     "title": "Sustrai Colina: «Txapelketako saiorik onena egiteko daukadala uste dut»",
+     "url": "https://www.berria.eus/kultura/euskal-herriko-bertsolari-txapelketa/txapelketako-saiorik-onena-egiteko-daukadala-uste-dut_2167769_102.html"
+    },
+    {
+     "site": "Berria",
+     "title": "Adimen artifizialaz piztutako kezka, akuilu kriptografia postkuantikorako",
+     "url": "https://www.berria.eus/ekonomia/adimen-artifizialarekin-piztutako-kezka-akuilu-kriptografia-postkuantikorako_2167664_102.html"
+    }
+   ],
+   "words": [
+    {
+     "eu": "ahulgunea",
+     "es": "el punto débil",
+     "cat": "Zientzia",
+     "maila": 4,
+     "ex": "Sistemaren ahulgunea aurkitu eta berehala konpondu zuten."
+    },
+    {
+     "eu": "akuilua",
+     "es": "el acicate",
+     "cat": "Gizartea",
+     "maila": 5,
+     "ex": "Porrota akuilu bihurtu zitzaion hurrengo urterako."
+    },
+    {
+     "eu": "osotasuna",
+     "es": "la integridad",
+     "cat": "Zientzia",
+     "maila": 4,
+     "ex": "Datuen osotasuna bermatu behar da bidalketan."
+    },
+    {
+     "eu": "sinadura",
+     "es": "la firma",
+     "cat": "Ekonomia",
+     "maila": 3,
+     "ex": "Kontratuak zure sinadura behar du azken orrian."
+    },
+    {
+     "eu": "zenbaki lehena",
+     "es": "el número primo",
+     "cat": "Zientzia",
+     "maila": 4,
+     "ex": "Zazpi zenbaki lehena da, bere buruaz eta batez soilik zatitzen baita."
+    },
+    {
+     "eu": "gakoa",
+     "es": "la clave",
+     "cat": "Zientzia",
+     "maila": 3,
+     "ex": "Pazientzia da arrakastaren gakoa."
+    },
+    {
+     "eu": "taularatu",
+     "es": "llevar a escena",
+     "cat": "Kultura",
+     "maila": 5,
+     "ex": "Herriko taldeak klasiko bat taularatuko du udaberrian."
+    },
+    {
+     "eu": "antzezlana",
+     "es": "la obra de teatro",
+     "cat": "Kultura",
+     "maila": 3,
+     "ex": "Antzezlan hunkigarria ikusi genuen larunbatean."
+    },
+    {
+     "eu": "emanaldia",
+     "es": "la función",
+     "cat": "Kultura",
+     "maila": 3,
+     "ex": "Gaur arratsaldeko emanaldirako sarrerak agortu dira."
+    },
+    {
+     "eu": "solasaldia",
+     "es": "la charla",
+     "cat": "Kultura",
+     "maila": 4,
+     "ex": "Emanaldiaren ondoren solasaldia egingo da egilearekin."
+    },
+    {
+     "eu": "edukiera",
+     "es": "el aforo",
+     "cat": "Aisia",
+     "maila": 4,
+     "ex": "Aretoaren edukiera ehun lagunekoa da."
+    },
+    {
+     "eu": "belaunaldia",
+     "es": "la generación",
+     "cat": "Jendea",
+     "maila": 3,
+     "ex": "Belaunaldi berriak beste modu batera komunikatzen dira."
+    },
+    {
+     "eu": "aurreiritzia",
+     "es": "el prejuicio",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Aurreiritziak alde batera utzi eta entzun iezaiozu."
+    },
+    {
+     "eu": "gizontasuna",
+     "es": "la masculinidad",
+     "cat": "Gizartea",
+     "maila": 5,
+     "ex": "Gizontasuna ulertzeko modu berriak zabaltzen ari dira."
+    },
+    {
+     "eu": "zirrikitua",
+     "es": "la rendija",
+     "cat": "Etxea",
+     "maila": 5,
+     "ex": "Atearen zirrikitutik argi pixka bat sartzen zen."
+    },
+    {
+     "eu": "bilakatu",
+     "es": "convertirse",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Herri txikia turismoaren gune bilakatu da."
+    },
+    {
+     "eu": "hunkidura",
+     "es": "la emoción",
+     "cat": "Sentimenduak",
+     "maila": 4,
+     "ex": "Hunkidurak ez zion hitz egiten uzten."
+    },
+    {
+     "eu": "izutu",
+     "es": "asustarse",
+     "cat": "Sentimenduak",
+     "maila": 3,
+     "ex": "Trumoia entzutean katua izutu egin zen."
+    },
+    {
+     "eu": "irristada",
+     "es": "el resbalón",
+     "cat": "Kirola",
+     "maila": 5,
+     "ex": "Irristada batek lasterketa galarazi zion."
+    },
+    {
+     "eu": "mamua",
+     "es": "el fantasma",
+     "cat": "Kultura",
+     "maila": 2,
+     "ex": "Umeek gaztelu zaharrean mamu bat ikusi zutela esan zuten."
+    }
+   ],
+   "esaerak": [
+    {
+     "eu": "Kale edo bale",
+     "es": "Pase lo que pase",
+     "gap": "bale",
+     "maila": 5
+    },
+    {
+     "eu": "Tekla egokia sakatu",
+     "es": "Dar en la tecla",
+     "gap": "tekla",
+     "maila": 4
     }
    ]
   }
