@@ -1,3 +1,4 @@
+abeltzaina
 abendua
 aberatsa
 abestu
@@ -143,6 +144,7 @@ batzarra
 batzordea
 batzuetan
 baxua
+bazka
 bazkaria
 bazterketa
 bederatzi
@@ -170,11 +172,14 @@ bere onetik atera
 berehala
 bermatu
 beroa
+berrabiarazi
 berria
 berrikuntza
 berriz
 berrogei
+bertan behera utzi
 bertaratu
+besarkatu
 besoa
 bestalde
 beste behin
@@ -189,6 +194,7 @@ bi hitzetan
 bidaia
 bidali
 bidea
+bidegabea
 bideragarritasuna
 bihar
 biharamuna
@@ -201,6 +207,7 @@ bitartekoa
 bizi izan
 bizikidetza
 bizilaguna
+bizipena
 bizkarra
 borroka
 bortitza
@@ -215,6 +222,7 @@ burua galdu
 burugogorra
 buruhaustea
 burujabetza
+burukada
 buruz buru
 buruz ikasi
 dagoeneko
@@ -239,6 +247,7 @@ egia esan eta adiskidea galdu
 egiaztatu
 egin
 egitaraua
+egitasmoa
 egoitza
 egongela
 egonkortasuna
@@ -294,9 +303,11 @@ eseri
 eskaera
 eskailerak
 eskarmentua
+eskasia
 eskatu
 eskerrik asko
 eskola
+esku artean izan
 eskua
 eskua luzatu
 eskubidea
@@ -306,6 +317,7 @@ eskuz esku
 esnatu
 esnea
 estua
+etengailua
 etorri
 etsi
 etxea
@@ -403,6 +415,7 @@ hanka
 hankaz gora
 haragia
 harategia
+harmaila
 harria
 harritu
 harroa
@@ -502,6 +515,7 @@ irristada
 irten
 iruzurra
 ispilua
+isuna
 itsasoa
 itsusia
 itxaron
@@ -591,9 +605,11 @@ lehengusua
 lehia
 lehiaketa
 lehiatu
+lehortea
 leihoa
 lekualdaketa
 lepoa
+leporatu
 letxuga
 leuna
 liburua
@@ -622,6 +638,7 @@ medikua
 mehatxatu
 mendia
 mendia mendiarekin ez da elkartzen
+menpekotasuna
 merezimenduak
 merkatua
 merkea
@@ -633,6 +650,7 @@ mina
 mingotsa
 minutua
 motela
+mugarria
 murriztu
 museoa
 musika
@@ -684,6 +702,7 @@ ona
 onartu
 ondo ibili!
 ondorioa
+oniritzia
 oporrak
 oposizioa
 orain
@@ -715,6 +734,7 @@ otu
 parkea
 parte hartu
 patata
+patxadatsua
 pelikula
 pentsatu
 plantilla
@@ -763,6 +783,7 @@ sinetsi
 solairua
 solasaldia
 soldata
+suarekin jolastu
 sudurra
 suhiltzailea
 sukaldaria
@@ -816,6 +837,7 @@ urrutiko intxaurrak hamalau
 urtarrila
 urtea
 urtez urte
+usaimena
 ustekabea
 utzi
 uztaila
