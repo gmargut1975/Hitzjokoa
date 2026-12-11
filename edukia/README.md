@@ -1,6 +1,6 @@
 # Eguneko edukia
 
-`eguneko.json` is updated every day before 07:00 (Europe/Madrid) by a scheduled task. Hitz Jokoa downloads it when it opens, keeps a copy for offline use and adds the new words and expressions to the game.
+`eguneko.json` is updated every day before 07:00 (Europe/Madrid) by the GitHub Actions workflow `.github/workflows/eguneko.yml`, which runs `.github/scripts/eguneko.py`: it reads the day's Basque articles, asks GitHub Models (with the repository's own `GITHUB_TOKEN`, no extra keys) for new words, validates them and pushes. It can also be run by hand from the Actions tab ("Run workflow"). Hitz Jokoa downloads it when it opens, keeps a copy for offline use and adds the new words and expressions to the game.
 
 ## Format
 

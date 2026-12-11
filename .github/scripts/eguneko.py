@@ -1,0 +1,284 @@
+#!/usr/bin/env python3
+"""Hitz Jokoa: eguneko edukia automatikoki sortzen du (Claude gabe).
+
+1. Euskarazko albisteak irakurtzen ditu (Berria, Argia, Naiz, EITB, Wikipedia).
+2. GitHub Models-i (GITHUB_TOKEN-arekin) hitz eta esaera berriak eskatzen dizkio.
+3. Emaitza egiaztatzen du (formatua, bikoiztuak, mailak, kopia ez izatea).
+4. edukia/eguneko.json eta edukia/hitzak.txt eguneratzen ditu.
+Artikulurik irakurri ezin bada edo IAk ez badu nahikoa hitz baliozko ematen, ez du ezer aldatzen.
+Liburutegi estandarra bakarrik erabiltzen du.
+"""
+import html, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
+from collections import Counter
+from datetime import datetime, timedelta
+from zoneinfo import ZoneInfo
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+FEED = os.path.join(ROOT, "edukia", "eguneko.json")
+WORDS = os.path.join(ROOT, "edukia", "hitzak.txt")
+TZ = ZoneInfo("Europe/Madrid")
+TODAY = datetime.now(TZ).date()
+DATE = TODAY.isoformat()
+OK_DATES = {DATE, (TODAY - timedelta(days=1)).isoformat()}
+TOKEN = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
+MODELS = [m for m in os.environ.get("MODELS", "openai/gpt-4.1,openai/gpt-4o").split(",") if m.strip()]
+UA = "Mozilla/5.0 (X11; Linux x86_64) HitzJokoa/1.0 (+https://github.com/gmargut1975/Hitzjokoa)"
+CATS = ["Etxea", "Janaria", "Gorputza", "Animaliak", "Denbora", "Jendea", "Hiria", "Lanbideak", "Aisia",
+        "Sentimenduak", "Ekonomia", "Gizartea", "Politika", "Kultura", "Kirola", "Ingurumena", "Osasuna",
+        "Zientzia", "Ikasketak"]
+
+# Webgunea, azala, artikuluen esteken patroia
+SITES = [
+    ("Berria", "https://www.berria.eus/", r"https://www\.berria\.eus/[a-z0-9\-/]+_\d+_102\.html"),
+    ("Argia", "https://www.argia.eus/", r"https://www\.argia\.eus/albistea/[a-z0-9\-]+"),
+    ("Naiz", "https://www.naiz.eus/eu", r"https://www\.naiz\.eus/eu/info/(?:noticia|albistea)/\d{8}/[a-z0-9\-]+"),
+    ("EITB", "https://www.eitb.eus/eu/", r"https://www\.eitb\.eus/eu/[a-z0-9\-/]+/osoa/\d+/[a-z0-9\-]+/"),
+]
+
+
+def log(*a):
+    print(*a, file=sys.stderr, flush=True)
+
+
+def get(url, data=None, headers=None, timeout=30):
+    h = {"User-Agent": UA, "Accept-Language": "eu,es;q=0.5"}
+    h.update(headers or {})
+    req = urllib.request.Request(url, data=data, headers=h)
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read().decode(r.headers.get_content_charset() or "utf-8", "replace")
+
+
+def meta(page, *names):
+    for n in names:
+        m = re.search(r'<meta[^>]+(?:property|name)=["\']%s["\'][^>]+content=["\']([^"\']+)' % re.escape(n), page, re.I) \
+            or re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\']%s["\']' % re.escape(n), page, re.I)
+        if m:
+            return html.unescape(m.group(1)).strip()
+    return ""
+
+
+def paragraphs(page):
+    page = re.sub(r"(?is)<(script|style|noscript)[^>]*>.*?</\1>", " ", page)
+    ps = [re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", p))).strip()
+          for p in re.findall(r"(?is)<p[^>]*>(.*?)</p>", page)]
+    return "\n".join(p for p in ps if len(p) > 60)
+
+
+def section(url):
+    parts = url.split("/")
+    return parts[3] if len(parts) > 4 else ""
+
+
+def news_articles(per_site=3, total=5):
+    out, seen_sections = [], Counter()
+    for site, home, pat in SITES:
+        if len(out) >= total:
+            break
+        try:
+            links = list(dict.fromkeys(re.findall(pat, get(home))))
+        except Exception as e:
+            log(f"[{site}] azala ezin irakurri: {e}")
+            continue
+        got = 0
+        for url in links[:25]:
+            if got >= per_site or len(out) >= total:
+                break
+            sec = section(url)
+            if seen_sections[(site, sec)] >= 1 and len(links) > 8:
+                continue  # gai desberdinak nahi ditugu
+            try:
+                page = get(url)
+            except Exception as e:
+                log(f"[{site}] {url}: {e}")
+                continue
+            pub = meta(page, "article:published_time", "og:published_time", "date", "dc.date")[:10]
+            if pub and pub not in OK_DATES:
+                continue
+            text = paragraphs(page)
+            if len(text) < 700:
+                continue
+            title = meta(page, "og:title") or re.sub(r"\s+", " ", html.unescape(
+                (re.search(r"(?is)<title>(.*?)</title>", page) or [None, url])[1])).strip()
+            title = re.sub(r"\s*[|\-–]\s*(Berria|Argia|naiz:?|EITB).*$", "", title, flags=re.I).strip()
+            out.append({"site": site, "title": title, "url": url, "text": text[:2600]})
+            seen_sections[(site, sec)] += 1
+            got += 1
+            log(f"[{site}] ok: {title}")
+    return out
+
+
+def wikipedia_featured():
+    """Euskarazko Wikipediaren azaleko nabarmendutako artikulua (ahal bada)."""
+    try:
+        api = "https://eu.wikipedia.org/w/api.php?action=parse&page=Azala&prop=links&format=json&formatversion=2"
+        links = [l["title"] for l in json.loads(get(api))["parse"]["links"] if l.get("ns") == 0 and l.get("exists")]
+        api2 = ("https://eu.wikipedia.org/w/api.php?action=parse&page=Azala&prop=text&format=json&formatversion=2")
+        body = json.loads(get(api2))["parse"]["text"]
+        m = re.search(r'(?is)(?:Nabarmendu|Astearen artikulu|Hilabeteko artikulu|Eguneko artikulu).*?<b><a href="/wiki/([^"#]+)"', body) \
+            or re.search(r'(?is)<p><b><a href="/wiki/([^"#]+)"', body)
+        if not m:
+            return None
+        title = urllib.parse.unquote(m.group(1)).replace("_", " ")
+        if links and title not in links:
+            log(f"[Wikipedia] ohartarazpena: {title} ez dago esteken artean")
+        ex = json.loads(get("https://eu.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&exintro=0"
+                            "&format=json&formatversion=2&titles=" + urllib.parse.quote(title)))
+        text = ex["query"]["pages"][0].get("extract", "")
+        if len(text) < 700:
+            return None
+        url = "https://eu.wikipedia.org/wiki/" + urllib.parse.quote(title.replace(" ", "_"))
+        log(f"[Wikipedia] ok: {title}")
+        return {"site": "Wikipedia", "title": title, "url": url, "text": text[:2600]}
+    except Exception as e:
+        log(f"[Wikipedia] {e}")
+        return None
+
+
+PROMPT = """Eres lexicógrafo de euskera y preparas el contenido diario de un juego para hispanohablantes que aprenden euskera.
+Te doy varios artículos de hoy. Devuelve SOLO un objeto JSON:
+{"words":[{"eu":"...","es":"...","cat":"...","maila":4,"ex":"..."}],"esaerak":[{"eu":"...","es":"...","gap":"...","maila":3}]}
+
+Reglas:
+- "words": 28 palabras o locuciones útiles que aparezcan en los artículos, en forma de cita vasca: sustantivos y adjetivos con artículo -a (lehortea, bidegabea), verbos en participio (leporatu). En minúsculas.
+- Nivel ("maila") por frecuencia, abstracción y parecido con el castellano: 2 A2, 3 B1, 4 B2, 5 C1. El jugador quiere dificultad: como mucho 3 de nivel 2 y al menos la mitad de nivel 4 o 5. Nunca nivel 1.
+- Evita cognados transparentes del castellano (kooperatiba, zibersegurtasuna, katalogatu, fakturatu, intentsitatea...). Prefiere palabras genuinamente vascas. Evita nombres propios y palabras básicas.
+- "es": UNA sola traducción exacta y corta al castellano, con artículo si es sustantivo (la sequía, el ganadero), sin paréntesis ni explicaciones.
+- "cat": una de: %s
+- "ex": una frase de ejemplo corta y ORIGINAL en euskera correcto escrita por ti (6-12 palabras), sobre otro tema distinto al del artículo. Nunca copies ni parafrasees el texto de los artículos.
+- "esaerak": 1-3 expresiones o modismos vascos que aparezcan en los artículos (si no hay, deja la lista vacía). "gap" es UNA palabra que aparece tal cual en "eu". Primera letra en mayúscula en "eu" y "es".
+- No incluyas ninguna de estas palabras ya conocidas: %s
+
+ARTÍCULOS:
+%s"""
+
+
+def ask_model(articles, known_sample, avoid):
+    arts = "\n\n".join(f"### [{i}] {a['title']}\n{a['text']}" for i, a in enumerate(articles))
+    prompt = PROMPT % (", ".join(CATS), ", ".join(sorted(avoid | known_sample)), arts)
+    last = None
+    for model in MODELS:
+        body = json.dumps({"model": model.strip(), "temperature": 0.4, "max_tokens": 3500,
+                           "response_format": {"type": "json_object"},
+                           "messages": [{"role": "system", "content": "Respondes solo con JSON válido."},
+                                        {"role": "user", "content": prompt}]}).encode()
+        for attempt in range(3):
+            try:
+                raw = get("https://models.github.ai/inference/chat/completions", data=body, timeout=120,
+                          headers={"Authorization": f"Bearer {TOKEN}", "Content-Type": "application/json",
+                                   "Accept": "application/json"})
+                content = json.loads(raw)["choices"][0]["message"]["content"]
+                content = re.sub(r"^```(?:json)?|```$", "", content.strip()).strip()
+                log(f"[IA] {model}: erantzuna jaso da")
+                return json.loads(content)
+            except urllib.error.HTTPError as e:
+                last = f"{model}: HTTP {e.code} {e.read()[:300]!r}"
+                log("[IA]", last)
+                if e.code in (429, 500, 502, 503):
+                    time.sleep(20 * (attempt + 1))
+                    continue
+                break
+            except Exception as e:
+                last = f"{model}: {e}"
+                log("[IA]", last)
+                time.sleep(5)
+    raise RuntimeError(f"IAk ez du erantzun: {last}")
+
+
+def ngrams(text, n=5):
+    w = re.findall(r"\w+", text.lower())
+    return {tuple(w[i:i + n]) for i in range(len(w) - n + 1)}
+
+
+def clean(result, known, articles):
+    src = set().union(*(ngrams(a["text"]) for a in articles))
+    words, esaerak, seen, rejected = [], [], set(known), []
+    for w in result.get("words", []):
+        try:
+            eu, es = str(w["eu"]).strip().lower(), str(w["es"]).strip()
+            cat, maila, ex = str(w["cat"]).strip(), int(w["maila"]), str(w["ex"]).strip()
+        except Exception:
+            continue
+        why = None
+        if not eu or not es or not ex: why = "hutsik"
+        elif eu in seen: why = "badago"
+        elif "(" in es or "/" in es or ";" in es or len(es) > 40: why = "itzulpen luzea"
+        elif cat not in CATS: why = "kategoria"
+        elif maila not in (2, 3, 4, 5): why = "maila"
+        elif ngrams(ex) & src: why = "kopia"
+        if why:
+            rejected.append(eu); log(f"  - {eu}: {why}"); continue
+        seen.add(eu)
+        words.append({"eu": eu, "es": es, "cat": cat, "maila": maila, "ex": ex})
+    for e in result.get("esaerak", [])[:3]:
+        try:
+            eu, es, gap, maila = str(e["eu"]).strip(), str(e["es"]).strip(), str(e["gap"]).strip(), int(e["maila"])
+        except Exception:
+            continue
+        toks = re.findall(r"\w+", eu.lower())
+        if eu.lower() in seen or gap.lower() not in toks or maila not in (2, 3, 4, 5) or not es:
+            log(f"  - esaera {eu}: baztertua"); continue
+        seen.add(eu.lower())
+        esaerak.append({"eu": eu[:1].upper() + eu[1:], "es": es[:1].upper() + es[1:], "gap": gap.lower(), "maila": maila})
+    # Zailtasuna: gehienez 3 maila-2, gutxienez erdia 4-5 mailan, gehienez 20 hitz
+    hard = [w for w in words if w["maila"] >= 4]
+    easy, n2 = [], 0
+    for w in words:
+        if w["maila"] < 4:
+            if w["maila"] == 2:
+                if n2 >= 3: continue
+                n2 += 1
+            easy.append(w)
+    n_e = min(len(easy), 8)
+    n_h = min(len(hard), 20 - n_e)
+    n_e = min(n_e, n_h)
+    final = hard[:n_h] + easy[:n_e]
+    return final, esaerak, rejected
+
+
+def main():
+    if not TOKEN:
+        sys.exit("GITHUB_TOKEN falta da")
+    known = [l.strip().lower() for l in open(WORDS, encoding="utf-8") if l.strip()]
+    known_set = set(known)
+    articles = news_articles()
+    wiki = wikipedia_featured()
+    if wiki and len(articles) < 5:
+        articles.append(wiki)
+    if not articles:
+        print("Ez da artikulurik irakurri: ez da ezer aldatu.")
+        return 0
+    # Testuinguru-mugak direla eta, hitz ezagunen lagin labur bat bakarrik bidaltzen da; bikoiztuak hemen kentzen dira.
+    sample = {k for k in known_set if len(k) > 7 and " " not in k}
+    sample = set(sorted(sample)[::4][:120])
+    words, esaerak, rejected = clean(ask_model(articles, sample, set()), known_set, articles)
+    if len(words) < 15:
+        log(f"[IA] {len(words)} hitz bakarrik; berriro saiatzen")
+        avoid = set(rejected) | {w["eu"] for w in words}
+        w2, e2, _ = clean(ask_model(articles, sample, avoid), known_set | {w["eu"] for w in words} | {e["eu"].lower() for e in esaerak}, articles)
+        words, esaerak = clean({"words": words + w2, "esaerak": esaerak + e2}, known_set, articles)[:2]
+    if len(words) < 15:
+        print(f"Hitz baliozko gutxiegi ({len(words)}): ez da ezer aldatu.")
+        return 0
+    feed = json.load(open(FEED, encoding="utf-8"))
+    day = {"date": DATE, "sources": [{"site": a["site"], "title": a["title"], "url": a["url"]} for a in articles],
+           "words": words, "esaerak": esaerak}
+    feed["days"] = sorted([d for d in feed["days"] if d["date"] != DATE] + [day], key=lambda d: d["date"])[-30:]
+    feed["updated"] = DATE
+    with open(FEED, "w", encoding="utf-8") as f:
+        json.dump(feed, f, indent=1, ensure_ascii=False)
+        f.write("\n")
+    new = {w["eu"] for w in words} | {e["eu"].lower() for e in esaerak}
+    with open(WORDS, "w", encoding="utf-8") as f:
+        f.write("\n".join(sorted(known_set | new)) + "\n")
+    lv = Counter(w["maila"] for w in words)
+    summary = (f"{DATE}: {len(words)} hitz ({', '.join(f'{k}. maila: {lv[k]}' for k in sorted(lv))}) "
+               f"eta {len(esaerak)} esaera. Iturriak: " + " · ".join(a["title"] for a in articles))
+    print(summary)
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+            f.write(summary + "\n")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

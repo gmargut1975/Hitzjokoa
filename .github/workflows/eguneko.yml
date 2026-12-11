@@ -1,0 +1,45 @@
+name: Eguneko edukia
+
+# Egunero, Madrilgo 7ak baino lehen: artikuluak irakurri, GitHub Models-ekin hitz berriak atera eta argitaratu.
+on:
+  schedule:
+    - cron: "17 4 * * *"   # 05:17 neguan / 06:17 udan (Europe/Madrid)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  models: read
+
+concurrency:
+  group: eguneko
+  cancel-in-progress: false
+
+jobs:
+  eguneratu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Edukia sortu
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 .github/scripts/eguneko.py
+
+      - name: Egiaztatu
+        run: |
+          python3 -m json.tool edukia/eguneko.json > /dev/null
+          test "$(sort -u edukia/hitzak.txt | wc -l)" -eq "$(wc -l < edukia/hitzak.txt)"
+
+      - name: Commit eta push
+        run: |
+          if git diff --quiet; then echo "Ez dago aldaketarik."; exit 0; fi
+          DATE=$(TZ=Europe/Madrid date +%F)
+          git config user.name "gmargut1975"
+          git config user.email "gmargut1975@users.noreply.github.com"
+          git commit -am "Eguneko edukia $DATE"
+          git push origin HEAD:main
