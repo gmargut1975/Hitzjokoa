@@ -5,6 +5,11 @@ on:
   schedule:
     - cron: "17 4 * * *"   # 05:17 neguan / 06:17 udan (Europe/Madrid)
   workflow_dispatch:
+    inputs:
+      force:
+        description: "Gaurko hitzak eta bertsoa berriro sortu"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -29,6 +34,7 @@ jobs:
           AI_API_KEY: ${{ secrets.AI_API_KEY }}
           AI_BASE_URL: ${{ vars.AI_BASE_URL }}
           AI_MODEL: ${{ vars.AI_MODEL }}
+          FORCE: ${{ inputs.force }}
         run: python3 .github/scripts/eguneko.py
 
       - name: Egiaztatu
@@ -38,9 +44,10 @@ jobs:
 
       - name: Commit eta push
         run: |
-          if git diff --quiet; then echo "Ez dago aldaketarik."; exit 0; fi
+          git add -A edukia
+          if git diff --cached --quiet; then echo "Ez dago aldaketarik."; exit 0; fi
           DATE=$(TZ=Europe/Madrid date +%F)
           git config user.name "gmargut1975"
           git config user.email "gmargut1975@users.noreply.github.com"
-          git commit -am "Eguneko edukia $DATE"
+          git commit -m "Eguneko edukia $DATE"
           git push origin HEAD:main

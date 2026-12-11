@@ -174,6 +174,10 @@ ARTÍCULOS:
 def ask_model(articles, known_sample, avoid):
     arts = "\n\n".join(f"### [{i}] {a['title']}\n{a['text']}" for i, a in enumerate(articles))
     prompt = PROMPT % (", ".join(CATS), ", ".join(sorted(avoid | known_sample)), arts)
+    return ai_json(prompt)
+
+
+def ai_json(prompt):
     last = None
     url = BASE_URL + "/chat/completions"
     for model in MODELS:
@@ -304,19 +308,14 @@ def clean(result, known, articles):
     return final, esaerak, rejected
 
 
-def main():
-    if not TOKEN:
-        print("::error::AI_API_KEY secret-a falta da (Settings → Secrets and variables → Actions). Ez da ezer aldatu.")
-        return 1
-    known = [l.strip().lower() for l in open(WORDS, encoding="utf-8") if l.strip()]
-    known_set = set(known)
+def gen_words(known_set):
     articles = news_articles()
     wiki = wikipedia_featured()
     if wiki and len(articles) < 5:
         articles.append(wiki)
     if not articles:
-        print("Ez da artikulurik irakurri: ez da ezer aldatu.")
-        return 0
+        log("Ez da artikulurik irakurri.")
+        return None
     sample = set(known_set)  # IAri hitz ezagun guztiak bidaltzen zaizkio; bikoiztuak hemen ere kentzen dira
     words, esaerak, rejected = clean(ask_model(articles, sample, set()), known_set, articles)
     if len(words) < 15:
@@ -325,22 +324,162 @@ def main():
         w2, e2, _ = clean(ask_model(articles, sample, avoid), known_set | {w["eu"] for w in words} | {e["eu"].lower() for e in esaerak}, articles)
         words, esaerak = clean({"words": words + w2, "esaerak": esaerak + e2}, known_set, articles)[:2]
     if len(words) < 15:
-        print(f"Hitz baliozko gutxiegi ({len(words)}): ez da ezer aldatu.")
-        return 0
+        log(f"Hitz baliozko gutxiegi ({len(words)}).")
+        return None
+    return {"sources": [{"site": a["site"], "title": a["title"], "url": a["url"]} for a in articles],
+            "words": words, "esaerak": esaerak}
+
+
+# ---------------- EGUNEKO BERTSOA (Wikisource, jabari publikoa) ----------------
+WS = "https://eu.wikisource.org/w/api.php?format=json&formatversion=2&"
+BERTSO_CATS = ["Kategoria:Bertsoak egilearen arabera", "Kategoria:Bertso jarriak", "Kategoria:Euskal Herriko kantu herrikoiak"]
+USED = os.path.join(ROOT, "edukia", "bertsoak.txt")
+PD_YEAR = TODAY.year - 81  # Espainia: egilea hil eta 80 urte (1987 baino lehen hildakoak)
+
+
+def ws(params):
+    return json.loads(get(WS + urllib.parse.urlencode(params)))
+
+
+def ws_members(cat, depth=1, limit=1500):
+    out, subs, cont = [], [], {}
+    while len(out) < limit:
+        d = ws({"action": "query", "list": "categorymembers", "cmtitle": cat, "cmlimit": 500, **cont})
+        for m in d["query"]["categorymembers"]:
+            (out if m["ns"] == 0 else subs if m["ns"] == 14 else []).append(m["title"])
+        if "continue" not in d:
+            break
+        cont = {"cmcontinue": d["continue"]["cmcontinue"]}
+    if depth > 0:
+        for c in subs:
+            out += ws_members(c, depth - 1, limit)
+    return out
+
+
+def author_ok(author):
+    """Egilea hil zela 80 urte baino gehiago: Egilea orriko «NNNNko heriotzak» kategoria."""
+    if not author or re.search(r"anonim|herrikoi|ezezagun", author, re.I):
+        return True, ""
+    try:
+        p = ws({"action": "query", "prop": "categories", "cllimit": 50, "titles": "Egilea:" + author})["query"]["pages"][0]
+    except Exception:
+        return False, ""
+    years = [int(m.group(1)) for c in p.get("categories", []) for m in [re.search(r"(\d{4})(?:ko|eko) heriotzak", c["title"])] if m]
+    return (bool(years) and years[0] <= PD_YEAR), (str(years[0]) if years else "")
+
+
+def strophes(wikitext):
+    blocks = re.findall(r"(?is)<poem[^>]*>(.*?)</poem>", wikitext) or [wikitext]
+    out = []
+    for blk in blocks:
+        for st in re.split(r"\n\s*\n", blk):
+            lines = []
+            for l in st.split("\n"):
+                l = re.sub(r"\[\[(?:[^|\]]*\|)?([^\]]*)\]\]", r"\1", l)
+                l = re.sub(r"\{\{[^}]*\}\}|<[^>]+>|'{2,}", "", l).strip()
+                if l and not re.fullmatch(r"[\dIVXLC]+[.)]?", l):
+                    lines.append(l)
+            if 4 <= len(lines) <= 10 and all(len(l) < 70 for l in lines):
+                out.append("\n".join(lines))
+    return out
+
+
+BERTSO_PROMPT = """Eres profesor de euskera. Este es un bertso antiguo (dominio público) tal cual aparece en Wikisource:
+
+%s
+
+Devuelve SOLO JSON: {"g":[["palabra o expresión tal como aparece en el bertso","traducción corta al castellano"], ...]}
+- 4 o 5 entradas, las más útiles o difíciles para un estudiante. Copia "eu" EXACTAMENTE como aparece en el texto (ortografía antigua incluida).
+- Si es forma antigua o dialectal, puedes añadir entre paréntesis la forma actual, p. ej. "voy (noa)"; nada más.
+"""
+
+
+def daily_bertso(feed):
+    used = set()
+    if os.path.exists(USED):
+        used = {l.strip() for l in open(USED, encoding="utf-8") if l.strip()}
+    used |= {d["bertso"]["w"] for d in feed["days"] if d.get("bertso")}
+    pages = []
+    for c in BERTSO_CATS:
+        try:
+            pages += ws_members(c)
+        except Exception as e:
+            log(f"[Bertsoa] {c}: {e}")
+    pages = [p for p in dict.fromkeys(pages) if p not in used]
+    import random
+    random.Random(DATE).shuffle(pages)
+    for title in pages[:25]:
+        try:
+            pg = ws({"action": "query", "prop": "revisions|categories", "rvprop": "content", "rvslots": "main",
+                     "cllimit": 50, "titles": title})["query"]["pages"][0]
+            text = pg["revisions"][0]["slots"]["main"]["content"]
+        except Exception as e:
+            log(f"[Bertsoa] {title}: {e}"); continue
+        m = re.search(r"\|\s*author\s*=\s*([^|}\n]*)", text)
+        author = (m.group(1).strip() if m else "")
+        ok, died = author_ok(author)
+        if not ok:
+            log(f"[Bertsoa] {title}: egilea ({author or '?'}) ez dago jabari publikoan edo ez da ezagutzen"); continue
+        sts = strophes(text)
+        if not sts:
+            continue
+        st = sts[0] if len(sts) < 3 else random.Random(DATE + title).choice(sts[:6])
+        yr = [re.search(r"(\d{4}) urteko testuak", c["title"]) for c in pg.get("categories", [])]
+        yr = next((x.group(1) for x in yr if x), "") or (re.search(r"\b(1[5-9]\d\d)\b", title) or [None, ""])[1]
+        try:
+            g = ai_json(BERTSO_PROMPT % st).get("g", [])
+        except Exception as e:
+            log(f"[Bertsoa] IA: {e}"); g = []
+        low = st.lower()
+        g = [[str(e).strip(), str(c).strip()] for e, c in (x[:2] for x in g if isinstance(x, list) and len(x) >= 2)
+             if str(e).strip() and str(e).strip().lower() in low and str(c).strip()][:5]
+        b = {"t": st, "a": author or "Herri-bertsoa (anonimoa)", "y": yr or (f"egilea †{died}" if died else "herrikoia"),
+             "w": title, "g": g, "url": "https://eu.wikisource.org/wiki/" + urllib.parse.quote(title.replace(" ", "_"))}
+        log(f"[Bertsoa] ok: {title} ({b['a']})")
+        return b
+    return None
+
+
+def main():
+    if not TOKEN:
+        print("::error::AI_API_KEY secret-a falta da (Settings → Secrets and variables → Actions). Ez da ezer aldatu.")
+        return 1
+    force = os.environ.get("FORCE", "") in ("1", "true", "yes")
+    known_set = {l.strip().lower() for l in open(WORDS, encoding="utf-8") if l.strip()}
     feed = json.load(open(FEED, encoding="utf-8"))
-    day = {"date": DATE, "sources": [{"site": a["site"], "title": a["title"], "url": a["url"]} for a in articles],
-           "words": words, "esaerak": esaerak}
+    day = next((d for d in feed["days"] if d["date"] == DATE), None)
+    day = dict(day) if day else {"date": DATE, "sources": [], "words": [], "esaerak": []}
+    changed, notes = False, []
+    # Gaurko hitzak jada badaude, ez dira aldatzen (jokalariaren aurrerapena gordetzeko), FORCE ez bada
+    if force or len(day.get("words", [])) < 15:
+        res = gen_words(known_set)
+        if res:
+            day.update(res); changed = True
+            new = {w["eu"] for w in res["words"]} | {e["eu"].lower() for e in res["esaerak"]}
+            with open(WORDS, "w", encoding="utf-8") as f:
+                f.write("\n".join(sorted(known_set | new)) + "\n")
+            lv = Counter(w["maila"] for w in res["words"])
+            notes.append(f"{len(res['words'])} hitz ({', '.join(f'{k}. maila: {lv[k]}' for k in sorted(lv))}) eta "
+                         f"{len(res['esaerak'])} esaera. Iturriak: " + " · ".join(a["title"] for a in res["sources"]))
+    if force or not day.get("bertso"):
+        try:
+            b = daily_bertso(feed)
+        except Exception as e:
+            log(f"[Bertsoa] {e}"); b = None
+        if b:
+            day["bertso"] = b; changed = True
+            with open(USED, "a", encoding="utf-8") as f:
+                f.write(b["w"] + "\n")
+            notes.append(f"Bertsoa: {b['w']} ({b['a']})")
+    if not changed or not day.get("words"):
+        print("Ez dago ezer berririk: ez da ezer aldatu.")
+        return 0
     feed["days"] = sorted([d for d in feed["days"] if d["date"] != DATE] + [day], key=lambda d: d["date"])[-30:]
     feed["updated"] = DATE
     with open(FEED, "w", encoding="utf-8") as f:
         json.dump(feed, f, indent=1, ensure_ascii=False)
         f.write("\n")
-    new = {w["eu"] for w in words} | {e["eu"].lower() for e in esaerak}
-    with open(WORDS, "w", encoding="utf-8") as f:
-        f.write("\n".join(sorted(known_set | new)) + "\n")
-    lv = Counter(w["maila"] for w in words)
-    summary = (f"{DATE}: {len(words)} hitz ({', '.join(f'{k}. maila: {lv[k]}' for k in sorted(lv))}) "
-               f"eta {len(esaerak)} esaera. Iturriak: " + " · ".join(a["title"] for a in articles))
+    summary = f"{DATE}: " + " · ".join(notes)
     print(summary)
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:

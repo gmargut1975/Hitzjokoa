@@ -219,7 +219,7 @@ body.has-player #app{padding-bottom:150px}
 .renew{display:flex;align-items:center;gap:12px;text-align:left;color:inherit;font:inherit;background:var(--surface);border:2px dashed var(--accent);border-radius:18px;padding:12px 14px}
 .renew svg{width:26px;height:26px;color:var(--accent);flex:none}.renew span{display:flex;flex-direction:column}.renew small{font-size:13px;color:var(--muted)}
 .bertso{margin:0;font-family:var(--display);font-size:19px;line-height:1.45;border-inline-start:4px solid var(--accent);padding:4px 0 4px 14px}
-.bgloss summary{cursor:pointer;list-style:none}.bgloss .list{margin-top:6px}
+.bgloss summary{cursor:pointer;list-style:none}.bgloss .gadd{flex:none;font-size:12px;padding:6px 10px;white-space:nowrap}.bgloss .gadd[disabled]{opacity:.6}.bgloss .list{margin-top:6px}
 .weblinks{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.weblinks a{padding:8px 12px;border-radius:999px;background:var(--surface2);color:var(--accent);font-weight:600;font-size:14px;text-decoration:none}
 html:has(body.has-bg),body.has-bg{background:linear-gradient(180deg,color-mix(in srgb,var(--bg) 30%,transparent) 0%,color-mix(in srgb,var(--bg) 62%,transparent) 50%,color-mix(in srgb,var(--bg) 86%,transparent) 100%),var(--bgimg) center/cover no-repeat fixed;background-color:var(--bg)}
 body.has-bg .top{background:color-mix(in srgb,var(--bg) 72%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:0 0 16px 16px}
@@ -2679,7 +2679,7 @@ function feedLoad(){
   fetch(FEED_URL+"?d="+today(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(f=>{
     if(!f||!Array.isArray(f.days)) return;
     const before=BANK.length; FEED=f; try{localStorage.setItem("hitzjoko-feed",JSON.stringify(f))}catch(_){}
-    feedMerge(f); ensureDaily(); save();
+    feedMerge(f); ensureDaily(); save(); try{renderHwd()}catch(_){}
     if(BANK.length>before&&!G&&tab==="home") renderHome();
   }).catch(()=>{});
 }
@@ -2917,15 +2917,33 @@ const BERTSOAK=[
   {t:"Ama begira zazu\nleihotik plazara:\nni bezalakorikan\nplazan bai ote dan?",a:"Herri-bertsoa (anonimoa)",y:"herrikoia",w:"Ama begira zazu",g:[["begira zazu","mira"],["leihotik","desde la ventana"],["ni bezalakorik","alguien como yo"],["bai ote dan","si habrá"]]},
   {t:"Begiak erne ditut,\nbi zangoak arin:\nhoinbertze dohainekin\nez nauke mutxurdin.",a:"Herri-bertsoa (anonimoa)",y:"herrikoia",w:"Ama begira zazu",g:[["erne","despiertos, atentos"],["zangoak","las piernas"],["dohainak","los dones"],["mutxurdin","solterona"]]}
 ];
-function bertsoToday(){return BERTSOAK[Math.floor(seeded("bertso-"+today())()*BERTSOAK.length)]}
+/* Egunero bertso berri bat: eguneko.json-ek gaurkoa badakar (Wikisource, jabari publikoa), hori; bestela, aurreko egunetakoak eta hemengoak txandaka */
+function bertsoToday(){
+  const days=(FEED&&FEED.days)||[], d=days.find(x=>x.date===today()&&x.bertso);
+  if(d) return d.bertso;
+  const all=BERTSOAK.concat(days.filter(x=>x.bertso&&x.bertso.t).map(x=>x.bertso));
+  return all[Math.floor(seeded("bertso-"+today())()*all.length)];
+}
+/* Hiztegitxoko hitz bat nire hitzetara: hitz bakarra edo bikotea → hitz-jokoak; esamolde luzeagoa → esaeren jokoa */
+function glossAdd(eu,es,b){
+  const have=items().find(i=>norm(alts(i.eu)[0]||i.eu)===norm(eu));
+  if(have){toast(`Badaukazu: ${have.eu} = ${have.es}`);return false}
+  const n=eu.trim().split(/\s+/).length, type=n>=3?"esaera":"word";
+  addItem(eu.trim(),es.replace(/\s*\([^)]*\)\s*/g," ").trim()||es,"Bertsoak",type,b?`${b.t.split("\n").find(l=>l.toLowerCase().includes(eu.toLowerCase()))||""} — ${b.a}`:"");
+  save(); if(typeof syncSettings==="function") syncSettings();
+  toast(type==="esaera"?`«${eu}» Esaeren jokoan`:`«${eu}» zure hitz-jokoetan`); return true;
+}
 function renderHwd(){
   const box=$("#hwd"); if(!box) return;
   const b=bertsoToday();
   box.innerHTML=`<div class="eyebrow">Eguneko bertsoa</div>
     <blockquote class="bertso">${esc(b.t).replace(/\n/g,"<br>")}</blockquote>
     <p class="sub" style="margin:0"><b>${esc(b.a)}</b> · «${esc(b.w)}» · ${esc(b.y)}</p>
-    <details class="bgloss"><summary class="small-link">Hiztegitxoa</summary><div class="list">${b.g.map(([e,c])=>`<div class="li"><div class="t"><b>${esc(e)}</b><span>${esc(c)}</span></div></div>`).join("")}</div></details>
-    <p class="sub" style="margin:0;font-size:12px">Jabari publikoko bertsoak: idazkera zaharra jatorrizkoan bezala uzten da.</p>`;
+    ${(b.g||[]).length?`<details class="bgloss"><summary class="small-link">Hiztegitxoa</summary><div class="list">${b.g.map(([e,c],k)=>{const has=items().some(i=>norm(alts(i.eu)[0]||i.eu)===norm(e));return `<div class="li"><div class="t"><b>${esc(e)}</b><span>${esc(c)}</span></div><button class="chip gadd" data-k="${k}" ${has?"disabled":""} aria-label="Gehitu nire jokoetara: ${esc(e)}">${has?"✓ Jokoetan":"+ Nire jokoetara"}</button></div>`}).join("")}</div>
+      <button class="small-link" id="gaddall" style="margin-top:6px">+ Gehitu guztiak nire jokoetara</button></details>`:""}
+    <p class="sub" style="margin:0;font-size:12px">Jabari publikoko bertsoak: idazkera zaharra jatorrizkoan bezala uzten da.${b.url?` <a href="${esc(b.url)}" target="_blank" rel="noopener" style="color:var(--accent)">Wikisource</a>`:""}</p>`;
+  box.querySelectorAll(".gadd").forEach(bt=>bt.onclick=()=>{const [e,c]=b.g[+bt.dataset.k];if(glossAdd(e,c,b)){bt.disabled=true;bt.textContent="✓ Jokoetan"}});
+  const ga=box.querySelector("#gaddall"); if(ga) ga.onclick=()=>{let n=0;box.querySelectorAll(".gadd:not([disabled])").forEach(bt=>{const [e,c]=b.g[+bt.dataset.k];if(glossAdd(e,c,b)){n++;bt.disabled=true;bt.textContent="✓ Jokoetan"}});toast(n?`${n} gehituta zure jokoetara`:"Denak badauzkazu")};
 }
 
 /* ---------- ENTZUN: irratiak zuzenean eta GUAUko podcastak, jokatu bitartean ere ----------
