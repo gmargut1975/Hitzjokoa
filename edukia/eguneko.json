@@ -883,184 +883,173 @@
    "sources": [
     {
      "site": "Berria",
-     "title": "Bruselak jakitera eman du zer neurri hartuko dituen menpekotasun komertzialetik askatu eta presioei aurre egiteko",
-     "url": "https://www.berria.eus/ekonomia/bruselak-aurkeztu-du-armategia-menpekotasun-komertzialetatik-askatu-eta-presioei-aurre-egiteko_2167816_102.html"
+     "title": "Eskubideak",
+     "url": "https://www.berria.eus/iritzia/berben-poza/eskubideak_2167835_102.html"
     },
     {
      "site": "Berria",
-     "title": "EHNEk eta ENBAk klima aldaketaren mahai bat eratzeko eskatu diote Jaurlaritzari, lehortearen kalteei aurre egiteko",
-     "url": "https://www.berria.eus/ekonomia/lehen-sektoreak-klima-aldaketaren-mahai-bat-sortzea-eskatu-dio-jaurlaritzari-lehortearen-kalteei-erantzuteko_2167800_102.html"
+     "title": "Mitterrandek bazekien Espainiako Gobernuak lotura zuela GALekin",
+     "url": "https://www.berria.eus/euskal-herria/mitterrandek-bazekien-espainiako-gobernuak-lotura-zuela-galekin_2167883_102.html"
     },
     {
      "site": "Berria",
-     "title": "Athleticek sasoiko partidarik onena jokatu du, eta nagusitasunez gailendu da Vallecasen",
-     "url": "https://www.berria.eus/kirola/athleticek-sasoiko-partidarik-onena-jokatu-du-eta-nagusitasunez-gailendu-da-vallecasen_2167829_102.html"
+     "title": "Realak bolada txarra eten du Torreenseri partida iraulita",
+     "url": "https://www.berria.eus/kirola/realak-bolada-txarra-eten-du-torreenseri-partida-iraulita_2167886_102.html"
     },
     {
-     "site": "Berria",
-     "title": "Ikastolek geroa irudikatuko dute «ariketa kolektibo erraldoi batean»: topaketak egingo dituzte 65 herritan",
-     "url": "https://www.berria.eus/euskal-herria/ikastolek-geroa-irudikatuko-dute-ariketa-kolektibo-erraldoi-batean-topaketak-egingo-dituzte-65-herritan_2167818_102.html"
-    },
-    {
-     "site": "Berria",
-     "title": "Uliako basoan murgilduta",
-     "url": "https://www.berria.eus/bizigiro/uliako-basoan-murgilduta_2167798_102.html"
+     "site": "Argia",
+     "title": "Santurtziko Udalak baztertu egin du Ander Saenzen heriotzan inplikatutako udaltzainen aurkako neurriak hartzea",
+     "url": "https://www.argia.eus/albistea/santurtziko-udalak-uko-egin-dio-ander-saenzen-hilketan-inplikatutako-udaltzainen-aurkako-neurriak-hartzeari-eta-ez-du-barne-ikerketarik-abiaraziko"
     }
    ],
    "words": [
     {
-     "eu": "lehortea",
-     "es": "la sequía",
-     "cat": "Ingurumena",
-     "maila": 4,
-     "ex": "Udako lehorteak uzta osoa hondatu zuen."
-    },
-    {
-     "eu": "abeltzaina",
-     "es": "el ganadero",
-     "cat": "Lanbideak",
-     "maila": 4,
-     "ex": "Abeltzainak goiz jaikitzen da behiak jezteko."
-    },
-    {
-     "eu": "bazka",
-     "es": "el forraje",
-     "cat": "Ingurumena",
-     "maila": 5,
-     "ex": "Neguan ez zaie bazkarik falta izango ardiei."
-    },
-    {
-     "eu": "eskasia",
-     "es": "la escasez",
-     "cat": "Ekonomia",
-     "maila": 4,
-     "ex": "Ur eskasiak herri osoa kezkatzen du."
-    },
-    {
-     "eu": "leporatu",
-     "es": "achacar",
+     "eu": "argipena",
+     "es": "la aclaración",
      "cat": "Gizartea",
-     "maila": 5,
-     "ex": "Akats guztiak niri leporatu dizkidate."
-    },
-    {
-     "eu": "isuna",
-     "es": "la multa",
-     "cat": "Ekonomia",
      "maila": 4,
-     "ex": "Gaizki aparkatzeagatik isuna ordaindu behar izan nuen."
+     "ex": "Irakasleak argipen guztiak eman zizkigun azterketa hasi baino lehen."
     },
     {
-     "eu": "etengailua",
-     "es": "el interruptor",
-     "cat": "Etxea",
-     "maila": 5,
-     "ex": "Etengailua sakatu eta gela argitu zen."
-    },
-    {
-     "eu": "menpekotasuna",
-     "es": "la dependencia",
-     "cat": "Ekonomia",
-     "maila": 4,
-     "ex": "Kanpoko gasarekiko menpekotasuna murriztu nahi dute."
-    },
-    {
-     "eu": "oniritzia",
-     "es": "el visto bueno",
+     "eu": "zigorgabetasuna",
+     "es": "la impunidad",
      "cat": "Politika",
      "maila": 5,
-     "ex": "Proiektuak udalaren oniritzia jaso du azkenean."
+     "ex": "Kriminalek ez dute inoiz zigorgabetasunik izan behar herrialde demokratiko batean."
     },
     {
-     "eu": "bidegabea",
-     "es": "injusto",
-     "cat": "Gizartea",
-     "maila": 5,
-     "ex": "Erabaki bidegabea iruditu zitzaigun denoi."
-    },
-    {
-     "eu": "harmaila",
-     "es": "la grada",
-     "cat": "Kirola",
-     "maila": 5,
-     "ex": "Harmailak jendez gainezka zeuden partidan."
-    },
-    {
-     "eu": "berrabiarazi",
-     "es": "reanudar",
-     "cat": "Kirola",
-     "maila": 5,
-     "ex": "Euria gelditu zenean, epaileak jokoa berrabiarazi zuen."
-    },
-    {
-     "eu": "mugarria",
-     "es": "el hito",
-     "cat": "Gizartea",
-     "maila": 4,
-     "ex": "Lege hori mugarria izan zen herriaren historian."
-    },
-    {
-     "eu": "bizipena",
-     "es": "la vivencia",
+     "eu": "zuhurtzia",
+     "es": "la prudencia",
      "cat": "Sentimenduak",
      "maila": 4,
-     "ex": "Bidaia hartako bizipenak koaderno batean idatzi nituen."
+     "ex": "Zuhurtzia handiz jokatu behar dugu egoera zail honen aurrean."
     },
     {
-     "eu": "usaimena",
-     "es": "el olfato",
-     "cat": "Gorputza",
+     "eu": "gaitasuna",
+     "es": "la capacidad",
+     "cat": "Zientzia",
+     "maila": 4,
+     "ex": "Gazte horrek gaitasun handia du hizkuntzak oso azkar ikasteko."
+    },
+    {
+     "eu": "iraultzea",
+     "es": "la reversión",
+     "cat": "Kirola",
+     "maila": 5,
+     "ex": "Markagailua iraultzea lortu zuten azken minutuetan jokalari guztiek."
+    },
+    {
+     "eu": "gehiegikeria",
+     "es": "el exceso",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Prezioen gehiegikeria salatu zuten herritarrek plaza nagusian egindako protestan."
+    },
+    {
+     "eu": "gaitzetsi",
+     "es": "condenar",
+     "cat": "Politika",
+     "maila": 5,
+     "ex": "Udalak gogor gaitzetsi zuen gauean gertatutako eraso bortitza."
+    },
+    {
+     "eu": "babesa",
+     "es": "el amparo",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Erakunde publikoen babesa behar dute egoera zailean dauden pertsonek."
+    },
+    {
+     "eu": "ustelkeria",
+     "es": "la corrupción",
+     "cat": "Politika",
+     "maila": 5,
+     "ex": "Politikarien ustelkeria salatu zuten kazetari gazteek egunkari nagusian."
+    },
+    {
+     "eu": "bidegabekeria",
+     "es": "la injusticia",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Bidegabekeria handia iruditu zitzaigun langile guztiak kaleratzea."
+    },
+    {
+     "eu": "bikaintasuna",
+     "es": "la excelencia",
+     "cat": "Kultura",
+     "maila": 5,
+     "ex": "Musikari gazteak bikaintasunez jo zuen bere biolina kontzertu hartan."
+    },
+    {
+     "eu": "eztabaidagarria",
+     "es": "lo debatible",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Neurri berriaren eraginkortasuna oso eztabaidagarria da adituen artean."
+    },
+    {
+     "eu": "aurrekaririk",
+     "es": "el precedente",
+     "cat": "Gizartea",
+     "maila": 5,
+     "ex": "Epaimahaiak aurrekaririk gabeko erabakia hartu zuen goizean."
+    },
+    {
+     "eu": "hausnarketa",
+     "es": "la reflexión",
+     "cat": "Zientzia",
+     "maila": 4,
+     "ex": "Sakona izan zen irakasleak gelan proposatu zuen hausnarketa."
+    },
+    {
+     "eu": "errenta",
+     "es": "la renta",
+     "cat": "Ekonomia",
      "maila": 3,
-     "ex": "Txakurrek usaimen zorrotza dute."
+     "ex": "Familia askok laguntza publikoa jasotzen dute urteko errenta txikia dutelako."
     },
     {
-     "eu": "patxadatsua",
-     "es": "sosegado",
-     "cat": "Sentimenduak",
-     "maila": 5,
-     "ex": "Igandeko paseo patxadatsu batek lasaitzen nau."
+     "eu": "larrialdia",
+     "es": "la emergencia",
+     "cat": "Osasuna",
+     "maila": 3,
+     "ex": "Osasun larrialdia piztu zen herrian gaixotasun berri baten erruz."
     },
     {
-     "eu": "egitasmoa",
-     "es": "el proyecto",
+     "eu": "ahalegin",
+     "es": "el esfuerzo",
      "cat": "Ikasketak",
      "maila": 3,
-     "ex": "Ikasleek egitasmo berri bat aurkeztu dute."
+     "ex": "Ahalegin handia egin beharko duzu azterketa zail hau gainditzeko."
     },
     {
-     "eu": "besarkatu",
-     "es": "abrazar",
-     "cat": "Sentimenduak",
-     "maila": 2,
-     "ex": "Amonak indarrez besarkatu ninduen."
-    },
-    {
-     "eu": "bertan behera utzi",
-     "es": "cancelar",
-     "cat": "Kirola",
-     "maila": 4,
-     "ex": "Elurragatik mendi-irteera bertan behera utzi dute."
-    },
-    {
-     "eu": "burukada",
-     "es": "el cabezazo",
-     "cat": "Kirola",
+     "eu": "arrakasta",
+     "es": "el éxito",
+     "cat": "Kultura",
      "maila": 3,
-     "ex": "Aurrelariak burukada batez sartu zuen gola."
+     "ex": "Antzezlan berriak arrakasta itzela izan zuen antzoki nagusian."
+    },
+    {
+     "eu": "garrantzia",
+     "es": "la importancia",
+     "cat": "Gizartea",
+     "maila": 3,
+     "ex": "Irakurtzeak duen garrantzia azpimarratu zuen idazleak hitzaldian."
+    },
+    {
+     "eu": "zoriontasuna",
+     "es": "la felicidad",
+     "cat": "Sentimenduak",
+     "maila": 3,
+     "ex": "Familiaren ondoan egoteak ematen du benetako zoriontasuna."
     }
    ],
    "esaerak": [
     {
-     "eu": "Suarekin jolastu",
-     "es": "Jugar con fuego",
-     "gap": "suarekin",
+     "eu": "Eskuak garbitu",
+     "es": "Lavarse las manos",
+     "gap": "garbitu",
      "maila": 3
-    },
-    {
-     "eu": "Esku artean izan",
-     "es": "Tener entre manos",
-     "gap": "esku",
-     "maila": 4
     }
    ]
   }

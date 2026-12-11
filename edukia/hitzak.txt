@@ -15,6 +15,7 @@ agintaldia
 agiria
 agur
 ahal den neurrian
+ahalegin
 ahalegina
 ahalmena
 ahaztu
@@ -65,6 +66,7 @@ arduratsua
 are gehiago
 argazkia
 argia
+argipena
 ariketa
 arina
 arkatza
@@ -72,6 +74,7 @@ armairua
 arnasa
 arrain handiak txikia jaten du
 arraina
+arrakasta
 arrandegia
 arrantza
 arratsaldea
@@ -107,6 +110,7 @@ aurreikusi
 aurreikuspena
 aurreiritzia
 aurrekaria
+aurrekaririk
 aurrekontua
 ausarta
 ausaz
@@ -122,6 +126,7 @@ azpimarratu
 azterketa
 azukrea
 babarrunak
+babesa
 babesgabea
 bai
 baieztatu
@@ -195,10 +200,12 @@ bidaia
 bidali
 bidea
 bidegabea
+bidegabekeria
 bideragarritasuna
 bihar
 biharamuna
 bihotza
+bikaintasuna
 bikotea
 bilakatu
 bilatu
@@ -291,6 +298,7 @@ erosahalmena
 erosi
 erraza
 erreklamazioa
+errenta
 erreparatu
 erretiroa
 errezeta
@@ -310,6 +318,7 @@ eskola
 esku artean izan
 eskua
 eskua luzatu
+eskuak garbitu
 eskubidea
 eskuinean
 eskutik eskura
@@ -339,6 +348,7 @@ ezkerrean
 ezkutatu
 ezpainak
 eztabaida
+eztabaidagarria
 eztula
 fakturatu
 familia
@@ -349,6 +359,8 @@ fruta
 funtsa
 futbola
 gainera
+gaitasuna
+gaitzetsi
 gaixoa
 gaixotasuna
 gakoa
@@ -367,6 +379,7 @@ garbitu
 gardentasuna
 garestia
 garra
+garrantzia
 garratza
 gastua
 gatazka
@@ -379,6 +392,7 @@ gazia
 gazta
 gaztea
 gehiago
+gehiegikeria
 geltokia
 gero
 gero arte
@@ -426,6 +440,7 @@ haserrea
 hasi
 hatza
 haurra
+hausnarketa
 hautagaia
 hauteskundeak
 hegazkina
@@ -505,6 +520,7 @@ iraila
 irakaslea
 irakatsi
 irakurri
+iraultzea
 iraunkortasuna
 ireki
 iritzia
@@ -592,6 +608,7 @@ lankidea
 lanpostua
 lantegia
 laranja
+larrialdia
 larrialdiak
 larunbata
 lasai hartu
@@ -839,6 +856,7 @@ urtea
 urtez urte
 usaimena
 ustekabea
+ustelkeria
 utzi
 uztaila
 uztartu
@@ -872,6 +890,7 @@ zergatik
 zerrenda
 zerua
 zibersegurtasuna
+zigorgabetasuna
 zikina
 zilegitasuna
 zintzoa
@@ -880,12 +899,14 @@ ziurgabetasuna
 ziztu bizian
 zoriona
 zorionak eta urte askotarako
+zoriontasuna
 zorra
 zorrotza
 zortzi
 zubia
 zuhaitza
 zuhurra
+zuhurtzia
 zur eta lur geratu
 zuria
 zuzendaritza
