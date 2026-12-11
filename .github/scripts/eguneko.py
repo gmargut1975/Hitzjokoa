@@ -157,9 +157,10 @@ Te doy varios artículos de hoy. Devuelve SOLO un objeto JSON:
 {"words":[{"eu":"...","es":"...","cat":"...","maila":4,"ex":"..."}],"esaerak":[{"eu":"...","es":"...","gap":"...","maila":3}]}
 
 Reglas:
-- "words": 28 palabras o locuciones útiles que aparezcan en los artículos, en forma de cita vasca: sustantivos y adjetivos con artículo -a (lehortea, bidegabea), verbos en participio (leporatu). En minúsculas.
+- "words": 28 palabras o locuciones útiles que aparezcan en los artículos, en forma de cita vasca: sustantivos y adjetivos con artículo -a (lehortea, bidegabea), verbos en participio (leporatu). En minúsculas. NUNCA formas declinadas o conjugadas (no "aurrekaririk", "iraultzea", "etxean"): el lema del diccionario.
 - Nivel ("maila") por frecuencia, abstracción y parecido con el castellano: 2 A2, 3 B1, 4 B2, 5 C1. El jugador quiere dificultad: como mucho 3 de nivel 2 y al menos la mitad de nivel 4 o 5. Nunca nivel 1.
 - Evita cognados transparentes del castellano (kooperatiba, zibersegurtasuna, katalogatu, fakturatu, intentsitatea...). Prefiere palabras genuinamente vascas. Evita nombres propios y palabras básicas.
+- Comprueba cada traducción con el sentido que tiene en el artículo; si dudas de una palabra, no la incluyas.
 - "es": UNA sola traducción exacta y corta al castellano, con artículo si es sustantivo (la sequía, el ganadero), sin paréntesis ni explicaciones.
 - "cat": una de: %s
 - "ex": una frase de ejemplo corta y ORIGINAL en euskera correcto escrita por ti (6-12 palabras), sobre otro tema distinto al del artículo. Nunca copies ni parafrasees el texto de los artículos.
@@ -177,7 +178,7 @@ def ask_model(articles, known_sample, avoid):
     url = BASE_URL + "/chat/completions"
     for model in MODELS:
         for use_json in (True, False):
-            req = {"model": model, "temperature": 0.4, "max_tokens": 6000,
+            req = {"model": model, "temperature": 0.4, "max_tokens": 24000,
                    "messages": [{"role": "system", "content": "Respondes solo con JSON válido."},
                                 {"role": "user", "content": prompt}]}
             if use_json:
@@ -219,6 +220,42 @@ def ngrams(text, n=5):
     return {tuple(w[i:i + n]) for i in range(len(w) - n + 1)}
 
 
+def variants(eu):
+    """ahalegin ~ ahalegina, aurrekaria ~ aurrekari: -a artikuluarekin eta gabe."""
+    return {eu[:-1]} if eu.endswith("a") else {eu + "a"}
+
+
+DECLINED = re.compile(r"(rik|ek|aren|arekin|ean|etan|ekin|ari|ago|enik|tzea|tzen|ten|ko)$")
+
+
+def lemma_ok(eu):
+    last = eu.split()[-1]
+    if " " in eu:
+        return True  # lokuzioak (aurre egin, bertan behera utzi...)
+    return not DECLINED.search(last)
+
+
+def cognate(eu, es):
+    """Gaztelaniazko kognatu gardenak detektatzeko (errenta/renta, intentsitatea/intensidad...)."""
+    import difflib
+
+    def norm_eu(x):
+        x = x[:-1] if x.endswith("a") else x
+        x = re.sub(r"tasun$", "tate", x)
+        x = re.sub(r"atu$", "ar", re.sub(r"itu$", "ir", x))
+        x = re.sub(r"^err", "r", x)
+        return x.replace("ts", "s").replace("tz", "z").replace("rr", "r").replace("x", "s")
+
+    def norm_es(x):
+        x = re.sub(r"^(el|la|los|las|lo|un|una)\s+", "", x.lower())
+        x = x.translate(str.maketrans("áéíóúü", "aeiouu"))
+        x = re.sub(r"dad$", "tate", x).replace("cion", "zion")
+        x = re.sub(r"c(?=[ei])", "z", x).replace("qu", "k").replace("c", "k")
+        return x.replace("v", "b").replace("h", "").replace("rr", "r").replace("ll", "il")
+
+    return difflib.SequenceMatcher(None, norm_eu(eu), norm_es(es)).ratio() >= 0.75
+
+
 def clean(result, known, articles):
     src = set().union(*(ngrams(a["text"]) for a in articles))
     words, esaerak, seen, rejected = [], [], set(known), []
@@ -230,7 +267,9 @@ def clean(result, known, articles):
             continue
         why = None
         if not eu or not es or not ex: why = "hutsik"
-        elif eu in seen: why = "badago"
+        elif eu in seen or variants(eu) & seen: why = "badago"
+        elif not lemma_ok(eu): why = "ez da lema"
+        elif cognate(eu, es): why = "kognatua"
         elif "(" in es or "/" in es or ";" in es or len(es) > 40: why = "itzulpen luzea"
         elif cat not in CATS: why = "kategoria"
         elif maila not in (2, 3, 4, 5): why = "maila"
