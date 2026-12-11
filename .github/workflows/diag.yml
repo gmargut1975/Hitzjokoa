@@ -1,0 +1,15 @@
+name: diag
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  d:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          A="https://eu.wikisource.org/w/api.php?format=json&formatversion=2"
+          U="HitzJokoa/1.0 (https://github.com/gmargut1975/Hitzjokoa)"
+          for c in Bertsoak Olerkiak Poesia Kantak Bertsolaritza "Euskal_poesia" Egileak; do echo "== $c"; curl -sA "$U" "$A&action=query&list=categorymembers&cmtitle=Kategoria:$c&cmlimit=60" | python3 -c "import json,sys;d=json.load(sys.stdin);print([ (m['ns'],m['title']) for m in d.get('query',{}).get('categorymembers',[])])"; done
+          echo "== allcategories"; curl -sA "$U" "$A&action=query&list=allcategories&aclimit=200" | python3 -c "import json,sys;print([c['category'] for c in json.load(sys.stdin)['query']['allcategories']])"
+          for q in bertsoak Bilintx Xenpelar Iparragirre Etxahun Txirrita "Pierre Topet"; do echo "== search $q"; curl -sA "$U" "$A&action=query&list=search&srsearch=$(python3 -c "import urllib.parse,sys;print(urllib.parse.quote(sys.argv[1]))" "$q")&srlimit=15" | python3 -c "import json,sys;print([s['title'] for s in json.load(sys.stdin)['query']['search']])"; done
+          echo "== stats"; curl -sA "$U" "$A&action=query&meta=siteinfo&siprop=statistics" 
