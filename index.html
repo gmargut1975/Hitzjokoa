@@ -725,23 +725,25 @@ function renderHome(){
   {const z=document.querySelector(".zhero");if(z)z.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();start("zamundi")}}} zamHeroTick();
   const sel=$(`.chip[aria-pressed="true"]`); if(sel&&sel.parentElement){const pe=sel.parentElement;pe.scrollLeft=sel.offsetLeft-pe.offsetLeft-(pe.clientWidth-sel.offsetWidth)/2}
   renderHwd();
-  document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const g=b.dataset.go;if(g.startsWith("gram:"))startGram(g.split(":")[1]);else start(g)});
+  document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{const g=b.dataset.go;if(g.startsWith("gram:"))startGram(g.split(":")[1]);else if(g==="quiz")start("quiz",false,"lvl");else start(g)});
   const rn=$("#renew"); if(rn) rn.onclick=renewWords;
 }
 
 /* ---------- JUEGO ---------- */
 let G=null;
-function start(mode,go){
+/* Maila-bideko «Hitzak» botoitik: aurrerapen-barrak zenbatzen dituen maila honetako hitzak bakarrik (kategoria-iragazkirik gabe) */
+function lvlWords(){const ids=new Set(DEFAULT_ITEMS.filter(i=>i.type==="word"&&i.maila===S.lvl).map(i=>i.id));return words().filter(i=>!i.mine&&ids.has(i.id))}
+function start(mode,go,only){
   if(mode==="zamundi"&&zamLocked()) return zamLockScreen(zamLocked());
-  if(!go) return intro(mode,()=>start(mode,true));
+  if(!go) return intro(mode,()=>start(mode,true,only));
   if(mode==="img") return startImg();
   if(mode==="pairs") return startPairs();
   if(mode==="daily") return startDaily();
   if(mode==="zamundi") return startZam();
   if(mode==="write"||mode==="surv") return startTyped(mode);
   const type=mode==="esaera"?"esaera":"word";
-  if(type==="word"&&["all","today","daily"].includes(S.cat)&&pool("word").filter(i=>status(i)!=="ok").length<10) renewWords(true);
-  const list=pool(type);
+  if(type==="word"&&only!=="lvl"&&["all","today","daily"].includes(S.cat)&&pool("word").filter(i=>status(i)!=="ok").length<10) renewWords(true);
+  const list=only==="lvl"?lvlWords():pool(type);
   if(type==="esaera"&&!list.some(i=>status(i)!=="ok")){toast("Maila honetako esaera guztiak badakizkizu! Igo mailaz esaera berriak ikasteko.");return}
   const minN = mode==="cards"||mode==="write"?1:4;
   if(list.length<minN){toast(type==="esaera"?"Gehitu gutxienez 4 esaera":"Gai honek gutxienez 4 hitz behar ditu");return}
