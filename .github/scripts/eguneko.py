@@ -142,6 +142,20 @@ def wikipedia_featured():
         return None
 
 
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **k):
+        return None
+
+
+def api_post(url, body):
+    req = urllib.request.Request(url, data=body, method="POST", headers={
+        "Authorization": f"Bearer {TOKEN}", "Content-Type": "application/json",
+        "Accept": "application/json", "User-Agent": "HitzJokoa/1.0",
+        "X-GitHub-Api-Version": "2022-11-28"})
+    with urllib.request.build_opener(NoRedirect).open(req, timeout=180) as r:
+        return r.status, r.geturl(), r.read().decode("utf-8", "replace")
+
+
 PROMPT = """Eres lexicógrafo de euskera y preparas el contenido diario de un juego para hispanohablantes que aprenden euskera.
 Te doy varios artículos de hoy. Devuelve SOLO un objeto JSON:
 {"words":[{"eu":"...","es":"...","cat":"...","maila":4,"ex":"..."}],"esaerak":[{"eu":"...","es":"...","gap":"...","maila":3}]}
@@ -164,39 +178,37 @@ def ask_model(articles, known_sample, avoid):
     arts = "\n\n".join(f"### [{i}] {a['title']}\n{a['text']}" for i, a in enumerate(articles))
     prompt = PROMPT % (", ".join(CATS), ", ".join(sorted(avoid | known_sample)), arts)
     last = None
-    for model in MODELS:
-        body = json.dumps({"model": model.strip(), "temperature": 0.4, "max_tokens": 3500,
-                           "response_format": {"type": "json_object"},
-                           "messages": [{"role": "system", "content": "Respondes solo con JSON válido."},
-                                        {"role": "user", "content": prompt}]}).encode()
-        for attempt in range(3):
-            try:
-                raw = get("https://models.github.ai/inference/chat/completions", data=body, timeout=120,
-                          headers={"Authorization": f"Bearer {TOKEN}", "Content-Type": "application/json",
-                                   "Accept": "application/json"})
+    endpoints = [("https://models.github.ai/inference/chat/completions", lambda m: m),
+                 ("https://models.inference.ai.azure.com/chat/completions", lambda m: m.split("/")[-1])]
+    for url, name in endpoints:
+        for model in MODELS:
+            body = json.dumps({"model": name(model.strip()), "temperature": 0.4, "max_tokens": 3500,
+                               "response_format": {"type": "json_object"},
+                               "messages": [{"role": "system", "content": "Respondes solo con JSON válido."},
+                                            {"role": "user", "content": prompt}]}).encode()
+            for attempt in range(2):
                 try:
+                    status, final, raw = api_post(url, body)
+                    log(f"[IA] {url} {model}: HTTP {status} {final}")
                     content = json.loads(raw)["choices"][0]["message"]["content"] or ""
-                except Exception:
-                    raise ValueError(f"erantzun arraroa: {raw[:400]!r}")
-                content = re.sub(r"^```(?:json)?|```$", "", content.strip()).strip()
-                if not content.startswith("{"):
-                    m = re.search(r"\{.*\}", content, re.S)
-                    if not m:
-                        raise ValueError(f"JSONik ez: {content[:400]!r} / {raw[:300]!r}")
-                    content = m.group(0)
-                log(f"[IA] {model}: erantzuna jaso da")
-                return json.loads(content)
-            except urllib.error.HTTPError as e:
-                last = f"{model}: HTTP {e.code} {e.read()[:300]!r}"
-                log("[IA]", last)
-                if e.code in (429, 500, 502, 503):
-                    time.sleep(20 * (attempt + 1))
-                    continue
-                break
-            except Exception as e:
-                last = f"{model}: {e}"
-                log("[IA]", last)
-                time.sleep(5)
+                    content = re.sub(r"^```(?:json)?|```$", "", content.strip()).strip()
+                    if not content.startswith("{"):
+                        m = re.search(r"\{.*\}", content, re.S)
+                        if not m:
+                            raise ValueError(f"JSONik ez: {content[:300]!r}")
+                        content = m.group(0)
+                    return json.loads(content)
+                except urllib.error.HTTPError as e:
+                    last = f"{model}: HTTP {e.code} {e.headers.get('Location','')} {e.read()[:300]!r}"
+                    log("[IA]", last)
+                    if e.code in (429, 500, 502, 503):
+                        time.sleep(20 * (attempt + 1))
+                        continue
+                    break
+                except Exception as e:
+                    last = f"{model}: {e} / {locals().get('raw', b'')[:300]!r}"
+                    log("[IA]", last)
+                    break
     raise RuntimeError(f"IAk ez du erantzun: {last}")
 
 
