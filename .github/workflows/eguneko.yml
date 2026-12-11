@@ -1,6 +1,6 @@
 name: Eguneko edukia
 
-# Egunero, Madrilgo 7ak baino lehen: artikuluak irakurri, GitHub Models-ekin hitz berriak atera eta argitaratu.
+# Egunero, Madrilgo 7ak baino lehen: artikuluak irakurri, IArekin hitz berriak atera eta argitaratu.
 on:
   schedule:
     - cron: "17 4 * * *"   # 05:17 neguan / 06:17 udan (Europe/Madrid)
@@ -8,7 +8,6 @@ on:
 
 permissions:
   contents: write
-  models: read
 
 concurrency:
   group: eguneko
@@ -27,7 +26,9 @@ jobs:
 
       - name: Edukia sortu
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          AI_API_KEY: ${{ secrets.AI_API_KEY }}
+          AI_BASE_URL: ${{ vars.AI_BASE_URL }}
+          AI_MODEL: ${{ vars.AI_MODEL }}
         run: python3 .github/scripts/eguneko.py
 
       - name: Egiaztatu

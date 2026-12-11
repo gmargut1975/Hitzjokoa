@@ -2,7 +2,8 @@
 """Hitz Jokoa: eguneko edukia automatikoki sortzen du (Claude gabe).
 
 1. Euskarazko albisteak irakurtzen ditu (Berria, Argia, Naiz, EITB, Wikipedia).
-2. GitHub Models-i (GITHUB_TOKEN-arekin) hitz eta esaera berriak eskatzen dizkio.
+2. IA bati (OpenAI-rekin bateragarria den edozein API: Gemini lehenetsita) hitz eta esaera berriak eskatzen dizkio.
+   Konfigurazioa: AI_API_KEY (secret), AI_BASE_URL eta AI_MODEL (aukerakoak, repository variables).
 3. Emaitza egiaztatzen du (formatua, bikoiztuak, mailak, kopia ez izatea).
 4. edukia/eguneko.json eta edukia/hitzak.txt eguneratzen ditu.
 Artikulurik irakurri ezin bada edo IAk ez badu nahikoa hitz baliozko ematen, ez du ezer aldatzen.
@@ -20,8 +21,9 @@ TZ = ZoneInfo("Europe/Madrid")
 TODAY = datetime.now(TZ).date()
 DATE = TODAY.isoformat()
 OK_DATES = {DATE, (TODAY - timedelta(days=1)).isoformat()}
-TOKEN = os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_TOKEN")
-MODELS = [m for m in os.environ.get("MODELS", "openai/gpt-4.1,openai/gpt-4o").split(",") if m.strip()]
+TOKEN = os.environ.get("AI_API_KEY", "").strip()
+BASE_URL = (os.environ.get("AI_BASE_URL") or "https://generativelanguage.googleapis.com/v1beta/openai").strip().rstrip("/")
+MODELS = [m.strip() for m in (os.environ.get("AI_MODEL") or "gemini-2.5-flash").split(",") if m.strip()]
 UA = "Mozilla/5.0 (X11; Linux x86_64) HitzJokoa/1.0 (+https://github.com/gmargut1975/Hitzjokoa)"
 CATS = ["Etxea", "Janaria", "Gorputza", "Animaliak", "Denbora", "Jendea", "Hiria", "Lanbideak", "Aisia",
         "Sentimenduak", "Ekonomia", "Gizartea", "Politika", "Kultura", "Kirola", "Ingurumena", "Osasuna",
@@ -142,18 +144,12 @@ def wikipedia_featured():
         return None
 
 
-class NoRedirect(urllib.request.HTTPRedirectHandler):
-    def redirect_request(self, *a, **k):
-        return None
-
-
 def api_post(url, body):
     req = urllib.request.Request(url, data=body, method="POST", headers={
         "Authorization": f"Bearer {TOKEN}", "Content-Type": "application/json",
-        "Accept": "application/json", "User-Agent": "HitzJokoa/1.0",
-        "X-GitHub-Api-Version": "2022-11-28"})
-    with urllib.request.build_opener(NoRedirect).open(req, timeout=180) as r:
-        return r.status, r.geturl(), r.read().decode("utf-8", "replace")
+        "Accept": "application/json", "User-Agent": "HitzJokoa/1.0"})
+    with urllib.request.urlopen(req, timeout=240) as r:
+        return r.status, r.read().decode("utf-8", "replace")
 
 
 PROMPT = """Eres lexicógrafo de euskera y preparas el contenido diario de un juego para hispanohablantes que aprenden euskera.
@@ -178,18 +174,19 @@ def ask_model(articles, known_sample, avoid):
     arts = "\n\n".join(f"### [{i}] {a['title']}\n{a['text']}" for i, a in enumerate(articles))
     prompt = PROMPT % (", ".join(CATS), ", ".join(sorted(avoid | known_sample)), arts)
     last = None
-    endpoints = [("https://models.github.ai/inference/chat/completions", lambda m: m),
-                 ("https://models.inference.ai.azure.com/chat/completions", lambda m: m.split("/")[-1])]
-    for url, name in endpoints:
-        for model in MODELS:
-            body = json.dumps({"model": name(model.strip()), "temperature": 0.4, "max_tokens": 3500,
-                               "response_format": {"type": "json_object"},
-                               "messages": [{"role": "system", "content": "Respondes solo con JSON válido."},
-                                            {"role": "user", "content": prompt}]}).encode()
-            for attempt in range(2):
+    url = BASE_URL + "/chat/completions"
+    for model in MODELS:
+        for use_json in (True, False):
+            req = {"model": model, "temperature": 0.4, "max_tokens": 6000,
+                   "messages": [{"role": "system", "content": "Respondes solo con JSON válido."},
+                                {"role": "user", "content": prompt}]}
+            if use_json:
+                req["response_format"] = {"type": "json_object"}
+            body = json.dumps(req).encode()
+            for attempt in range(3):
+                raw = ""
                 try:
-                    status, final, raw = api_post(url, body)
-                    log(f"[IA] {url} {model}: HTTP {status} {final}")
+                    status, raw = api_post(url, body)
                     content = json.loads(raw)["choices"][0]["message"]["content"] or ""
                     content = re.sub(r"^```(?:json)?|```$", "", content.strip()).strip()
                     if not content.startswith("{"):
@@ -197,18 +194,23 @@ def ask_model(articles, known_sample, avoid):
                         if not m:
                             raise ValueError(f"JSONik ez: {content[:300]!r}")
                         content = m.group(0)
+                    log(f"[IA] {model}: erantzuna jaso da")
                     return json.loads(content)
                 except urllib.error.HTTPError as e:
-                    last = f"{model}: HTTP {e.code} {e.headers.get('Location','')} {e.read()[:300]!r}"
+                    last = f"{model}: HTTP {e.code} {e.read()[:400]!r}"
                     log("[IA]", last)
-                    if e.code in (429, 500, 502, 503):
-                        time.sleep(20 * (attempt + 1))
+                    if e.code in (429, 500, 502, 503, 504):
+                        time.sleep(30 * (attempt + 1))
                         continue
-                    break
+                    break  # 400: agian response_format ez da onartzen -> hurrengo saiakera json gabe
                 except Exception as e:
-                    last = f"{model}: {e} / {locals().get('raw', b'')[:300]!r}"
+                    last = f"{model}: {e} / {raw[:300]!r}"
                     log("[IA]", last)
                     break
+            else:
+                continue
+            if last and "HTTP 400" not in last:
+                break
     raise RuntimeError(f"IAk ez du erantzun: {last}")
 
 
@@ -265,7 +267,8 @@ def clean(result, known, articles):
 
 def main():
     if not TOKEN:
-        sys.exit("GITHUB_TOKEN falta da")
+        print("::error::AI_API_KEY secret-a falta da (Settings → Secrets and variables → Actions). Ez da ezer aldatu.")
+        return 1
     known = [l.strip().lower() for l in open(WORDS, encoding="utf-8") if l.strip()]
     known_set = set(known)
     articles = news_articles()
@@ -275,9 +278,7 @@ def main():
     if not articles:
         print("Ez da artikulurik irakurri: ez da ezer aldatu.")
         return 0
-    # Testuinguru-mugak direla eta, hitz ezagunen lagin labur bat bakarrik bidaltzen da; bikoiztuak hemen kentzen dira.
-    sample = {k for k in known_set if len(k) > 7 and " " not in k}
-    sample = set(sorted(sample)[::4][:120])
+    sample = set(known_set)  # IAri hitz ezagun guztiak bidaltzen zaizkio; bikoiztuak hemen ere kentzen dira
     words, esaerak, rejected = clean(ask_model(articles, sample, set()), known_set, articles)
     if len(words) < 15:
         log(f"[IA] {len(words)} hitz bakarrik; berriro saiatzen")
