@@ -2974,13 +2974,33 @@ const RADIO_OK=[
 /* Erabiltzaileak gomendatutako irrati eta podcast-plataformen webguneak */
 const RADIO_WEB=[["Euskadi Irratia","https://www.eitb.eus/eu/irratia/euskadi-irratia/"],["Gaztea","https://www.eitb.eus/eu/gaztea/"],["EITB Euskal Kantak","https://www.eitb.eus/eu/irratia/"],["Bizkaia Irratia","https://www.bizkaiairratia.eus/"],["Euskal Irratiak","https://www.euskalirratiak.eus/"],["Euskalerria Irratia","https://www.euskalerriairratia.eus/"],["Bilbo Hiria Irratia","https://www.bilbohiria.eus/"]];
 const POD_WEB=[["Podcastak.eus","https://podcastak.eus/"],["ZuZeu Podcast","https://podcast.eus/"],["Berria Podcastak","https://www.berria.eus/podcastak/"],["GUAU / EITB Audio","https://www.eitb.eus/eu/audioak/"],["ON! Podkastak","https://on.eus/euskaraz-goza/podkastak/"]];
-const RADIO_FALLBACK=[];
+/* Zuzenean egiaztatutako seinaleak (2026-12). Direktorioak ez badu irratia ematen, hauek erabiltzen dira, ukitu eta berehala entzuteko. */
+const RADIO_FALLBACK=[
+  {n:"Euskadi Irratia",w:"EITB · albisteak, elkarrizketak eta kultura",u:"http://mp3-eitb.stream.flumotion.com/eitb/euskadiirratia.mp3",web:"https://www.eitb.eus/eu/irratia/euskadi-irratia/"},
+  {n:"EITB Euskal Kantak",w:"EITB · euskarazko musika bakarrik",u:"https://multimedia.eitb.eus/live-content/eitbeuskalkantak-hls/master.m3u8",web:"https://www.eitb.eus/eu/irratia/"},
+  {n:"Gaztea",w:"EITB",u:"https://multimedia.eitb.eus/live-content/gaztea-hls/master.m3u8",web:"https://www.eitb.eus/eu/gaztea/"},
+  {n:"Bizkaia Irratia",w:"Bilbo",u:"https://stream.mediasector.es/radio/8230/bizkaiairratia.mp3",web:"https://www.bizkaiairratia.eus/"},
+  {n:"Bilbo Hiria Irratia",w:"Bilbo",u:"https://server8.emitironline.com:18392/stream",web:"https://www.bilbohiria.eus/"},
+  {n:"Euskalerria Irratia",w:"Iruñea",u:"http://server4.beatproducciones.com:8014/",web:"https://www.euskalerriairratia.eus/"},
+  {n:"Xorroxin Irratia",w:"Baztan",u:"https://control.streaming-pro.com:6002/xorroxinirratia.mp3"},
+  {n:"Irulegiko Irratia",w:"Nafarroa Beherea",u:"https://hosting.studioradiomedia.fr:1365/stream"},
+  {n:"Gure Irratia",w:"Lapurdi",u:"https://hosting.studioradiomedia.fr:1345/stream"},
+  {n:"Xiberoko Botza",w:"Zuberoa · Euskal Irratiak",u:"https://hosting.studioradiomedia.fr:2975/stream"},
+  {n:"Antxeta Irratia",w:"Bidasoa",u:"https://streaming.antxetamedia.eus:8443/antxeta1"},
+  {n:"Segura Irratia",w:"Goierri",u:"https://soporte.ikernet.net:6443/listen/segura_irratia/radio.mp3"}
+];
+const PODS_JSON="https://raw.githubusercontent.com/gmargut1975/Hitzjokoa/main/edukia/podcastak.json";
+let PODS_REPO=null;
+/* Podcasten zerrendak egunero biltegian gordetzen dira (nabigatzaileak ez du uzten GUAUko RSSa zuzenean irakurtzen) */
+function podsRepo(){return PODS_REPO||(PODS_REPO=fetch(PODS_JSON+"?d="+today(),{cache:"no-store"}).then(r=>r.ok?r.json():{}).catch(()=>({})))}
 const GUAU_PODS=[
   {id:1257,t:"Barruan gaude",d:"Oier Aranbalek gonbidatuen etxeetan egindako solasaldiak.",w:"https://guau.eus"},
   {id:1259,t:"Benetan zabiz?",d:"Umorezko elkarrizketak Aitziber Grados eta Malen Altunarekin.",w:"https://guau.eus"},
   {id:1308,t:"Irabazi arte",d:"Emakume kirolari eta kirolzaleei egindako elkarrizketak.",w:"https://guau.eus/s/irabazi-arte"},
   {id:1282,t:"Ertzetatik",d:"Euskal kulturaren ertzetako soinuak, Mikel Izarrarekin.",w:"https://guau.eus"},
-  {id:1289,t:"Ganbara negra",d:"",w:"https://guau.eus/s/ganbara-negra"}
+  {id:1289,t:"Ganbara negra",d:"",w:"https://guau.eus/s/ganbara-negra"},
+  {rss:"https://podcast.eus/feed/",t:"Podcast.eus",d:"Euskarazko podcast sarea: Urpeko Bonbarda eta beste.",w:"https://podcast.eus/"},
+  {rss:"https://bloga.tropela.eus/category/podcastak/?feed=rss2",t:"Tropela",d:"Txirrindularitzari buruzko podcasta euskaraz.",w:"https://bloga.tropela.eus/"}
 ];
 const PLAYER=new Audio(); PLAYER.preload="none";
 const noCountry=t=>String(t||"").replace(/\s*(·\s*)?\b(Spain|España|Espainia|Spanien|Espagne|France|Francia|Frantzia)\b\s*(·\s*)?/gi," · ").replace(/^\s*·\s*|\s*·\s*$/g,"").trim();
@@ -2989,7 +3009,7 @@ async function tget(url,ms=12000){const c=new AbortController(),t=setTimeout(()=
   try{const r=await fetch(url,{signal:c.signal,credentials:"omit"});if(!r.ok)throw new Error("http "+r.status);return await r.text()}finally{clearTimeout(t)}}
 async function loadRadios(){
   if(radioList) return radioList;
-  const c=NC.r3; if(c&&Date.now()-c.t<864e5&&c.v&&c.v.length) return radioList=c.v;
+  const c=NC.r4; if(c&&Date.now()-c.t<864e5&&c.v&&c.v.length) return radioList=c.v;
   for(const sv of RB){
     try{
       const all=[];
@@ -3001,10 +3021,27 @@ async function loadRadios(){
         const ok=RADIO_OK.find(r=>r[0].test(k)); if(!ok) continue;
         if(!best[ok[1]]||(+x.clickcount||0)>(+best[ok[1]].clicks||0)) best[ok[1]]={n:ok[1],w:ok[2],u,clicks:+x.clickcount||0}}
       const out=RADIO_OK.map(r=>best[r[1]]).filter(Boolean).map(({n,w,u})=>({n,w,u}));
-      if(out.length){NC.r3={v:out,t:Date.now()};ncSave();return radioList=out}
+      if(out.length){const v=mergeRadios(out);NC.r4={v,t:Date.now()};ncSave();return radioList=v}
     }catch(e){}
   }
-  radioErr=true; return radioList=RADIO_FALLBACK;
+  return radioList=mergeRadios([]);
+}
+/* Direktorioko seinaleak + egiaztatutakoak. https seinalea lehenesten da (web orrian http-koak blokeatuta egon daitezke). */
+function mergeRadios(dyn){
+  const by={}; RADIO_FALLBACK.forEach(r=>by[r.n]={...r});
+  dyn.forEach(r=>{const f=by[r.n]; if(!f){by[r.n]=r;return} if(/^https:/.test(r.u)&&!/^https:/.test(f.u)) f.u=r.u});
+  const order=RADIO_OK.map(r=>r[1]); return Object.values(by).sort((a,b)=>(order.indexOf(a.n)+1||99)-(order.indexOf(b.n)+1||99));
+}
+/* HLS seinaleak (.m3u8): nabigatzaileak berez ez badaki, hls.js kargatzen da behar denean bakarrik */
+let HLS=null;
+function loadHls(){return window.Hls?Promise.resolve(window.Hls):new Promise((ok,ko)=>{const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.20/hls.min.js";sc.onload=()=>ok(window.Hls);sc.onerror=ko;document.head.appendChild(sc)})}
+function setSrc(u){
+  if(HLS){try{HLS.destroy()}catch(_){}HLS=null}
+  if(/\.m3u8(\?|$)/.test(u)&&!PLAYER.canPlayType("application/vnd.apple.mpegurl")){
+    return loadHls().then(H=>{if(!H||!H.isSupported())throw 0;HLS=new H();HLS.loadSource(u);HLS.attachMedia(PLAYER)});
+  }
+  if(location.protocol==="https:"&&/^http:/.test(u)) u=u.replace(/^http:/,"https:"); // nabigatzaileak http blokeatzen du; https saiatu
+  PLAYER.src=u; return Promise.resolve();
 }
 function parseFeed(xml){
   const d=new DOMParser().parseFromString(xml,"text/xml"); const ch=d.querySelector("channel"); if(!ch) throw new Error("rss");
@@ -3015,15 +3052,20 @@ function parseFeed(xml){
   return {t:txt(ch,"title"),desc:txt(ch,"description").replace(/<[^>]+>/g,"").slice(0,220),eps};
 }
 const feedUrl=p=>p.rss||`https://guau.eus/series/${p.id}/rss.xml`;
-async function loadFeed(p){const k=feedUrl(p); if(podCache[k]) return podCache[k]; return podCache[k]=parseFeed(await tget(k))}
+async function loadFeed(p){const k=feedUrl(p); if(podCache[k]) return podCache[k];
+  const r=await podsRepo(); const f=r&&r.feeds&&r.feeds[k];
+  if(f&&f.eps&&f.eps.length) return podCache[k]=f;
+  return podCache[k]=parseFeed(await tget(k))}
 const fmtLen=v=>{if(!v)return"";if(/:/.test(v))return v;const s=+v;if(!s)return"";const h=Math.floor(s/3600),m=Math.round(s%3600/60);return h?`${h} h ${m} min`:`${m} min`};
 const fmtDate=v=>{const d=new Date(v);return isNaN(d)?"":`${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,"0")}/${String(d.getDate()).padStart(2,"0")}`};
 function playMedia(item){
   item.sub=noCountry(item.sub);
   try{
-    NOW=item; PLAYER.src=item.u; PLAYER.volume=1;
-    if(item.kind==="pod"){const pos=(S.podPos||{})[item.u]; if(pos>20) PLAYER.currentTime=pos}
-    const pr=PLAYER.play(); if(pr) pr.catch(()=>{toast("Ezin izan da erreproduzitu. Saiatu beste batekin.");NOW=null;renderPlayer()});
+    NOW=item; PLAYER.volume=1;
+    setSrc(item.u).then(()=>{
+      if(item.kind==="pod"){const pos=(S.podPos||{})[item.u]; if(pos>20) PLAYER.currentTime=pos}
+      const pr=PLAYER.play(); if(pr) pr.catch(e=>{if(e&&e.name==="AbortError")return;failMedia(item)});
+    }).catch(()=>failMedia(item));
     if("mediaSession" in navigator){try{navigator.mediaSession.metadata=new MediaMetadata({title:item.t,artist:item.sub||"Hitz Jokoa",album:item.kind==="radio"?"Zuzenean":"Podcasta"})}catch(_){}}
   }catch(e){toast("Ezin izan da erreproduzitu")}
   renderPlayer(); if(tab==="listen"&&!G) renderListen();
@@ -3033,7 +3075,10 @@ let posT=0;
 PLAYER.addEventListener("timeupdate",()=>{if(!NOW||NOW.kind!=="pod")return;const n=Date.now();if(n-posT<5000)return;posT=n;S.podPos=S.podPos||{};S.podPos[NOW.u]=Math.floor(PLAYER.currentTime);
   const ks=Object.keys(S.podPos);if(ks.length>60)delete S.podPos[ks[0]];save();const b=$("#plbar");if(b&&PLAYER.duration)b.style.width=(PLAYER.currentTime/PLAYER.duration*100)+"%"});
 ["play","pause","waiting","playing","ended"].forEach(ev=>PLAYER.addEventListener(ev,()=>renderPlayer()));
-PLAYER.addEventListener("error",()=>{if(NOW){toast("Seinalea ez dago eskuragarri");NOW=null;renderPlayer()}});
+function failMedia(item){if(NOW!==item)return;NOW=null;renderPlayer();
+  if(item.web){toast(`${item.t}: nabigatzaile honek ez du seinalea onartzen. Irekitzen dut webgunea.`);setTimeout(()=>window.open(item.web,"_blank","noopener"),900)}
+  else toast("Seinalea ez dago eskuragarri une honetan")}
+PLAYER.addEventListener("error",()=>{if(NOW&&!HLS)failMedia(NOW)});
 /* hitz baten ahoskera entzutean, irratia isildu egiten da une batez */
 function duck(on){try{PLAYER.volume=on?.15:1}catch(_){}}
 function renderPlayer(){
@@ -3057,14 +3102,14 @@ function renderListen(){
   <section style="display:flex;flex-direction:column;gap:4px"><h2 style="font-size:26px">Entzun</h2><p class="sub" style="margin:0">Euskarazko irratiak zuzenean eta GUAUko podcastak. Jolasten ari zaren bitartean ere entzuten jarraituko du.</p></section>
   ${!netOn()?`<p class="panel sub" style="margin:0">Atal honek internet behar du.${S.net===false?" Aktibatu «Sareko laguntza» Aurrerapena atalean.":""}</p>`:""}
   <section class="panel"><div class="eyebrow">Irratiak zuzenean · euskara hutsean</div><div class="list" id="radios"><p class="sub" style="margin:0">Irratiak kargatzen…</p></div>
-    <details><summary class="small-link" style="cursor:pointer">Irratien webguneak</summary><div class="weblinks">${RADIO_WEB.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`).join("")}</div></details>
-    <p class="sub" style="margin:0" id="radnote">Euskara hutsean emititzen duten irratiak bakarrik. Seinalea: Radio Browser, irrati irekien direktorio librea.</p></section>
-  <section class="panel"><div class="eyebrow">Podcastak · GUAU</div><div class="list" id="pods"></div>
+    <details><summary class="small-link" style="cursor:pointer">Irratien webguneak</summary><div class="weblinks">${RADIO_WEB.filter(([n])=>!RADIO_FALLBACK.some(r=>r.n===n)).map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`).join("")}</div></details>
+    <p class="sub" style="margin:0" id="radnote">Ukitu irrati bat zuzenean entzuteko. Seinaleak: irratien zerbitzariak eta Radio Browser, irrati irekien direktorio librea.</p></section>
+  <section class="panel"><div class="eyebrow">Podcastak</div><div class="list" id="pods"></div>
     <details><summary class="small-link" style="cursor:pointer">Gehitu podcast bat</summary>
       <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px"><label for="rssin">RSS helbidea<input class="field" id="rssin" placeholder="https://guau.eus/series/1257/rss.xml" inputmode="url"></label>
       <p class="sub" style="margin:0">GUAUko edo beste edozein podcasten RSS helbidea.</p><button class="big ghost" type="button" id="rssadd">Gehitu</button></div></details>
     <details><summary class="small-link" style="cursor:pointer">Podcast gehiago euskaraz</summary><div class="weblinks">${POD_WEB.map(([n,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(n)}</a>`).join("")}</div></details>
-    <p class="sub" style="margin:0">Edukia: <a href="https://guau.eus" target="_blank" rel="noopener" style="color:var(--accent)">GUAU · EITB</a>.</p></section>`;
+    <p class="sub" style="margin:0">Ukitu atal bat entzuteko. Edukia: <a href="https://guau.eus" target="_blank" rel="noopener" style="color:var(--accent)">GUAU · EITB</a>, <a href="https://podcast.eus" target="_blank" rel="noopener" style="color:var(--accent)">Podcast.eus</a>, <a href="https://bloga.tropela.eus" target="_blank" rel="noopener" style="color:var(--accent)">Tropela</a>.</p></section>`;
   const pods=GUAU_PODS.concat((S.pods||[]).map(p=>({...p,mine:true})));
   $("#pods").innerHTML=pods.map((p,i)=>`<div class="pod" data-i="${i}"><button class="li podh" data-open="${i}" aria-expanded="${podOpen===i}"><div class="t"><b>${esc(p.t)}</b><span>${esc(p.d||"")}</span></div><span class="sub">${podOpen===i?"▲":"▼"}</span></button><div class="eps" id="eps-${i}" ${podOpen===i?"":"hidden"}></div></div>`).join("");
   $("#pods").querySelectorAll("[data-open]").forEach(b=>b.onclick=()=>{const i=+b.dataset.open;podOpen=podOpen===i?null:i;renderListen()});
@@ -3076,8 +3121,8 @@ function renderListen(){
      .catch(()=>toast("Ezin izan da podcast hori irakurri"))};
   if(!netOn()) {$("#radios").innerHTML="";return}
   loadRadios().then(list=>{const box=$("#radios");if(!box)return;
-    box.innerHTML=list.map((r,i)=>`<div class="li"><div class="t"><b>${esc(r.n)}</b><span>${esc(r.w||"")}</span></div><button class="pl-b${NOW&&NOW.u===r.u?" on":""}" data-r="${i}" aria-label="Entzun ${esc(r.n)}">${NOW&&NOW.u===r.u&&!PLAYER.paused?ic("pause"):ic("play")}</button></div>`).join("");
-    box.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{const r=list[+b.dataset.r];if(NOW&&NOW.u===r.u){PLAYER.paused?PLAYER.play().catch(()=>{}):PLAYER.pause();renderListen();return}playMedia({kind:"radio",u:r.u,t:r.n,sub:r.w})});
+    box.innerHTML=list.map((r,i)=>`<div class="li" data-r="${i}" role="button" tabindex="0" style="cursor:pointer"><div class="t"><b>${esc(r.n)}</b><span>${esc(r.w||"")}</span></div><span class="pl-b${NOW&&NOW.u===r.u?" on":""}" aria-hidden="true">${NOW&&NOW.u===r.u&&!PLAYER.paused?ic("pause"):ic("play")}</span></div>`).join("");
+    box.querySelectorAll("[data-r]").forEach(b=>{const go=()=>{const r=list[+b.dataset.r];if(NOW&&NOW.u===r.u){PLAYER.paused?PLAYER.play().catch(()=>{}):PLAYER.pause();renderListen();return}playMedia({kind:"radio",u:r.u,t:r.n,sub:r.w,web:r.web})};b.onclick=go;b.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}}});
     if(!list.length) box.innerHTML=`<p class="sub" style="margin:0">${radioErr?"Ezin izan da irratien zerrenda kargatu. Saiatu berriro geroago.":"Une honetan ez dago euskara hutseko irratirik eskuragarri."}</p>`;
   });
 }

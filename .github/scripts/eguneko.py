@@ -440,6 +440,50 @@ def daily_bertso(feed):
     return None
 
 
+# ---------------- PODCASTAK: RSS zerrendak biltegian (nabigatzaileak ez du uzten zuzenean irakurtzen) ----------------
+PODS = os.path.join(ROOT, "edukia", "podcastak.json")
+POD_FEEDS = [f"https://guau.eus/series/{i}/rss.xml" for i in (1257, 1259, 1308, 1282, 1289)] + [
+    "https://podcast.eus/feed/", "https://bloga.tropela.eus/category/podcastak/?feed=rss2"]
+
+
+def update_podcasts():
+    import xml.etree.ElementTree as ET
+    old = {}
+    if os.path.exists(PODS):
+        try:
+            old = json.load(open(PODS, encoding="utf-8")).get("feeds", {})
+        except Exception:
+            pass
+    feeds = {}
+    for url in POD_FEEDS:
+        try:
+            ch = ET.fromstring(get(url, timeout=40).encode("utf-8")).find("channel")
+            eps = []
+            for it in ch.findall("item"):
+                en = it.find("enclosure")
+                if en is None or not en.get("url"):
+                    continue
+                dur = next((c.text for c in it if c.tag.endswith("}duration")), "") or ""
+                eps.append({"t": (it.findtext("title") or "").strip(), "u": en.get("url"),
+                            "d": (it.findtext("pubDate") or "").strip(), "len": dur.strip()})
+                if len(eps) >= 20:
+                    break
+            desc = re.sub(r"<[^>]+>", "", html.unescape(ch.findtext("description") or ""))[:220].strip()
+            if eps:
+                feeds[url] = {"t": (ch.findtext("title") or "").strip(), "desc": desc, "eps": eps}
+                log(f"[Podcast] {url}: {len(eps)} atal")
+        except Exception as e:
+            log(f"[Podcast] {url}: {e}")
+            if url in old:
+                feeds[url] = old[url]
+    if feeds and feeds != old:
+        with open(PODS, "w", encoding="utf-8") as f:
+            json.dump({"updated": DATE, "feeds": feeds}, f, indent=1, ensure_ascii=False)
+            f.write("\n")
+        return True
+    return False
+
+
 def main():
     if not TOKEN:
         print("::error::AI_API_KEY secret-a falta da (Settings → Secrets and variables → Actions). Ez da ezer aldatu.")
@@ -471,8 +515,13 @@ def main():
             with open(USED, "a", encoding="utf-8") as f:
                 f.write(b["w"] + "\n")
             notes.append(f"Bertsoa: {b['w']} ({b['a']})")
+    try:
+        if update_podcasts():
+            notes.append("podcastak eguneratuta")
+    except Exception as e:
+        log(f"[Podcast] {e}")
     if not changed or not day.get("words"):
-        print("Ez dago ezer berririk: ez da ezer aldatu.")
+        print("Ez dago hitz edo bertso berririk." + (" Podcastak eguneratuta." if notes else ""))
         return 0
     feed["days"] = sorted([d for d in feed["days"] if d["date"] != DATE] + [day], key=lambda d: d["date"])[-30:]
     feed["updated"] = DATE
