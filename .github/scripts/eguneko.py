@@ -23,7 +23,7 @@ DATE = TODAY.isoformat()
 OK_DATES = {DATE, (TODAY - timedelta(days=1)).isoformat()}
 TOKEN = os.environ.get("AI_API_KEY", "").strip()
 BASE_URL = (os.environ.get("AI_BASE_URL") or "https://generativelanguage.googleapis.com/v1beta/openai").strip().rstrip("/")
-MODELS = [m.strip() for m in (os.environ.get("AI_MODEL") or "gemini-2.5-flash").split(",") if m.strip()]
+MODELS = [m.strip() for m in (os.environ.get("AI_MODEL") or "gemini-3.5-flash,gemini-3.5-flash-lite").split(",") if m.strip()]
 UA = "Mozilla/5.0 (X11; Linux x86_64) HitzJokoa/1.0 (+https://github.com/gmargut1975/Hitzjokoa)"
 CATS = ["Etxea", "Janaria", "Gorputza", "Animaliak", "Denbora", "Jendea", "Hiria", "Lanbideak", "Aisia",
         "Sentimenduak", "Ekonomia", "Gizartea", "Politika", "Kultura", "Kirola", "Ingurumena", "Osasuna",
