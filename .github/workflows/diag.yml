@@ -12,27 +12,18 @@ jobs:
           UA={"User-Agent":"HitzJokoa/1.0"}
           def get(u,n=None,t=15):
               r=urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=t); return r, (r.read(n) if n else r.read())
-          names=["euskadi irratia","euskal kantak","bizkaia irratia","bilbo hiria","euskalerria irratia","arrate","xorroxin","irulegi","gure irratia","info7","antxeta","segura","ataun","oiartzun","gaztea","xiberoko botza","hala bedi","euskal irratiak","naiz irratia","tolosaldeko","zarauzko","karkara","esan erran","goierri"]
-          seen={}
-          for n in names:
+          for u in ["https://mp3-eitb.stream.flumotion.com/eitb/euskadiirratia.mp3","https://mp3-eitb.stream.flumotion.com/eitb/gaztea.mp3","https://mp3-eitb.stream.flumotion.com/eitb/euskalkantak.mp3","https://mp3-eitb.stream.flumotion.com/eitb/eitbmusika.mp3","https://server4.beatproducciones.com:8014/","https://server4.beatproducciones.com/8014/stream","https://multimedia.eitb.eus/live-content/eitbeuskalkantak-hls/master.m3u8","https://multimedia.eitb.eus/live-content/euskadiirratia-hls/master.m3u8","https://multimedia.eitb.eus/live-content/gaztea-hls/master.m3u8"]:
               try:
-                  _,b=get("https://de1.api.radio-browser.info/json/stations/byname/"+urllib.parse.quote(n)+"?hidebroken=true&order=clickcount&reverse=true&limit=6")
-                  for x in json.loads(b):
-                      u=x.get("url_resolved") or x["url"]
-                      if u in seen: continue
-                      seen[u]=1
-                      try:
-                          r,c=get(u,2048,10); ct=r.headers.get("Content-Type",""); ok=("audio" in ct or "mpegurl" in ct or "ogg" in ct or "aac" in ct)
-                      except Exception as e: ct=str(e)[:60]; ok=False
-                      print("RADIO|%s|%s|%s|%s|%s|%s"%(n,x["name"],u,x.get("codec"),ct,"OK" if ok else "NO"))
-              except Exception as e: print("ERR",n,e)
-          for pid in [1257,1259,1308,1282,1289]:
+                  r,c=get(u,2048,10); print("HTTPS",u,r.status,r.headers.get("Content-Type"))
+              except Exception as e: print("HTTPS",u,"ERR",str(e)[:80])
+          for n in ["arrate","info 7","ataun","oiartzun","euskal irratiak","tolosaldeko","karkara","zarautz","bizkaia","eitb"]:
               try:
-                  r,b=get("https://guau.eus/series/%d/rss.xml"%pid); s=b.decode("utf8","replace"); print("GUAU",pid,r.headers.get("Content-Type"),len(s),s.count("<item"),re.findall(r'enclosure[^>]+url="([^"]+)',s)[:1], r.headers.get("Access-Control-Allow-Origin"))
-              except Exception as e: print("GUAU",pid,"ERR",e)
-          for u in ["https://www.berria.eus/podcastak/","https://podcastak.eus/","https://podcast.eus/","https://www.eitb.eus/eu/audioak/","https://on.eus/euskaraz-goza/podkastak/"]:
+                  _,b=get("https://de1.api.radio-browser.info/json/stations/search?name="+urllib.parse.quote(n)+"&hidebroken=true&limit=8")
+                  print("RB",n,[(x["name"],x.get("url_resolved"),x.get("language")) for x in json.loads(b)])
+              except Exception as e: print("RB",n,"ERR",e)
+          for u in ["https://podcast.eus/feed/","https://on.eus/feed/","https://bloga.tropela.eus/category/podcastak/?feed=rss2"]:
               try:
-                  r,b=get(u); s=b.decode("utf8","replace"); print("WEB",u,len(s),sorted(set(re.findall(r'https?://[^"\'\s<>]*(?:rss|feed)[^"\'\s<>]*',s)))[:15])
-              except Exception as e: print("WEB",u,"ERR",e)
+                  r,b=get(u); s=b.decode("utf8","replace"); print("FEED",u,s.count("<item"),len(re.findall(r"<enclosure",s)),re.findall(r"<title>([^<]+)",s)[:3])
+              except Exception as e: print("FEED",u,"ERR",e)
           PY
           python3 /tmp/r.py
