@@ -747,9 +747,9 @@ function start(mode,go,only){
   if(type==="esaera"&&!list.some(i=>status(i)!=="ok")){toast("Maila honetako esaera guztiak badakizkizu! Igo mailaz esaera berriak ikasteko.");return}
   const minN = mode==="cards"||mode==="write"?1:4;
   if(list.length<minN){toast(type==="esaera"?"Gehitu gutxienez 4 esaera":"Gai honek gutxienez 4 hitz behar ditu");return}
-  const n = mode==="cards"?Math.min(15,list.length):mode==="quiz"?roundN(list):Math.min(10,list.length);
+  const n = mode==="cards"?Math.min(15,list.length):only==="lvl"?list.filter(i=>status(i)!=="ok").length||Math.min(10,list.length):mode==="quiz"?roundN(list):Math.min(10,list.length);
   const qs=pick(list,n,type==="esaera"||mode==="cards");
-  G={mode,list,qs,i:0,hearts:maxHearts(),maxH:maxHearts(),combo:0,xp:0,right:0,missed:[]};
+  G={mode,list,qs,i:0,hearts:maxHearts(),maxH:maxHearts(),combo:0,xp:0,right:0,missed:[],all:only==="lvl"};
   touchStreak(); save(); renderGame();
 }
 function closeGame(){cancelAnimationFrame(timerRAF);stopQT();document.querySelectorAll(".bonus").forEach(b=>b.remove());G=null;$("#layer").innerHTML="";render()}
@@ -758,7 +758,7 @@ function shell(inner){
   stopQT();
   const pct=Math.round(G.i/G.qs.length*100);
   G.fast=G.fast||0;
-  const hearts = G.mode!=="cards"&&G.mode!=="daily"&&G.mode!=="zamundi"&&G.mode!=="pairs" ? `<div class="hearts" aria-label="${G.hearts} bizitza">${[...Array(G.maxH||3)].map((_,k)=>ic("heart",k<G.hearts?"":"off")).join("")}</div>`:`<span class="sub" style="font-variant-numeric:tabular-nums">${G.i+1}/${G.qs.length}</span>`;
+  const hearts = !G.all&&G.mode!=="cards"&&G.mode!=="daily"&&G.mode!=="zamundi"&&G.mode!=="pairs" ? `<div class="hearts" aria-label="${G.hearts} bizitza">${[...Array(G.maxH||3)].map((_,k)=>ic("heart",k<G.hearts?"":"off")).join("")}</div>`:`<span class="sub" style="font-variant-numeric:tabular-nums">${G.i+1}/${G.qs.length}</span>`;
   $("#layer").innerHTML=`<div class="game"><div class="game-in">
     <div class="ghead"><button class="x xq" id="quit" aria-label="Irten jokotik">${ic("x")}<span>Irten</span></button><div class="bar"><i style="width:${pct}%"></i></div>${hearts}</div>
     <div class="combo">${G.combo>=3?`${G.combo} segidan!`:""}</div>
@@ -787,7 +787,7 @@ function award(ok,it){
   if(G.mode==="zamundi"){ if(ok){G.anim=true} else {zamFail(it)} }
   if(G.mode==="quiz"&&hasVT(it)) G.verbNext=it;
   if(ok){G.combo++;G.right++;const g=10+Math.min(G.combo,5)*2;G.xp+=g;S.best=Math.max(S.best,G.combo);S.stats.correct=(S.stats.correct||0)+1;if(G.mode==='quiz')S.esCount=(S.esCount||0)+1;SFX.ok();popup("+"+g);if(G.combo===5||G.combo===10)confetti(50)}
-  else{G.combo=0;G.missed.push(it);SFX.bad();buzz(100);if(G.mode!=="cards"&&G.mode!=="daily")G.hearts--;requeue(it)}
+  else{G.combo=0;G.missed.push(it);SFX.bad();buzz(100);if(G.mode!=="cards"&&G.mode!=="daily"&&!G.all)G.hearts--;requeue(it)}
   save();
 }
 function feedback(ok,title,body,ex,given,toEs){
