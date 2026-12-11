@@ -1057,7 +1057,36 @@
      "gap": "jabe",
      "maila": 3
     }
-   ]
+   ],
+   "bertso": {
+    "t": "Ta edozeñek esan lezake\nberari begiratzian,\narretarikan ez dadukala\negiñ leyoken gaitzian;\nez-iduriyan ark kabiyari\nbeste zulua atzian\negiten diyo, andik joateko\naurrerakua tapatzian;\nerakutsiyaz pentsa zagula\nnola atera sartzian",
+    "a": "Pedro Mari Otaño",
+    "y": "1894",
+    "w": "Txepetxa",
+    "g": [
+     [
+      "esan lezake",
+      "podría decir"
+     ],
+     [
+      "ez dadukala",
+      "que no tiene (ez daukala)"
+     ],
+     [
+      "egiñ leyoken",
+      "que le pudieran hacer (egin lekiokeen)"
+     ],
+     [
+      "ez-iduriyan",
+      "disimuladamente (ez-idurian)"
+     ],
+     [
+      "pentsa zagula",
+      "que pensemos (pentsa dezagula)"
+     ]
+    ],
+    "url": "https://eu.wikisource.org/wiki/Txepetxa"
+   }
   }
  ]
 }
