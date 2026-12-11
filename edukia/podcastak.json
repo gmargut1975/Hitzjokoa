@@ -1,0 +1,827 @@
+{
+ "updated": "2026-12-11",
+ "feeds": {
+  "https://guau.eus/series/1257/rss.xml": {
+   "t": "Barruan gaude",
+   "desc": "Elkarrizketa podcasta, baina, ez edonolakoa. Oier Aranzabalek pertsonaia baten etxera sartuko gaitu, berarekin solasean jardun eta istorio berriak kontatzeko. Sortzaileak, musikariak, aurkezleak eta zerbait interesgarria",
+   "eps": [
+    {
+     "t": "100. Joseba Sarrionandia, etxera itzulera",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_266187_12022889_100%20Joseba%20Sarrionan_-2026-11-26-09-35-53.mp3",
+     "d": "Fri, 27 Nov 2026 06:00:00 GMT",
+     "len": "3648"
+    },
+    {
+     "t": "99. Virginia Garcia, galderen konstelazioa",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_266187_11968737_99%20Virginia%20Garcia%2C%20_-2026-11-18-10-52-19.mp3",
+     "d": "Fri, 20 Nov 2026 06:00:00 GMT",
+     "len": "2660"
+    },
+    {
+     "t": "98. Albina Stardust, mozorrorik gabe",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_266187_11927633_98%20Albina%20Stardust%2C%20_-2026-11-12-13-41-56.mp3",
+     "d": "Fri, 13 Nov 2026 06:00:00 GMT",
+     "len": "3105"
+    },
+    {
+     "t": "97. Katixa Agirre, liburua zabalik",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_266187_11868366_97%20Katixa%20Agirre%2C%20li_-2026-11-05-11-56-14.mp3",
+     "d": "Fri, 06 Nov 2026 06:00:00 GMT",
+     "len": "2666"
+    },
+    {
+     "t": "96. Edorta Jimenez, derrota guztiak dira bidea",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_266187_11811578_96%20Edorta%20Jimenez%2C%20d_-2026-10-29-07-28-13.mp3",
+     "d": "Fri, 30 Oct 2026 06:00:00 GMT",
+     "len": "2632"
+    },
+    {
+     "t": "95. Gorka Arrese, liburu ederraren bila",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_266187_11653775_95%20Gorka%20Arrese%2C%20lib_-2026-10-19-10-43-11.mp3",
+     "d": "Fri, 23 Oct 2026 05:00:00 GMT",
+     "len": "2448"
+    },
+    {
+     "t": "94. Amaia Hennebutte, haurren begietatik",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_266187_11649031_94%20Amaia%20Hennebutte%2C_-2026-10-14-12-29-35.mp3",
+     "d": "Fri, 16 Oct 2026 05:00:00 GMT",
+     "len": "2977"
+    },
+    {
+     "t": "93. Oskar Alegria, behien hizkuntzan ari da",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_266187_11608459_93%20Oskar%20Alegria%2C%20be_-2026-10-05-09-59-45.mp3",
+     "d": "Fri, 09 Oct 2026 05:00:00 GMT",
+     "len": "2852"
+    },
+    {
+     "t": "92. Aitor Etxebarria, elektronikatik klasikora eta buelta",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_256105_9610241_92%20Aitor%20Etxebarria%2C%20_-2025-12-30-19-07-33.mp3",
+     "d": "Fri, 02 Jan 2026 06:00:00 GMT",
+     "len": "2525"
+    },
+    {
+     "t": "91. Itxaso Compañon, familiako bodegara itzulera",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_256105_9581788_91%20Itxaso%20Compa%C3%B1on%2C%20f_-2025-12-24-10-13-41.mp3",
+     "d": "Fri, 26 Dec 2025 06:00:00 GMT",
+     "len": "2505"
+    },
+    {
+     "t": "90. Izaskun Urkijo, pelikularen barrunbeetatik",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_256105_9545883_90%20Izaskun%20Urkijo%2C%20pe_-2025-12-18-08-45-08.mp3",
+     "d": "Fri, 19 Dec 2025 06:00:00 GMT",
+     "len": "2678"
+    },
+    {
+     "t": "89. Kontxita Beitia, katea ez da eten",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_256105_9498983_89%20Kontxita%20Beitia%2C%20k_-2025-12-11-14-05-24.mp3",
+     "d": "Fri, 12 Dec 2025 06:00:00 GMT",
+     "len": "2592"
+    },
+    {
+     "t": "88. Aner Ansorena, politikariei belarrira hitz egiten die",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_256105_9448703_88%20Aner%20Ansorena%2C%20pol_-2025-12-04-13-42-46.mp3",
+     "d": "Fri, 05 Dec 2025 06:00:00 GMT",
+     "len": "2495"
+    },
+    {
+     "t": "87. Garbiñe Biurrun, ezusteko epaile bat",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_256105_9394427_87%20Garbi%C3%B1e%20Biurrun%2C%20e_-2025-11-27-13-34-48.mp3",
+     "d": "Fri, 28 Nov 2025 06:00:00 GMT",
+     "len": "2739"
+    },
+    {
+     "t": "86. Marino Lejarreta, beti helmugara bidean",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_256105_9345035_86%20Marino%20Lejarreta%2C%20_-2025-11-20-14-26-51.mp3",
+     "d": "Fri, 21 Nov 2025 06:00:00 GMT",
+     "len": "2498"
+    },
+    {
+     "t": "85. Scott Zuñiga, bizitza berri batean",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_256105_9248501_85%20Scott%20Zu%C3%B1iga%2C%20bizi_-2025-11-10-10-21-55.mp3",
+     "d": "Fri, 14 Nov 2025 06:00:00 GMT",
+     "len": "2489"
+    },
+    {
+     "t": "84. Maria Zubizarreta, armiarma kobazuloan",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_246508_6881879_84%20Maria%20Zubizarreta%2C.mp3",
+     "d": "Fri, 06 Dec 2024 06:00:09 GMT",
+     "len": "2491"
+    },
+    {
+     "t": "83. Ainara Azpiazu, jendartea irakurtzetik marraztera",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_246508_6881883_83%20Ainara%20Azpiazu%2C%20je.mp3",
+     "d": "Fri, 29 Nov 2024 06:00:15 GMT",
+     "len": "2911"
+    },
+    {
+     "t": "82. Itxaro Bordaren beste aldeak",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_246508_6881884_82%20Itxaro%20Bordaren%20be.mp3",
+     "d": "Fri, 22 Nov 2024 06:02:34 GMT",
+     "len": "3360"
+    },
+    {
+     "t": "81. Sua Enparantza, karabana bete amets",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_246508_6881878_81%20Sua%20Enparantza%2C%20ka.mp3",
+     "d": "Fri, 15 Nov 2024 06:09:44 GMT",
+     "len": "2560"
+    }
+   ]
+  },
+  "https://guau.eus/series/1259/rss.xml": {
+   "t": "Benetan zabiz?",
+   "desc": "\"Benetan zabiz?\" Aitziber Grados eta Malen Altunak aurkezten duten podcasta da. Umoretik abiatuta entretenimendurako podcast gaztea da. Gaien aldetik mugarik ez dago. Istorio pertsonaletik hasita, gonbidatuaren sekretu i",
+   "eps": [
+    {
+     "t": "11. Miren eta Olatz iñurriak, txarra kenduta ondo!",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_266471_12083074_11%20Miren%20eta%20Olatz%20i_-2026-12-09-13-57-55.mp3",
+     "d": "Fri, 11 Dec 2026 06:00:00 GMT",
+     "len": "3797"
+    },
+    {
+     "t": "10. Telmo Trenado, “erreferenteen” ardura",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_266471_12037441_10%20Telmo%20Trenado%2C%20%E2%80%9Ce_-2026-12-02-14-17-26.mp3",
+     "d": "Fri, 04 Dec 2026 06:00:00 GMT",
+     "len": "3799"
+    },
+    {
+     "t": "9. June Ansoleaga, eguraldiak geure aldartea baldintzatzen du",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_266471_11988031_9%20June%20Ansoleaga%2C%20eg_-2026-11-25-09-31-20.mp3",
+     "d": "Fri, 27 Nov 2026 06:00:00 GMT",
+     "len": "3731"
+    },
+    {
+     "t": "8. Mikel Pagadi, aho bete hortz",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_266471_11930023_8%20Mikel%20Pagadi%2C%20aho%20_-2026-11-17-09-28-54.mp3",
+     "d": "Fri, 20 Nov 2026 06:00:00 GMT",
+     "len": "3732"
+    },
+    {
+     "t": "7. Masailezurra lekutik aterata",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_266471_11877860_7%20Masailezurra%20lekut_-2026-11-09-10-05-36.mp3",
+     "d": "Fri, 13 Nov 2026 06:00:00 GMT",
+     "len": "3758"
+    },
+    {
+     "t": "6. La Txama, lorik egiten ez duzunean",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_266471_11819370_6%20La%20Txama%2C%20lorik%20eg_-2026-11-03-09-20-58.mp3",
+     "d": "Fri, 06 Nov 2026 06:00:00 GMT",
+     "len": "3656"
+    },
+    {
+     "t": "5. Ainhoa Etxebarria, Salda bazegoen",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_266471_11766565_5%20Ainhoa%20Etxebarria%2C_-2026-10-27-11-07-14.mp3",
+     "d": "Fri, 30 Oct 2026 06:00:00 GMT",
+     "len": "3549"
+    },
+    {
+     "t": "4. Luma Otaño, harremanetako “peluxea”",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_266471_11716510_4%20Luma%20Ota%C3%B1o%2C%20harrem_-2026-10-21-08-42-36.mp3",
+     "d": "Fri, 23 Oct 2026 05:00:00 GMT",
+     "len": "3661"
+    },
+    {
+     "t": "3. Nerea Garmendia, irribarreak ezkutatzen duena",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_266471_11697739_3%20Nerea%20Garmendia%2C%20i_-2026-10-15-07-44-00.mp3",
+     "d": "Fri, 16 Oct 2026 05:00:00 GMT",
+     "len": "3776"
+    },
+    {
+     "t": "2. Julian Iantzi, bost urte bere atzetik",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_266471_11627106_2%20Julian%20Iantzi%2C%20bos_-2026-10-06-09-53-35.mp3",
+     "d": "Fri, 09 Oct 2026 05:00:00 GMT",
+     "len": "3792"
+    },
+    {
+     "t": "1. Zorriekin bueltatu gara",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_266471_11595609_1%20Zorriekin%20bueltatu_-2026-09-30-12-54-14.mp3",
+     "d": "Fri, 02 Oct 2026 05:00:00 GMT",
+     "len": "3589"
+    },
+    {
+     "t": "36. Pausa txiki bat pikuak ukitzeko",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_256423_10916786_36%20Pausa%20txiki%20bat%20p_-2026-06-19-13-26-34.mp3",
+     "d": "Fri, 26 Jun 2026 05:00:00 GMT",
+     "len": "4017"
+    },
+    {
+     "t": "35. Sua Enparantza, eguneroko zirkuaz",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_256423_10836636_35%20Sua%20Enparantza%2C%20e_-2026-06-10-13-13-24.mp3",
+     "d": "Fri, 19 Jun 2026 05:00:00 GMT",
+     "len": "3981"
+    },
+    {
+     "t": "34. Herenegun, bizitzari aurpegia ematen",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_256423_10805905_34%20Herenegun%2C%20bizitz_-2026-06-05-10-01-33.mp3",
+     "d": "Fri, 12 Jun 2026 05:00:00 GMT",
+     "len": "3849"
+    },
+    {
+     "t": "33. Maruxak, fajak estu-estu gerrian",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_256423_10748653_33%20Maruxak%2C%20fajak%20es_-2026-06-01-13-11-10.mp3",
+     "d": "Fri, 05 Jun 2026 05:00:00 GMT",
+     "len": "3397"
+    },
+    {
+     "t": "Podcast Geltokian Tabakaleratik zuzenean, gain esposizioaz",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_266308_10773041_PODCAST%20GELTOKIAn%20Ta_-2026-06-01-17-13-23.mp3",
+     "d": "Tue, 02 Jun 2026 08:00:00 GMT",
+     "len": "3286"
+    },
+    {
+     "t": "32. Eider Saez, kartak mahai gainean",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_256423_10690447_32%20Eider%20Saez%2C%20karta_-2026-05-22-10-23-43.mp3",
+     "d": "Fri, 29 May 2026 05:00:00 GMT",
+     "len": "3587"
+    },
+    {
+     "t": "31. Bengo, show-a ematen duzunean!",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_256423_10627222_31%20Bengo%2C%20show-a%20ema_-2026-05-15-11-04-20.mp3",
+     "d": "Fri, 22 May 2026 05:00:00 GMT",
+     "len": "3538"
+    },
+    {
+     "t": "30. Beñat Rodrigo “Kiliki”, inoiz baino frexkoago",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_256423_10576776_30%20Be%C3%B1at%20Rodrigo%20%E2%80%9CKi_-2026-05-07-10-30-21.mp3",
+     "d": "Fri, 15 May 2026 05:00:00 GMT",
+     "len": "3685"
+    },
+    {
+     "t": "29. Aiora Renteria, negua joaten denean",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_256423_10537386_29%20Aiora%20Renteria%2C%20n_-2026-05-04-10-01-38.mp3",
+     "d": "Fri, 08 May 2026 05:00:00 GMT",
+     "len": "3703"
+    }
+   ]
+  },
+  "https://guau.eus/series/1308/rss.xml": {
+   "t": "Irabazi arte",
+   "desc": "EITBko \"Irabazi arte\" telesaileko bi kidek podcast bat sortu dute emakumezko kirolari eta kirozale erreferenteak bertatik bertara elkarrizketatzeko. Arene (Sua Enparantza) eta Nora (Nahia Sillero) dira podcasterrak aurre",
+   "eps": [
+    {
+     "t": "11. Ainara Arkarazo, gogoko tokian aldaparik ez",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_266097_10259900_11%20%20Ainara%20Arkarazo%2C_-2026-04-22-12-35-49.mp3",
+     "d": "Fri, 01 May 2026 05:00:00 GMT",
+     "len": "962"
+    },
+    {
+     "t": "10. Angela Lopez eta Unai Arana, misterioz betetako denboraldi bateko aktoreak",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_266097_10449686_10%20Angela%20Lopez%20eta%20_-2026-04-21-08-28-09.mp3",
+     "d": "Fri, 24 Apr 2026 05:00:00 GMT",
+     "len": "949"
+    },
+    {
+     "t": "9. Maddi Gesalaga, ibilbide luzeko harri-jasotzaile gaztea",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_266097_10166527_9%20Maddi%20Gesalaga%2C%20ib_-2026-04-15-07-17-14.mp3",
+     "d": "Fri, 17 Apr 2026 05:00:00 GMT",
+     "len": "950"
+    },
+    {
+     "t": "8. Joan Bailador eta Tessa Andonegi, aktore lanaren xarma eta errealitatea",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_266097_10267736_8%20Joan%20Bailador%20eta%20_-2026-03-25-09-21-40.mp3",
+     "d": "Fri, 10 Apr 2026 05:00:00 GMT",
+     "len": "1019"
+    },
+    {
+     "t": "7. Ian Ruiz, esperientzia sexualez eta gehiegizko espektatibez",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_266097_10199320_7%20Ian%20Ruiz%2C%20esperien_-2026-03-23-11-18-55.mp3",
+     "d": "Fri, 27 Mar 2026 06:00:00 GMT",
+     "len": "1033"
+    },
+    {
+     "t": "6. Enara Gaminde, 18 urterekin 18 final jokatu dituen pilotaria",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_266097_10198831_6%20Enara%20Gaminde%2C%2018%20_-2026-03-17-07-27-42.mp3",
+     "d": "Fri, 20 Mar 2026 06:00:00 GMT",
+     "len": "925"
+    },
+    {
+     "t": "5. Janire Ugalde, TikToken aholkuak ematen dituen psikologo euskalduna",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_266097_10153825_5%20Janire%20Ugalde%2C%20Tik_-2026-03-11-14-09-48.mp3",
+     "d": "Fri, 13 Mar 2026 06:00:00 GMT",
+     "len": "819"
+    },
+    {
+     "t": "4. Elaia Gogenola, zesta puntarekin Berriatutik mundura",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_266097_10065688_4%20%20Elaia%20Gogenola%20ze_-2026-03-03-07-43-36.mp3",
+     "d": "Fri, 06 Mar 2026 06:00:00 GMT",
+     "len": "942"
+    },
+    {
+     "t": "3. Markel Urangaren hasiera eta Joana Garitanoren esperientzia",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_266097_10036277_3%20Markel%20Urangaren%20h_-2026-03-03-11-45-00.mp3",
+     "d": "Fri, 27 Feb 2026 06:00:00 GMT",
+     "len": "1051"
+    },
+    {
+     "t": "2. Ane Urresti sare sozialetako eduki sortzaile ameslaria",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_266097_9990164_2%20Ane%20Urresti%20sare%20so_-2026-02-19-11-39-53.mp3",
+     "d": "Fri, 20 Feb 2026 06:00:00 GMT",
+     "len": "1253"
+    },
+    {
+     "t": "1. Dorleta Urretabizkaia eta Ugaitz Amundarainekin arlo pertsonalaz eta profesionalaz",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_266097_9933561_1%20Dorleta%20Urretabizka_-2026-02-13-07-06-40.mp3",
+     "d": "Fri, 13 Feb 2026 06:00:00 GMT",
+     "len": "1221"
+    },
+    {
+     "t": "10. Karmele Pikabea, sokatiralaria",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_256066_7784293_10%20Karmele%20Pikabea%2C%20s_-2025-04-15-12-30-23.mp3",
+     "d": "Fri, 25 Apr 2025 05:00:00 GMT",
+     "len": "1364"
+    },
+    {
+     "t": "9. Naroa Ruiz de Galarreta, izotz-hockey jokalaria",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_256066_7777374_9%20Naroa%20Ruiz%20de%20Galar_-2025-04-22-09-48-50.mp3",
+     "d": "Fri, 18 Apr 2025 05:00:00 GMT",
+     "len": "1073"
+    },
+    {
+     "t": "8. Irati Mitxelena, luzera-jauzilaria eta neurozientzialaria",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_256066_7729009_8%20Irati%20Mitxelena%2C%20lu_-2025-04-09-07-29-19.mp3",
+     "d": "Fri, 11 Apr 2025 05:00:00 GMT",
+     "len": "1247"
+    },
+    {
+     "t": "7. Nahia Aparicio, Realeko jokalaria",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_256066_7675195_7%20Nahia%20Aparicio%2C%20Rea_-2025-04-01-12-43-22.mp3",
+     "d": "Fri, 04 Apr 2025 04:55:00 GMT",
+     "len": "967"
+    },
+    {
+     "t": "5. Udane Goenaga, arraunlari txapelduna",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_256066_7573876_5%20Udane%20Goenaga%2C%20arra_-2025-03-19-09-24-07.mp3",
+     "d": "Fri, 21 Mar 2025 06:00:00 GMT",
+     "len": "652"
+    },
+    {
+     "t": "4. Marta Alberdi, Lointek Gernikako saskibaloi jokalaria",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_256066_7528189_4%20Marta%20Alberdi%2C%20Loin_-2025-03-13-07-45-47.mp3",
+     "d": "Fri, 14 Mar 2025 06:00:00 GMT",
+     "len": "1006"
+    },
+    {
+     "t": "3. Ainitze Zumeta, harri-jasotzailea",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_256066_7465364_3%20Ainitze%20Zumeta%2C%20har_-2025-03-05-13-31-46.mp3",
+     "d": "Fri, 07 Mar 2025 06:00:00 GMT",
+     "len": "857"
+    },
+    {
+     "t": "2. Frida Watkins, puntista",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_256066_7422395_2%20Frida%20Watkins%2C%20punt_-2025-02-27-07-52-54.mp3",
+     "d": "Fri, 28 Feb 2025 06:00:00 GMT",
+     "len": "886"
+    },
+    {
+     "t": "1. Eukene Larrarte, txirrindularia",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_256066_7366337_1%20Eukene%20Larrarte%2C%20tx_-2025-02-21-07-30-49.mp3",
+     "d": "Thu, 20 Feb 2025 23:00:00 GMT",
+     "len": "1042"
+    }
+   ]
+  },
+  "https://guau.eus/series/1282/rss.xml": {
+   "t": "Ertzetatik",
+   "desc": "\"Ertzetatik\" podcastean Mikel Izarra adituak, musikaren ertz guztiak aintzat hartu, sakondu eta gaika aztertzen ditu. Egile beraiekin aztertzen ditu musika sormenerako erabiltzen dituzten baliabide tekniko eta entzumenez",
+   "eps": [
+    {
+     "t": "4. Nahastea",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_10002360_6295388_20-%20Nahastea.mp3",
+     "d": "Tue, 27 Dec 2022 06:00:42 GMT",
+     "len": "3954"
+    },
+    {
+     "t": "3. Sorioneku",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_10002360_6295399_19-%20Sorioneku.mp3",
+     "d": "Tue, 29 Nov 2022 18:11:54 GMT",
+     "len": "4135"
+    },
+    {
+     "t": "2. Stoner-az",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_10002360_6295385_18-%20Stoner-az.mp3",
+     "d": "Tue, 01 Nov 2022 07:00:22 GMT",
+     "len": "4778"
+    },
+    {
+     "t": "1. Postpunk-a",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_10002360_6295368_17-%20Postpunk-a.mp3",
+     "d": "Tue, 27 Sep 2022 08:01:24 GMT",
+     "len": "3307"
+    },
+    {
+     "t": "10. Udara",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_10002360_6295423_16-%20Udara.mp3",
+     "d": "Mon, 27 Jun 2022 12:38:05 GMT",
+     "len": "4207"
+    },
+    {
+     "t": "9. Zuzenekorantz",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_10002360_6295365_15-%20Zuzenekorantz.mp3",
+     "d": "Tue, 31 May 2022 06:00:52 GMT",
+     "len": "3599"
+    },
+    {
+     "t": "8. Legalki",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_10002360_6295439_14-%20Legalki.mp3",
+     "d": "Tue, 26 Apr 2022 16:39:12 GMT",
+     "len": "4922"
+    },
+    {
+     "t": "7. Arnasgunea",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_10002360_6295463_13-%20Arnasgunea.mp3",
+     "d": "Tue, 29 Mar 2022 11:09:38 GMT",
+     "len": "3301"
+    },
+    {
+     "t": "6. Estudioak",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_10002360_6295362_12-%20Estudioak.mp3",
+     "d": "Tue, 22 Feb 2022 07:24:24 GMT",
+     "len": "4433"
+    },
+    {
+     "t": "5. Hardcorea",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_10002360_6295386_11-%20Hardcorea.mp3",
+     "d": "Tue, 25 Jan 2022 07:02:44 GMT",
+     "len": "3985"
+    },
+    {
+     "t": "4. Atzerabegira",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_10002360_6295367_10-%20Atzerabegira.mp3",
+     "d": "Tue, 28 Dec 2021 06:25:21 GMT",
+     "len": "4996"
+    },
+    {
+     "t": "3. Zarata",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_10002360_6295482_09-%20Zarata.mp3",
+     "d": "Mon, 29 Nov 2021 14:35:50 GMT",
+     "len": "4487"
+    },
+    {
+     "t": "2. Bakarka",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_10002360_6295406_08-%20Bakarka.mp3",
+     "d": "Fri, 22 Oct 2021 08:35:17 GMT",
+     "len": "4480"
+    },
+    {
+     "t": "1. Oi! musika",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_10002360_6295389_07-%20Oi!%20musika.mp3",
+     "d": "Fri, 17 Sep 2021 08:11:48 GMT",
+     "len": "4269"
+    },
+    {
+     "t": "6. Paraleloak",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_10002360_6295366_06-%20Paraleloak.mp3",
+     "d": "Tue, 06 Jul 2021 13:09:02 GMT",
+     "len": "4545"
+    },
+    {
+     "t": "5. Reggaea",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_10002360_6295601_05-%20Reggaea.mp3",
+     "d": "Tue, 01 Jun 2021 10:50:52 GMT",
+     "len": "5506"
+    },
+    {
+     "t": "4. Rap-a",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_10002360_6295613_04-%20Rap-a.mp3",
+     "d": "Thu, 06 May 2021 14:21:25 GMT",
+     "len": "4047"
+    },
+    {
+     "t": "3. Sinteaz",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_10002360_6295612_03-%20Sinteaz.mp3",
+     "d": "Wed, 31 Mar 2021 10:37:28 GMT",
+     "len": "3592"
+    },
+    {
+     "t": "2. Kluba",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_10002360_6295611_02-%20Kluba.mp3",
+     "d": "Tue, 09 Mar 2021 14:37:07 GMT",
+     "len": "3609"
+    },
+    {
+     "t": "1. Autotuneaz",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_10002360_6295614_01-%20Autotuneaz.mp3",
+     "d": "Tue, 02 Mar 2021 10:16:44 GMT",
+     "len": "3002"
+    }
+   ]
+  },
+  "https://guau.eus/series/1289/rss.xml": {
+   "t": "Ganbara negra",
+   "desc": "Podcast de sucesos e investigación. Forenses, escritores y expertas de la policía científica nos ayudan a encontrar respuestas.",
+   "eps": [
+    {
+     "t": "194. Memorias de una loca",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_Radio%20Euskadi_4002770_11768955_194%20Memori_-2026-06-12-08-59-49.mp3",
+     "d": "Sun, 14 Jun 2026 18:00:00 GMT",
+     "len": "2428"
+    },
+    {
+     "t": "193. En el fondo de una sima",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_Radio%20Euskadi_4002770_11693608_193%20En%20el%20_-2026-06-02-07-50-16.mp3",
+     "d": "Sun, 07 Jun 2026 18:00:00 GMT",
+     "len": "2839"
+    },
+    {
+     "t": "192. Matar al padre",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_Radio%20Euskadi_4002770_11670609_192%20Matar%20_-2026-05-29-08-42-22.mp3",
+     "d": "Sun, 31 May 2026 18:00:00 GMT",
+     "len": "3203"
+    },
+    {
+     "t": "191. \"La marquesina\", historia de un siniestro vial",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_Radio%20Euskadi_4002770_11614711_191%20La%20mar_-2026-05-22-08-29-14.mp3",
+     "d": "Sun, 24 May 2026 18:00:00 GMT",
+     "len": "1647"
+    },
+    {
+     "t": "190. Déborah Fernández, un crimen sin resolver",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_Radio%20Euskadi_4002770_11534411_190%20D%C3%A9bora_-2026-05-13-11-57-27.mp3",
+     "d": "Sun, 17 May 2026 18:00:00 GMT",
+     "len": "3181"
+    },
+    {
+     "t": "189. El rostro del mal, de Carcaño a José Bretón",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_Radio%20Euskadi_4002770_11484074_189%20El%20ros_-2026-05-07-10-51-28.mp3",
+     "d": "Sun, 10 May 2026 18:00:00 GMT",
+     "len": "1586"
+    },
+    {
+     "t": "188. Dolores Vázquez, 519 días entre rejas siendo inocente",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_Radio%20Euskadi_4002770_11439707_188%20Dolore_-2026-04-30-09-07-31.mp3",
+     "d": "Sun, 03 May 2026 18:00:00 GMT",
+     "len": "1465"
+    },
+    {
+     "t": "187. Francisca Cadenas, la verdad estaba a unos pasos",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_Radio%20Euskadi_4002770_11396235_187%20Franci_-2026-04-24-08-19-41.mp3",
+     "d": "Fri, 24 Apr 2026 08:24:03 GMT",
+     "len": "1554"
+    },
+    {
+     "t": "186. Una noche de agosto, el crimen de la maleta",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_Radio%20Euskadi_4002770_11327153_186%20Una%20no_-2026-04-15-09-47-07.mp3",
+     "d": "Sun, 19 Apr 2026 18:00:00 GMT",
+     "len": "2620"
+    },
+    {
+     "t": "185. Dinamita Montilla, historia de un asesino",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_Radio%20Euskadi_4002770_11275747_185%20Dinami_-2026-04-08-13-50-16.mp3",
+     "d": "Sun, 12 Apr 2026 18:00:00 GMT",
+     "len": "1656"
+    },
+    {
+     "t": "184. Un psicópata de manual",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_Radio%20Euskadi_4002770_11203793_184%20Un%20psi_-2026-04-01-07-01-21.mp3",
+     "d": "Sun, 05 Apr 2026 07:00:00 GMT",
+     "len": "1739"
+    },
+    {
+     "t": "183. El doble crimen de Almonte, un caso sin resolver",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_Radio%20Euskadi_4002770_11170042_183%20El%20dob_-2026-03-30-11-59-07.mp3",
+     "d": "Sun, 29 Mar 2026 18:00:00 GMT",
+     "len": "1922"
+    },
+    {
+     "t": "182. Accidentes en la montaña que (tal vez) no lo fueron",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_Radio%20Euskadi_4002770_11128846_182%20Accide_-2026-03-18-09-53-46.mp3",
+     "d": "Sun, 22 Mar 2026 19:00:00 GMT",
+     "len": "1336"
+    },
+    {
+     "t": "181. Luminol en la escena del crimen",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_Radio%20Euskadi_4002770_11074795_181%20Lumino_-2026-03-18-08-54-47.mp3",
+     "d": "Sun, 15 Mar 2026 19:00:00 GMT",
+     "len": "3679"
+    },
+    {
+     "t": "180. Ojos de muñeca",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_Radio%20Euskadi_4002770_11017990_180%20Ojos%20d_-2026-03-04-15-22-25.mp3",
+     "d": "Sun, 08 Mar 2026 19:00:00 GMT",
+     "len": "2354"
+    },
+    {
+     "t": "179. Algunos hombres malvados",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_Radio%20Euskadi_4002770_10958515_179%20Alguno_-2026-02-25-12-55-42.mp3",
+     "d": "Sun, 01 Mar 2026 19:00:00 GMT",
+     "len": "1935"
+    },
+    {
+     "t": "178. No entres en esa casa",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_Radio%20Euskadi_4002770_10877857_178%20No%20ent_-2026-02-16-14-35-57.mp3",
+     "d": "Sun, 22 Feb 2026 19:00:00 GMT",
+     "len": "1890"
+    },
+    {
+     "t": "177. Cuando el asesino vuelve a la escena del crimen",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_Radio%20Euskadi_4002770_10842379_177%20%20Cuand_-2026-02-16-07-30-49.mp3",
+     "d": "Sun, 15 Feb 2026 19:00:00 GMT",
+     "len": "2165"
+    },
+    {
+     "t": "176. El circo de la humillación",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_Radio%20Euskadi_4002770_10771715_176%20%20El%20ci_-2026-02-04-12-40-38.mp3",
+     "d": "Sun, 08 Feb 2026 19:00:00 GMT",
+     "len": "1655"
+    },
+    {
+     "t": "175. Morata de Tajuña, la estafa amorosa que acabó en tragedia",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_Radio%20Euskadi_4002770_10729301_175%20%20Morat_-2026-01-29-12-55-00.mp3",
+     "d": "Sun, 01 Feb 2026 19:00:00 GMT",
+     "len": "1808"
+    }
+   ]
+  },
+  "https://podcast.eus/feed/": {
+   "t": "Podcast.eus",
+   "desc": "Zeure hizkuntzan mintzo diren istorioak... (((podcast.eus)))",
+   "eps": [
+    {
+     "t": "Doako oporrak [UrpekoBonbarda#162]",
+     "u": "https://podcast.eus/wp-content/uploads/2026/10/Urpeko-Bonbarda-162-Doako-oporrak-.jpg",
+     "d": "Thu, 05 Nov 2026 21:00:00 +0000",
+     "len": ""
+    },
+    {
+     "t": "ABD Bertsolaritzaren Alfabetoa",
+     "u": "https://podcast.eus/wp-content/uploads/2026/02/ABD-podcasta-irudia.jpg",
+     "d": "Mon, 02 Nov 2026 23:01:00 +0000",
+     "len": ""
+    },
+    {
+     "t": "Izar de la Hoz Agirre (Itsasoko izakia)",
+     "u": "https://podcast.eus/wp-content/uploads/2025/12/Izar-1-BAI.jpg",
+     "d": "Sun, 01 Nov 2026 23:11:00 +0000",
+     "len": ""
+    },
+    {
+     "t": "SSK# Sumin Samin & Kaos",
+     "u": "https://podcast.eus/wp-content/uploads/2024/03/Idaho-river-1981-zuzeu.jpg",
+     "d": "Sun, 01 Nov 2026 23:01:34 +0000",
+     "len": ""
+    },
+    {
+     "t": "Paperezko Itsasoa",
+     "u": "https://podcast.eus/wp-content/uploads/2022/10/Paperezko-Itsasoa-1.jpg",
+     "d": "Sun, 01 Nov 2026 16:00:34 +0000",
+     "len": ""
+    },
+    {
+     "t": "Uste duzu zeure bikotekidea inoiz desleiala izan zaizula? (Leialtasuna Harremanetan III)",
+     "u": "https://podcast.eus/wp-content/uploads/2021/03/11-e1636661587740.jpeg",
+     "d": "Sun, 01 Nov 2026 15:00:39 +0000",
+     "len": ""
+    },
+    {
+     "t": "Putzutik Plazara",
+     "u": "https://podcast.eus/wp-content/uploads/2022/10/putzutik-plazara-3-e1666797051614.jpg",
+     "d": "Sun, 01 Nov 2026 09:30:30 +0000",
+     "len": ""
+    },
+    {
+     "t": "Santxikorrota “Bardeetan libre” [Euskal Gaizkileak seriea]",
+     "u": "https://podcast.eus/wp-content/uploads/2022/02/euskal-gaizkileak-saltxikorrota-3-04.jpg",
+     "d": "Sat, 31 Oct 2026 23:04:00 +0000",
+     "len": ""
+    },
+    {
+     "t": "Sakamantekas “Lautadako hiltzailea” [Euskal Gaizkileak seriea]",
+     "u": "https://podcast.eus/wp-content/uploads/2022/02/euskal-gaizkileak-sakamantekas-3-03.jpg",
+     "d": "Sat, 31 Oct 2026 23:03:00 +0000",
+     "len": ""
+    },
+    {
+     "t": "Jaungoikotxiki “Mairu gipuzkoarra” [Euskal Gaizkileak seriea]",
+     "u": "https://podcast.eus/wp-content/uploads/2022/02/euskal-gaizkileak-jaungoikotxiki-3-01.jpg",
+     "d": "Sat, 31 Oct 2026 23:02:25 +0000",
+     "len": ""
+    }
+   ]
+  },
+  "https://bloga.tropela.eus/category/podcastak/?feed=rss2": {
+   "t": "Podcastak – Tropela.eus bloga",
+   "desc": "Euskara, teknologia eta txirrindularitza",
+   "eps": [
+    {
+     "t": "589 Tropela.eus podcastak: Xabier Berasategi (EUS)",
+     "u": "https://dts.podtrac.com/redirect.mp3/https://podcastak.s3.eu-west-1.amazonaws.com/tropela/589_Tropela_2026_Xabier_Berasategi.mp3",
+     "d": "Mon, 26 Oct 2026 21:35:55 +0000",
+     "len": "44:18"
+    },
+    {
+     "t": "588 Tropela.eus podcastak: 2026ko Munduko Txapelketak",
+     "u": "https://dts.podtrac.com/redirect.mp3/https://podcastak.s3.eu-west-1.amazonaws.com/tropela/588_Tropela_2026_Munduko_Txapelketak.mp3",
+     "d": "Thu, 17 Sep 2026 21:35:08 +0000",
+     "len": "55:48"
+    },
+    {
+     "t": "587 Tropela.eus podcastak: 2026ko Espainiako Vuelta",
+     "u": "https://dts.podtrac.com/redirect.mp3/https://podcastak.s3.eu-west-1.amazonaws.com/tropela/587_Tropela_2026_Espainiako_Vuelta.mp3",
+     "d": "Wed, 19 Aug 2026 18:36:34 +0000",
+     "len": "1:03:14"
+    },
+    {
+     "t": "586 Tropela.eus podcastak: 2026ko Frantziako Tourra",
+     "u": "https://dts.podtrac.com/redirect.mp3/https://podcastak.s3.eu-west-1.amazonaws.com/tropela/586_Tropela_2026_Frantziako_Tourra.mp3",
+     "d": "Wed, 01 Jul 2026 23:05:35 +0000",
+     "len": "1:39:15"
+    },
+    {
+     "t": "585 Tropela.eus podcastak: 2026ko Italiako Giroa",
+     "u": "https://dts.podtrac.com/redirect.mp3/podcastak.s3.eu-west-1.amazonaws.com/tropela/585_Tropela_2026_Italiako_Giroa.mp3",
+     "d": "Wed, 06 May 2026 05:36:42 +0000",
+     "len": "1:16:07"
+    },
+    {
+     "t": "584 Tropela.eus podcastak: 2026ko Paris-Roubaix",
+     "u": "https://dts.podtrac.com/redirect.mp3/https://podcastak.s3.eu-west-1.amazonaws.com/tropela/584_Tropela_2026_Paris-Roubaix.mp3",
+     "d": "Wed, 08 Apr 2026 14:23:19 +0000",
+     "len": "1:07:15"
+    },
+    {
+     "t": "583 Tropela.eus podcastak: 2026ko Itzulia",
+     "u": "https://dts.podtrac.com/redirect.mp3/https://podcastak.s3.eu-west-1.amazonaws.com/tropela/583_Tropela_2026_Itzulia.mp3",
+     "d": "Fri, 03 Apr 2026 09:17:48 +0000",
+     "len": "36:00"
+    },
+    {
+     "t": "582 Tropela.eus podcastak: 2026ko Flandriako Tourra",
+     "u": "https://dts.podtrac.com/redirect.mp3/https://podcastak.s3.eu-west-1.amazonaws.com/tropela/582_Tropela_2026_Flandriako_Tourra.mp3",
+     "d": "Fri, 03 Apr 2026 08:05:45 +0000",
+     "len": "39:51"
+    },
+    {
+     "t": "581 Tropela.eus podcastak: 2026ko Strade Bianche",
+     "u": "https://dts.podtrac.com/redirect.mp3/https://podcastak.s3.eu-west-1.amazonaws.com/tropela/581_Tropela_2026_Strade_Bianche.mp3",
+     "d": "Fri, 06 Mar 2026 08:08:10 +0000",
+     "len": "2:09:04"
+    },
+    {
+     "t": "580 Tropela.eus podcastak: 2025eko Espainiako Vuelta",
+     "u": "https://dts.podtrac.com/redirect.mp3/https://podcastak.s3.eu-west-1.amazonaws.com/tropela/580_Tropela_2025_Espainiako_Vuelta.mp3",
+     "d": "Thu, 21 Aug 2025 06:46:36 +0000",
+     "len": "1:07:35"
+    },
+    {
+     "t": "579 Tropela.eus podcastak: 2025eko Frantziako Tourra",
+     "u": "https://dts.podtrac.com/redirect.mp3/https://podcastak.s3.eu-west-1.amazonaws.com/tropela/579_Tropela_2025_Frantziako_Tourra.mp3",
+     "d": "Wed, 02 Jul 2025 06:08:41 +0000",
+     "len": "1:26:21"
+    },
+    {
+     "t": "578 Tropela.eus podcastak: 2025eko Italiako Giroa",
+     "u": "https://dts.podtrac.com/redirect.mp3/https://podcastak.s3.eu-west-1.amazonaws.com/tropela/578_Tropela_2025_Italiako_Giroa.mp3",
+     "d": "Sat, 03 May 2025 22:37:51 +0000",
+     "len": "1:19:07"
+    },
+    {
+     "t": "577 Tropela.eus podcastak: 2025eko Paris-Roubaix",
+     "u": "https://dts.podtrac.com/redirect.mp3/https://podcastak.s3.eu-west-1.amazonaws.com/tropela/577_Tropela_2025_Paris-Roubaix.mp3",
+     "d": "Thu, 10 Apr 2025 04:31:43 +0000",
+     "len": "40:19"
+    },
+    {
+     "t": "576 Tropela.eus podcastak: 2025eko Flandriako Tourra eta Itzulia",
+     "u": "https://dts.podtrac.com/redirect.mp3/https://podcastak.s3.eu-west-1.amazonaws.com/tropela/576_Tropela_2025_Flandria_Itzulia.mp3",
+     "d": "Thu, 03 Apr 2025 21:34:24 +0000",
+     "len": "44:02"
+    },
+    {
+     "t": "575 Tropela.eus podcastak: 2025eko Paris-Niza",
+     "u": "https://dts.podtrac.com/redirect.mp3/https://podcastak.s3.eu-west-1.amazonaws.com/tropela/575_Tropela.eus_podcastak_2025eko_Paris-Niza.mp3",
+     "d": "Fri, 07 Mar 2025 20:43:59 +0000",
+     "len": "1:07:58"
+    },
+    {
+     "t": "574 Tropela.eus podcastak: 2025eko Strade Bianche",
+     "u": "https://dts.podtrac.com/redirect.mp3/https://podcastak.s3.eu-west-1.amazonaws.com/tropela/574_Tropela_2025_Strade_Bianche.mp3",
+     "d": "Wed, 05 Mar 2025 22:09:27 +0000",
+     "len": "48:16"
+    },
+    {
+     "t": "573 Tropela.eus podcastak: 2025eko UAEko Tourra",
+     "u": "https://dts.podtrac.com/redirect.mp3/https://podcastak.s3.eu-west-1.amazonaws.com/tropela/573_Tropela_2025eko_UAEko_Tourra.mp3",
+     "d": "Thu, 13 Feb 2025 22:07:22 +0000",
+     "len": "30:56"
+    },
+    {
+     "t": "572 Tropela.eus podcastak: 2024ko Espainiako Vuelta",
+     "u": "https://dts.podtrac.com/redirect.mp3/https://podcastak.s3.eu-west-1.amazonaws.com/tropela/572_Tropela_2024ko_Espainiako_Vuelta.mp3",
+     "d": "Wed, 14 Aug 2024 22:54:17 +0000",
+     "len": "1:23:52"
+    },
+    {
+     "t": "571 Tropela.eus podcastak: 2024ko Frantziako Tourra",
+     "u": "https://dts.podtrac.com/redirect.mp3/https://podcastak.s3.eu-west-1.amazonaws.com/tropela/571_Tropela_2024ko_Frantzuako_Tourra.mp3",
+     "d": "Wed, 26 Jun 2024 22:40:38 +0000",
+     "len": "1:29:44"
+    },
+    {
+     "t": "570 Tropela.eus podcastak: 2024ko Dauphine Kriteriuma",
+     "u": "https://dts.podtrac.com/redirect.mp3/https://podcastak.s3.eu-west-1.amazonaws.com/tropela/570_Tropela_2024ko_Dauphine_Kriteriuma.mp3",
+     "d": "Thu, 30 May 2024 22:23:44 +0000",
+     "len": "41:24"
+    }
+   ]
+  }
+ }
+}
