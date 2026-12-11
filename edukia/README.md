@@ -27,3 +27,9 @@
 4. `ex` is an **original** short sentence written by the task. Never copy text from the articles. Store only the title and the link to each article.
 5. For an esaera, `gap` must be one word that appears in `eu`.
 6. Validate the JSON before pushing.
+
+## Also updated daily by the same workflow
+
+- **Eguneko bertsoa**: each day gets a `bertso` object (`t` text, `a` author, `y` year, `w` title, `g` glossary `[[eu, es], …]`, `url`) taken verbatim from Basque Wikisource. Only authors who died more than 80 years ago (public domain) or anonymous folk bertsos; `bertsoak.txt` lists the pages already used so they are not repeated.
+- **Podcastak**: `podcastak.json` caches the last episodes of each podcast feed (GUAU, Podcast.eus, Tropela) so the web version can play them (browsers cannot read those RSS feeds directly).
+- If today's words already exist, a later run keeps them (to preserve the player's progress) and only fills what is missing; run the workflow with `force` to regenerate everything.
