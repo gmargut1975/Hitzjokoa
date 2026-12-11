@@ -31,7 +31,7 @@ CATS = ["Etxea", "Janaria", "Gorputza", "Animaliak", "Denbora", "Jendea", "Hiria
 SITES = [
     ("Berria", "https://www.berria.eus/", r"https://www\.berria\.eus/[a-z0-9\-/]+_\d+_102\.html"),
     ("Argia", "https://www.argia.eus/", r"https://www\.argia\.eus/albistea/[a-z0-9\-]+"),
-    ("Naiz", "https://www.naiz.eus/eu", r"https://www\.naiz\.eus/eu/info/(?:noticia|albistea)/\d{8}/[a-z0-9\-]+"),
+    ("Naiz", "https://www.naiz.eus/eu", r"https://www\.naiz\.eus/eu/info/albistea/\d{8}/[a-z0-9\-]+"),
     ("EITB", "https://www.eitb.eus/eu/", r"https://www\.eitb\.eus/eu/[a-z0-9\-/]+/osoa/\d+/[a-z0-9\-]+/"),
 ]
 
@@ -62,6 +62,14 @@ def paragraphs(page):
     ps = [re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", p))).strip()
           for p in re.findall(r"(?is)<p[^>]*>(.*?)</p>", page)]
     return "\n".join(p for p in ps if len(p) > 60)
+
+
+def basque(text):
+    """Euskarazkoa den egiaztatzeko: gaztelaniazko hitz ohikoak gutxi izan behar dira."""
+    w = re.findall(r"\w+", text.lower())
+    es = sum(1 for x in w if x in {"el", "la", "los", "las", "que", "del", "por", "para", "con", "una", "se"})
+    eu = sum(1 for x in w if x in {"eta", "da", "du", "dute", "ere", "bat", "dira", "zuen", "egin", "baina", "ez"})
+    return eu > 2 * es
 
 
 def section(url):
@@ -95,7 +103,7 @@ def news_articles(per_site=3, total=5):
             if pub and pub not in OK_DATES:
                 continue
             text = paragraphs(page)
-            if len(text) < 700:
+            if len(text) < 700 or not basque(text):
                 continue
             title = meta(page, "og:title") or re.sub(r"\s+", " ", html.unescape(
                 (re.search(r"(?is)<title>(.*?)</title>", page) or [None, url])[1])).strip()
@@ -166,8 +174,16 @@ def ask_model(articles, known_sample, avoid):
                 raw = get("https://models.github.ai/inference/chat/completions", data=body, timeout=120,
                           headers={"Authorization": f"Bearer {TOKEN}", "Content-Type": "application/json",
                                    "Accept": "application/json"})
-                content = json.loads(raw)["choices"][0]["message"]["content"]
+                try:
+                    content = json.loads(raw)["choices"][0]["message"]["content"] or ""
+                except Exception:
+                    raise ValueError(f"erantzun arraroa: {raw[:400]!r}")
                 content = re.sub(r"^```(?:json)?|```$", "", content.strip()).strip()
+                if not content.startswith("{"):
+                    m = re.search(r"\{.*\}", content, re.S)
+                    if not m:
+                        raise ValueError(f"JSONik ez: {content[:400]!r} / {raw[:300]!r}")
+                    content = m.group(0)
                 log(f"[IA] {model}: erantzuna jaso da")
                 return json.loads(content)
             except urllib.error.HTTPError as e:
