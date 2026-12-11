@@ -634,6 +634,8 @@ function wDiff(i){
 }
 function wScore(i){return wDiff(i)+(status(i)==="fail"?3:0)+((i.maila||1)-1)*2}
 function crescendo(list){return list.map(i=>[i,wScore(i)+Math.random()*2.5]).sort((a,b)=>a[1]-b[1]).map(x=>x[0])}
+/* Partida bakoitzean ikasi gabeko hitz GUZTIAK galdetzen dira (huts egindakoak eta berriak); gutxi badira, errepasoarekin 10era arte betetzen da */
+function roundN(list){return Math.max(Math.min(10,list.length),list.filter(i=>status(i)!=="ok").length)}
 function pending(list){return{fail:list.filter(i=>status(i)==="fail").length,fresh:list.filter(i=>status(i)==="new").length}}
 
 /* ---------- NAV ---------- */
@@ -696,7 +698,7 @@ function renderHome(){
     <button class="mode hero champ" data-mode="surv"><span class="ic">${ic("crown")}</span><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><b>Txapelketa</b><span>Amaierarik gabe, 10 segundo galdera bakoitzeko (edo gero eta gutxiago, aukeran). 3 bizitza, segida-biderkatzailea eta laguntzak. Noraino iritsiko zara?</span><span class="rec">Errekorra: ${S.survBest||0} puntu</span></div></button>
     ${(()=>{const d=(S.daily||{})[today()];return `<button class="mode daily${d?" done":""}" data-mode="daily" style="grid-column:1/-1;flex-direction:row;align-items:center;gap:14px;min-height:0"><span class="ic">${ic(d?"check":"cal")}</span><div style="display:flex;flex-direction:column;gap:2px;min-width:0"><b>Eguneko erronka</b><span>${(()=>{const n=dailyInfo();return (d?`Gaur eginda: ${d.right} asmatze · ${d.score} puntu. `:"")+(n.tot?`${n.nn} hitz berri, ${n.nf} huts egindako, ${n.ne} esaera eta 4 aditz-forma edo deklinabide (gehienez ${DAILY_MAX}). Badakizkizunak ez dira aterako.`:"Gaurkoa eginda! Bihar hitz berriak izango dituzu.")})()}</span></div></button>`})()}
     <div class="mode" style="grid-column:1/-1;gap:12px">
-      <button data-mode="write" style="display:flex;align-items:center;gap:14px;text-align:left;color:inherit"><span class="ic">${ic("clock")}</span><div style="display:flex;flex-direction:column;gap:2px"><b>Erlojupean</b><span>10 hitz erlojuaren kontra, ${BASE_S+(S.extraS||0)} segundo bakoitzeko. Edozein esanahi zuzenek balio du.</span></div></button>
+      <button data-mode="write" style="display:flex;align-items:center;gap:14px;text-align:left;color:inherit"><span class="ic">${ic("clock")}</span><div style="display:flex;flex-direction:column;gap:2px"><b>Erlojupean</b><span>Ikasi gabeko hitz guztiak erlojuaren kontra, ${BASE_S+(S.extraS||0)} segundo bakoitzeko. Edozein esanahi zuzenek balio du.</span></div></button>
       ${S.extraS?`<button type="button" class="small-link" id="resettime" style="align-self:flex-start">Denbora: ${BASE_S+S.extraS} s · 10 s-ra itzuli</button>`:""}
       <label class="chk" for="shrink"><input type="checkbox" id="shrink" ${S.shrink?"checked":""}> Denbora murriztu zailtasuna igo ahala (gutxienez 5 s)</label>
     </div>
@@ -743,7 +745,7 @@ function start(mode,go){
   if(type==="esaera"&&!list.some(i=>status(i)!=="ok")){toast("Maila honetako esaera guztiak badakizkizu! Igo mailaz esaera berriak ikasteko.");return}
   const minN = mode==="cards"||mode==="write"?1:4;
   if(list.length<minN){toast(type==="esaera"?"Gehitu gutxienez 4 esaera":"Gai honek gutxienez 4 hitz behar ditu");return}
-  const n = mode==="cards"?Math.min(15,list.length):Math.min(10,list.length);
+  const n = mode==="cards"?Math.min(15,list.length):mode==="quiz"?roundN(list):Math.min(10,list.length);
   const qs=pick(list,n,type==="esaera"||mode==="cards");
   G={mode,list,qs,i:0,hearts:maxHearts(),maxH:maxHearts(),combo:0,xp:0,right:0,missed:[]};
   touchStreak(); save(); renderGame();
@@ -1104,7 +1106,7 @@ function startTyped(mode){
   if(mode==="write"&&["all","today","daily"].includes(S.cat)&&pool("word").filter(i=>status(i)!=="ok").length<10) renewWords(true);
   const list = pool("word");
   if(!list.length){toast("Gai honek ez du hitzik");return}
-  const n = mode==="surv"?Infinity:Math.min(10,list.length);
+  const n = mode==="surv"?Infinity:mode==="write"?roundN(list):Math.min(10,list.length);
   G={mode,list,qs:mode==="surv"?[]:(mode==="daily"?list:pick(list,n)),total:n,i:0,hearts:maxHearts(),maxH:maxHearts(),sinceGram:0,combo:0,xp:0,right:0,missed:[],freeze:1,fast:0,
      dir: mode==="daily"?dailyDir():S.dir};
   touchStreak(); save();
@@ -1639,7 +1641,7 @@ function lvlProgress(l=S.lvl){
   const es=esaerak().filter(i=>!i.mine&&(i.maila||1)===l), eOk=es.filter(i=>status(i)==="ok").length, eNeed=Math.max(1,Math.min(es.length,Math.ceil(es.length*.6)));
   const lp=LP(l), mOk=GOAL_MODES.filter(([m])=>lp.modes[m]).length;
   const rows=[
-    {k:"words",t:"Hitzak",d:"Hitz bat ikasita dago 3 aldiz jarraian asmatzen duzunean",ok:Math.min(wOk,wNeed),need:wNeed,go:"quiz",u:"hitz"},
+    {k:"words",t:"Hitzak",d:"Hitz bat ikasita dago bi egun desberdinetan asmatzen duzunean",ok:Math.min(wOk,wNeed),need:wNeed,go:"quiz",u:"hitz"},
     {k:"esa",t:"Esaerak",d:"Ikasi maila honetako esaerak",ok:es.length?Math.min(eOk,eNeed):1,need:eNeed,go:"esaera",u:"esaera"},
     {k:"conj",t:"Aditzak",d:"Jokatu aditzak ondo Gramatikan",ok:Math.min(lp.conj,10),need:10,go:"gram:conj",u:"aditz"},
     {k:"decl",t:"Deklinabidea",d:"Deklinatu hitzak ondo Gramatikan",ok:Math.min(lp.decl,10),need:10,go:"gram:decl",u:"deklinabide"},
@@ -2240,7 +2242,7 @@ function renderProg(){
   const hard=seen.filter(i=>P(i.id).w>0).sort((a,b)=>(P(b.id).w-P(b.id).r)-(P(a.id).w-P(a.id).r)).slice(0,8);
   const cats=[...new Set(all.map(i=>i.cat))];
   $("#app").innerHTML=topBar()+`
-  <section style="display:flex;flex-direction:column;gap:4px"><h2 style="font-size:26px">Aurrerapena</h2><p class="sub" style="margin:0">Hitz bat ikasitzat jotzen da 3 aldiz jarraian asmatzen duzunean.</p></section>
+  <section style="display:flex;flex-direction:column;gap:4px"><h2 style="font-size:26px">Aurrerapena</h2><p class="sub" style="margin:0">Hitz bat ikasitzat jotzen da bi egun desberdinetan asmatzen duzunean.</p></section>
   <div class="stats"><div class="stat"><b>${learned}</b><span>Ikasita</span></div><div class="stat"><b>${S.survBest||0}</b><span>Errekorra</span></div><div class="stat"><b>${S.best}</b><span>Segida onena</span></div></div>
   <section class="panel"><div class="level-row"><div class="eyebrow">Dominak</div><span class="sub">${Object.keys(S.medals).length}/${MEDALS.length}</span></div>
     <div class="medals">${MEDALS.map(([id,n,d])=>`<div class="medal${S.medals[id]?" on":""}"><svg><use href="#i-medal"/></svg><b>${esc(n)}</b><span>${esc(d)}</span></div>`).join("")}</div>
