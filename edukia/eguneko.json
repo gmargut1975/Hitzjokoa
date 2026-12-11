@@ -904,151 +904,157 @@
    ],
    "words": [
     {
-     "eu": "argipena",
-     "es": "la aclaración",
-     "cat": "Gizartea",
+     "eu": "inposatu",
+     "es": "imponer",
+     "cat": "Politika",
      "maila": 4,
-     "ex": "Irakasleak argipen guztiak eman zizkigun azterketa hasi baino lehen."
+     "ex": "Irakasleak ez du etxeko lan berririk inposatu nahi."
     },
     {
-     "eu": "zigorgabetasuna",
-     "es": "la impunidad",
+     "eu": "zapalkuntza",
+     "es": "la opresión",
      "cat": "Politika",
      "maila": 5,
-     "ex": "Kriminalek ez dute inoiz zigorgabetasunik izan behar herrialde demokratiko batean."
+     "ex": "Herri txikiek zapalkuntza horren aurka egin zuten borroka."
     },
     {
-     "eu": "zuhurtzia",
-     "es": "la prudencia",
+     "eu": "ondorioztatu",
+     "es": "concluir",
+     "cat": "Zientzia",
+     "maila": 4,
+     "ex": "Ikertzaileek datu berrietatik informazio garrantzitsua ondorioztatu dute."
+    },
+    {
+     "eu": "arakatu",
+     "es": "escudriñar",
+     "cat": "Kultura",
+     "maila": 4,
+     "ex": "Txakurrak basoko bazter guztiak arakatu ditu goizean."
+    },
+    {
+     "eu": "ikusmoldea",
+     "es": "el punto de vista",
+     "cat": "Kultura",
+     "maila": 4,
+     "ex": "Gurasoek ikusmolde desberdina dute hezkuntzaren inguruan."
+    },
+    {
+     "eu": "ebatzi",
+     "es": "resolver",
+     "cat": "Politika",
+     "maila": 4,
+     "ex": "Epaileak auzi konplikatua azkar ebatzi du gaur."
+    },
+    {
+     "eu": "enbaxadorea",
+     "es": "el embajador",
+     "cat": "Politika",
+     "maila": 4,
+     "ex": "Enbaxadorea atzerriko ordezkariekin elkartu da gaur arratsaldean."
+    },
+    {
+     "eu": "apaldu",
+     "es": "atenuar",
      "cat": "Sentimenduak",
      "maila": 4,
-     "ex": "Zuhurtzia handiz jokatu behar dugu egoera zail honen aurrean."
+     "ex": "Euriak kaleko zarata guztiak apaldu ditu azkenean."
     },
     {
-     "eu": "gaitasuna",
-     "es": "la capacidad",
-     "cat": "Zientzia",
+     "eu": "baliogabetu",
+     "es": "anular",
+     "cat": "Politika",
      "maila": 4,
-     "ex": "Gazte horrek gaitasun handia du hizkuntzak oso azkar ikasteko."
+     "ex": "Epaitegiak bileran hartutako erabaki nagusia baliogabetu du."
     },
     {
-     "eu": "iraultzea",
-     "es": "la reversión",
+     "eu": "sareratu",
+     "es": "marcar",
      "cat": "Kirola",
-     "maila": 5,
-     "ex": "Markagailua iraultzea lortu zuten azken minutuetan jokalari guztiek."
+     "maila": 4,
+     "ex": "Aurrelariak baloia atean sareratu du azken minutuan."
     },
     {
-     "eu": "gehiegikeria",
-     "es": "el exceso",
+     "eu": "areagotu",
+     "es": "intensificar",
      "cat": "Gizartea",
      "maila": 4,
-     "ex": "Prezioen gehiegikeria salatu zuten herritarrek plaza nagusian egindako protestan."
+     "ex": "Negua hurbiltzean hotzak gehiago areagotu du bere eragina."
     },
     {
-     "eu": "gaitzetsi",
-     "es": "condenar",
-     "cat": "Politika",
-     "maila": 5,
-     "ex": "Udalak gogor gaitzetsi zuen gauean gertatutako eraso bortitza."
-    },
-    {
-     "eu": "babesa",
-     "es": "el amparo",
+     "eu": "baieztapena",
+     "es": "la afirmación",
      "cat": "Gizartea",
      "maila": 4,
-     "ex": "Erakunde publikoen babesa behar dute egoera zailean dauden pertsonek."
+     "ex": "Zuzendariaren baieztapenak langile guztiak lasaitu ditu azkenean."
     },
     {
-     "eu": "ustelkeria",
-     "es": "la corrupción",
-     "cat": "Politika",
-     "maila": 5,
-     "ex": "Politikarien ustelkeria salatu zuten kazetari gazteek egunkari nagusian."
-    },
-    {
-     "eu": "bidegabekeria",
-     "es": "la injusticia",
-     "cat": "Gizartea",
-     "maila": 4,
-     "ex": "Bidegabekeria handia iruditu zitzaigun langile guztiak kaleratzea."
-    },
-    {
-     "eu": "bikaintasuna",
-     "es": "la excelencia",
-     "cat": "Kultura",
-     "maila": 5,
-     "ex": "Musikari gazteak bikaintasunez jo zuen bere biolina kontzertu hartan."
-    },
-    {
-     "eu": "eztabaidagarria",
-     "es": "lo debatible",
-     "cat": "Gizartea",
-     "maila": 4,
-     "ex": "Neurri berriaren eraginkortasuna oso eztabaidagarria da adituen artean."
-    },
-    {
-     "eu": "aurrekaririk",
-     "es": "el precedente",
-     "cat": "Gizartea",
-     "maila": 5,
-     "ex": "Epaimahaiak aurrekaririk gabeko erabakia hartu zuen goizean."
-    },
-    {
-     "eu": "hausnarketa",
-     "es": "la reflexión",
-     "cat": "Zientzia",
-     "maila": 4,
-     "ex": "Sakona izan zen irakasleak gelan proposatu zuen hausnarketa."
-    },
-    {
-     "eu": "errenta",
-     "es": "la renta",
-     "cat": "Ekonomia",
+     "eu": "izorratu",
+     "es": "fastidiar",
+     "cat": "Sentimenduak",
      "maila": 3,
-     "ex": "Familia askok laguntza publikoa jasotzen dute urteko errenta txikia dutelako."
+     "ex": "Mugikorra lurrera erortzean erabat izorratu zaio pantaila."
     },
     {
-     "eu": "larrialdia",
-     "es": "la emergencia",
+     "eu": "okertu",
+     "es": "empeorar",
      "cat": "Osasuna",
      "maila": 3,
-     "ex": "Osasun larrialdia piztu zen herrian gaixotasun berri baten erruz."
+     "ex": "Ospitaleko gaixoen egoera nabarmen okertu da gaur."
     },
     {
-     "eu": "ahalegin",
-     "es": "el esfuerzo",
+     "eu": "ezabatu",
+     "es": "borrar",
      "cat": "Ikasketak",
-     "maila": 3,
-     "ex": "Ahalegin handia egin beharko duzu azterketa zail hau gainditzeko."
+     "maila": 2,
+     "ex": "Ikasleak arbelean zegoen ariketa zaila ezabatu du."
     },
     {
-     "eu": "arrakasta",
-     "es": "el éxito",
-     "cat": "Kultura",
+     "eu": "bolada",
+     "es": "la racha",
+     "cat": "Kirola",
      "maila": 3,
-     "ex": "Antzezlan berriak arrakasta itzela izan zuen antzoki nagusian."
+     "ex": "Taldeak bolada ona aprobetxatu nahi du garaipena lortzeko."
     },
     {
-     "eu": "garrantzia",
-     "es": "la importancia",
-     "cat": "Gizartea",
+     "eu": "neurketa",
+     "es": "el encuentro",
+     "cat": "Kirola",
      "maila": 3,
-     "ex": "Irakurtzeak duen garrantzia azpimarratu zuen idazleak hitzaldian."
+     "ex": "Larunbateko neurketa oso lehiatua eta zirraragarria izan zen."
     },
     {
-     "eu": "zoriontasuna",
-     "es": "la felicidad",
-     "cat": "Sentimenduak",
+     "eu": "jardunaldia",
+     "es": "la jornada",
+     "cat": "Kirola",
      "maila": 3,
-     "ex": "Familiaren ondoan egoteak ematen du benetako zoriontasuna."
+     "ex": "Txapelketako azken jardunaldia oso urdurigarria izan da zaleentzat."
+    },
+    {
+     "eu": "sailkapena",
+     "es": "la clasificación",
+     "cat": "Kirola",
+     "maila": 3,
+     "ex": "Taldeak sailkapenaren goialdean jarraitzen du hiru puntuei esker."
+    },
+    {
+     "eu": "jaurtiketa",
+     "es": "el lanzamiento",
+     "cat": "Kirola",
+     "maila": 3,
+     "ex": "Jokalariak jaurtiketa bikaina egin du zelaiaren erditik."
     }
    ],
    "esaerak": [
     {
-     "eu": "Eskuak garbitu",
-     "es": "Lavarse las manos",
-     "gap": "garbitu",
+     "eu": "Aurpegi zuriketa",
+     "es": "Lavado de cara",
+     "gap": "zuriketa",
+     "maila": 3
+    },
+    {
+     "eu": "Jabe egin",
+     "es": "Hacerse dueño",
+     "gap": "jabe",
      "maila": 3
     }
    ]

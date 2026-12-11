@@ -55,8 +55,10 @@ antolatu
 antzerkia
 antzezlana
 apala
+apaldu
 aparteko orduak
 apirila
+arakatu
 araudia
 arazoa
 ardia
@@ -64,6 +66,7 @@ ardoa
 arduraduna
 arduratsua
 are gehiago
+areagotu
 argazkia
 argia
 argipena
@@ -103,6 +106,7 @@ aukerakoa
 aulkia
 aurkeztu
 aurkitu
+aurpegi zuriketa
 aurpegia
 aurre egin
 aurrean
@@ -129,6 +133,7 @@ babarrunak
 babesa
 babesgabea
 bai
+baieztapena
 baieztatu
 baimena
 baina
@@ -137,6 +142,7 @@ bakea
 baldintza
 baldintzak
 baliabidea
+baliogabetu
 baratxuria
 barazkiak
 baretu
@@ -216,6 +222,7 @@ bizikidetza
 bizilaguna
 bizipena
 bizkarra
+bolada
 borroka
 bortitza
 bost
@@ -245,6 +252,7 @@ distira egiten duen guztia ez da urrea
 dohaintza
 duintasuna
 ebakuntza
+ebatzi
 ebazpena
 edan
 ederra
@@ -279,6 +287,7 @@ emakumea
 eman
 emanaldia
 emaztea
+enbaxadorea
 enpresa
 entzun
 epea
@@ -339,6 +348,7 @@ ez
 ez dago presarik
 ez dago txarrik onik ez dakarrenik
 ez horregatik
+ezabatu
 ezagutu
 ezagutza
 ezina ekinez egina
@@ -501,6 +511,7 @@ ikerketa
 ikurra
 ikusi
 ikusi eta ikasi
+ikusmoldea
 ikuspegia
 ilargia
 ile-apaintzailea
@@ -513,6 +524,7 @@ industrialdea
 ingurumena
 inkesta
 inoiz
+inposatu
 irabazia
 iradoki
 iragarkia
@@ -544,16 +556,20 @@ izeba
 izena
 izena duenak izana du
 izendatu
+izorratu
 izotza
 izutu
+jabe egin
 jaia
 jaiki
 jakintza
 jan
+jardunaldia
 jarrera
 jaso
 jatetxea
 jatorra
+jaurtiketa
 jauzia
 jazarpena
 jendea
@@ -691,6 +707,7 @@ nekatuta
 nekazaria
 nekea
 neska
+neurketa
 noiz
 nola
 nolako aita
@@ -712,6 +729,7 @@ oiloa
 oina
 oinarria
 oinetakoak
+okertu
 okindegia
 olioa
 on egin!
@@ -719,6 +737,7 @@ ona
 onartu
 ondo ibili!
 ondorioa
+ondorioztatu
 oniritzia
 oporrak
 oposizioa
@@ -775,6 +794,7 @@ sagarra
 sagua
 saiatu
 saihestu
+sailkapena
 sailkatu
 saioa
 salatu
@@ -783,6 +803,7 @@ saldu
 salmenta
 sarbidea
 sardexka
+sareratu
 sarri
 sartu
 segurtasuna
@@ -873,6 +894,7 @@ zakarra
 zalantza
 zalantzan jarri
 zaldia
+zapalkuntza
 zaurgarritasuna
 zauria
 zazpi
