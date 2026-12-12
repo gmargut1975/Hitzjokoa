@@ -1278,7 +1278,36 @@
      "gap": "ala",
      "maila": 3
     }
-   ]
+   ],
+   "bertso": {
+    "t": "Ongi penakin askaturikan\nzure gerritik besua,\nez zait aztuko nola esan nizun\n«Nere maitetxo gozua!\nZorionaren ekartzallia,\nizar amoriosua,\nzu adoratzen igaroko det\nnere bizitza osua!",
+    "a": "Bilintx",
+    "y": "1862",
+    "w": "Juramentuba",
+    "g": [
+     [
+      "penakin",
+      "con pena (penarekin)"
+     ],
+     [
+      "besua",
+      "el brazo (besoa)"
+     ],
+     [
+      "ez zait aztuko",
+      "no se me olvidará (ez zait ahaztuko)"
+     ],
+     [
+      "ekartzallia",
+      "la que trae (ekartzailea)"
+     ],
+     [
+      "osua",
+      "entera (osoa)"
+     ]
+    ],
+    "url": "https://eu.wikisource.org/wiki/Juramentuba"
+   }
   }
  ]
 }
