@@ -99,6 +99,7 @@ atea
 aterpea
 atsekabea
 atzean
+atzerapausoa
 atzerritarra
 atzo
 aukera
@@ -132,7 +133,9 @@ azukrea
 babarrunak
 babesa
 babesgabea
+badaezpada
 bai
+bai ala bai
 baieztapena
 baieztatu
 baimena
@@ -147,6 +150,7 @@ baratxuria
 barazkiak
 baretu
 barre egin
+barreiatu
 baserria
 basoa
 bat
@@ -215,6 +219,7 @@ bikaintasuna
 bikotea
 bilakatu
 bilatu
+bilduma
 bilera
 bitartekoa
 bizi izan
@@ -229,6 +234,7 @@ bost
 bost axola
 bukatu
 bulegoa
+bulkada
 bultzatu
 buru-belarri
 burua
@@ -307,6 +313,7 @@ erosahalmena
 erosi
 erraza
 erreklamazioa
+errekuntza
 errenta
 erreparatu
 erretiroa
@@ -335,6 +342,7 @@ eskuz esku
 esnatu
 esnea
 estua
+etenaldia
 etengailua
 etorri
 etsi
@@ -343,8 +351,10 @@ etxean otso
 etzi
 euren kabuz
 euria
+euritea
 euskaltegia
 ez
+ez da lan samurra
 ez dago presarik
 ez dago txarrik onik ez dakarrenik
 ez horregatik
@@ -393,6 +403,7 @@ garrantzia
 garratza
 gastua
 gatazka
+gatazkatsua
 gatza
 gaua
 gaur
@@ -410,6 +421,7 @@ gerra
 gertakaria
 gidaria
 giltza
+giltzarria
 gizartea
 gizona
 gizontasuna
@@ -440,6 +452,7 @@ hankaz gora
 haragia
 harategia
 harmaila
+harrabotsa
 harria
 harritu
 harroa
@@ -541,6 +554,7 @@ irratia
 irrika
 irristada
 irten
+irudipena
 iruzurra
 ispilua
 isuna
@@ -605,7 +619,9 @@ kontratua
 kontsulta
 kontzertua
 kooperatiba
+korapilatsua
 korrika egin
+kostata
 kultura
 kutsadura
 labana
@@ -618,6 +634,7 @@ lan-istripua
 lan-merkatua
 lan-poltsa
 lanaldia
+langa
 langabezia
 langilea
 lankidea
@@ -634,9 +651,11 @@ lau
 legea
 lehen
 lehenetsi
+lehengaia
 lehengusua
 lehia
 lehiaketa
+lehiakorra
 lehiatu
 lehortea
 leihoa
@@ -710,6 +729,7 @@ neska
 neurketa
 noiz
 nola
+nola edo hala
 nolako aita
 nolako egurra
 nolanahi ere
@@ -809,6 +829,7 @@ sartu
 segurtasuna
 sei
 semea
+sena
 senarra
 sendagaia
 sendagilea
@@ -827,6 +848,7 @@ suhiltzailea
 sukaldaria
 sukaldea
 sukarra
+sukoia
 susmoa
 sustatu
 taberna
@@ -931,4 +953,5 @@ zuhurra
 zuhurtzia
 zur eta lur geratu
 zuria
+zurruna
 zuzendaritza

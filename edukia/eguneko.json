@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-11",
+ "updated": "2026-12-12",
  "days": [
   {
    "date": "2026-12-06",
@@ -1087,6 +1087,198 @@
     ],
     "url": "https://eu.wikisource.org/wiki/Txepetxa"
    }
+  },
+  {
+   "date": "2026-12-12",
+   "sources": [
+    {
+     "site": "Naiz (Gaur8)",
+     "title": "Baterien altxorra eta etorkizunerako erronkak",
+     "url": "https://gaur8.naiz.eus/info_gaur8/20261212/baterien-altxorraeta-etorkizunerakoerronkak"
+    },
+    {
+     "site": "Naiz (Gaur8)",
+     "title": "Lana eta bizitza, oreka vs integrazioa",
+     "url": "https://gaur8.naiz.eus/info_gaur8/20261212/lana-eta-bizitza-oreka-vs-integrazioa"
+    },
+    {
+     "site": "Naiz (Gaur8)",
+     "title": "Segurtasuna edo ordena",
+     "url": "https://gaur8.naiz.eus/info_gaur8/20261212/segurtasuna-edo-ordena"
+    },
+    {
+     "site": "Berria",
+     "title": "Gaur irekiko ditu ateak Abu Dhabiko Guggenheim museoak",
+     "url": "https://www.berria.eus/kultura/gaur-irekiko-ditu-ateak-abu-dhabiko-guggenheim-museoak_2167855_102.html"
+    },
+    {
+     "site": "Argia",
+     "title": "Langa berri bat gainditu du munduak, azaroko tenperaturak bi graduz emendaturik",
+     "url": "https://www.argia.eus/albistea/langa-berri-bat-gainditu-du-munduak-azaroko-tenperaturak-bi-graduz-emendaturik"
+    }
+   ],
+   "words": [
+    {
+     "eu": "zurruna",
+     "es": "rígido",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Arau zurrunek ez diote inori laguntzen bulegoan."
+    },
+    {
+     "eu": "atzerapausoa",
+     "es": "el retroceso",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Lege berria atzerapauso handia izan da emakumeentzat."
+    },
+    {
+     "eu": "giltzarria",
+     "es": "la piedra angular",
+     "cat": "Ekonomia",
+     "maila": 5,
+     "ex": "Konfiantza da proiektu osoaren giltzarria."
+    },
+    {
+     "eu": "lehiakorra",
+     "es": "competitivo",
+     "cat": "Ekonomia",
+     "maila": 3,
+     "ex": "Gure enpresak prezio lehiakorrak eskaintzen ditu."
+    },
+    {
+     "eu": "etenaldia",
+     "es": "la pausa",
+     "cat": "Lanbideak",
+     "maila": 4,
+     "ex": "Bilera luzearen erdian etenaldi labur bat egin dugu."
+    },
+    {
+     "eu": "badaezpada",
+     "es": "por si acaso",
+     "cat": "Gizartea",
+     "maila": 3,
+     "ex": "Badaezpada, aterkia hartu dut gaur goizean."
+    },
+    {
+     "eu": "sena",
+     "es": "el instinto",
+     "cat": "Sentimenduak",
+     "maila": 4,
+     "ex": "Amaren senak esan zion zerbait gaizki zihoala."
+    },
+    {
+     "eu": "bulkada",
+     "es": "el impulso",
+     "cat": "Sentimenduak",
+     "maila": 4,
+     "ex": "Lehen bulkadan oihu egiteko gogoa izan nuen."
+    },
+    {
+     "eu": "irudipena",
+     "es": "la impresión",
+     "cat": "Sentimenduak",
+     "maila": 4,
+     "ex": "Norbaitek jarraitzen ninduen irudipena nuen."
+    },
+    {
+     "eu": "errekuntza",
+     "es": "la combustión",
+     "cat": "Zientzia",
+     "maila": 5,
+     "ex": "Errekuntza motorrak gutxituz joango dira hirietan."
+    },
+    {
+     "eu": "lehengaia",
+     "es": "la materia prima",
+     "cat": "Ekonomia",
+     "maila": 4,
+     "ex": "Lehengaiaren prezioa bikoiztu egin da aurten."
+    },
+    {
+     "eu": "sukoia",
+     "es": "inflamable",
+     "cat": "Zientzia",
+     "maila": 5,
+     "ex": "Gai sukoiak sutik urrun gorde behar dira."
+    },
+    {
+     "eu": "barreiatu",
+     "es": "dispersar",
+     "cat": "Zientzia",
+     "maila": 4,
+     "ex": "Haizeak kea herri osoan barreiatu du."
+    },
+    {
+     "eu": "gatazkatsua",
+     "es": "conflictivo",
+     "cat": "Politika",
+     "maila": 5,
+     "ex": "Auzo gatazkatsu hartan inork ez zuen hitz egin nahi."
+    },
+    {
+     "eu": "korapilatsua",
+     "es": "enrevesado",
+     "cat": "Kultura",
+     "maila": 5,
+     "ex": "Eleberriaren argumentua korapilatsuegia iruditu zait."
+    },
+    {
+     "eu": "harrabotsa",
+     "es": "el alboroto",
+     "cat": "Gizartea",
+     "maila": 5,
+     "ex": "Ikasleen harrabotsa korridore osoan entzuten zen."
+    },
+    {
+     "eu": "kostata",
+     "es": "a duras penas",
+     "cat": "Kultura",
+     "maila": 4,
+     "ex": "Kostata, baina azkenean mendi gailurrera iritsi gara."
+    },
+    {
+     "eu": "bilduma",
+     "es": "la colección",
+     "cat": "Kultura",
+     "maila": 2,
+     "ex": "Aitonak zigiluen bilduma ederra du."
+    },
+    {
+     "eu": "euritea",
+     "es": "el aguacero",
+     "cat": "Ingurumena",
+     "maila": 4,
+     "ex": "Bat-bateko euriteak kaleak urez bete ditu."
+    },
+    {
+     "eu": "langa",
+     "es": "la barrera",
+     "cat": "Ingurumena",
+     "maila": 3,
+     "ex": "Langa altxatu arte itxaron behar izan dugu."
+    }
+   ],
+   "esaerak": [
+    {
+     "eu": "Ez da lan samurra",
+     "es": "No es tarea fácil",
+     "gap": "samurra",
+     "maila": 4
+    },
+    {
+     "eu": "Nola edo hala",
+     "es": "De una u otra manera",
+     "gap": "hala",
+     "maila": 3
+    },
+    {
+     "eu": "Bai ala bai",
+     "es": "Sí o sí",
+     "gap": "ala",
+     "maila": 3
+    }
+   ]
   }
  ]
 }
