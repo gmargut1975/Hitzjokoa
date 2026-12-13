@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-12",
+ "updated": "2026-12-13",
  "days": [
   {
    "date": "2026-12-06",
@@ -1308,6 +1308,193 @@
     ],
     "url": "https://eu.wikisource.org/wiki/Juramentuba"
    }
+  },
+  {
+   "date": "2026-12-13",
+   "sources": [
+    {
+     "site": "Naiz (Gara)",
+     "title": "Iker Aristuren bizitza omendu dute lagunek eta senideek",
+     "url": "https://naiz.eus/fr/hemeroteca/gara/editions/2026-12-13/hemeroteca_articles/iker-aristuren-bizitza-omendu-dute-lagunek-eta-senideek"
+    },
+    {
+     "site": "Naiz (7K)",
+     "title": "Zine bideak",
+     "url": "https://www.naiz.eus/en/hemeroteca/7k/editions/2026-12-13/hemeroteca_articles/zine-bideak"
+    },
+    {
+     "site": "Naiz",
+     "title": "UEMAk aurtengo balantze gazi-gozoa egin du eta erakundeen konpromiso falta kritikatu du",
+     "url": "https://naiz.eus/info/noticia/20261212/uemak-aurtengo-balantze-gazi-gozoa-egin-du-eta-erakundeen-konpromiso-falta-kritikatu-du"
+    },
+    {
+     "site": "Naiz (Gara)",
+     "title": "Arazoa eta konponbidea",
+     "url": "https://naiz.eus/eu/hemeroteca/gara/editions/2026-12-12/hemeroteca_articles/arazoa-eta-konponbidea"
+    }
+   ],
+   "words": [
+    {
+     "eu": "malkoa",
+     "es": "la lágrima",
+     "cat": "Sentimenduak",
+     "maila": 2,
+     "ex": "Malko bat erori zitzaion masailean behera."
+    },
+    {
+     "eu": "besarkada",
+     "es": "el abrazo",
+     "cat": "Sentimenduak",
+     "maila": 2,
+     "ex": "Amonak besarkada estu bat eman zidan geltokian."
+    },
+    {
+     "eu": "begirada",
+     "es": "la mirada",
+     "cat": "Gorputza",
+     "maila": 3,
+     "ex": "Haren begirada beldurtiak dena esaten zuen."
+    },
+    {
+     "eu": "abiada",
+     "es": "la velocidad",
+     "cat": "Zientzia",
+     "maila": 3,
+     "ex": "Trenak abiada handian zeharkatu zuen zubia."
+    },
+    {
+     "eu": "irentsi",
+     "es": "tragar",
+     "cat": "Gorputza",
+     "maila": 3,
+     "ex": "Pilula urarekin irentsi behar duzu."
+    },
+    {
+     "eu": "amesgaiztoa",
+     "es": "la pesadilla",
+     "cat": "Sentimenduak",
+     "maila": 3,
+     "ex": "Gauean amesgaizto batek esnatu ninduen."
+    },
+    {
+     "eu": "sustraia",
+     "es": "la raíz",
+     "cat": "Ingurumena",
+     "maila": 3,
+     "ex": "Haritzaren sustraiak lur azpian zabaltzen dira."
+    },
+    {
+     "eu": "gainbehera",
+     "es": "el declive",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Herriko dendak gainbeheran daude azken urteotan."
+    },
+    {
+     "eu": "basamortua",
+     "es": "el desierto",
+     "cat": "Ingurumena",
+     "maila": 4,
+     "ex": "Basamortuan egunez bero eta gauez hotz egiten du."
+    },
+    {
+     "eu": "bakartia",
+     "es": "solitario",
+     "cat": "Sentimenduak",
+     "maila": 4,
+     "ex": "Mendiko baserri bakarti batean bizi da aitona."
+    },
+    {
+     "eu": "zama",
+     "es": "la carga",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Etxeko lanen zama ez da berdin banatzen."
+    },
+    {
+     "eu": "pairatu",
+     "es": "padecer",
+     "cat": "Osasuna",
+     "maila": 4,
+     "ex": "Urte askoan gaixotasun luze bat pairatu zuen."
+    },
+    {
+     "eu": "xurgatu",
+     "es": "absorber",
+     "cat": "Zientzia",
+     "maila": 4,
+     "ex": "Belakiak ur guztia xurgatu du."
+    },
+    {
+     "eu": "korapilatu",
+     "es": "enredar",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Gezur batek egoera are gehiago korapilatu zuen."
+    },
+    {
+     "eu": "halabeharra",
+     "es": "la fatalidad",
+     "cat": "Kultura",
+     "maila": 5,
+     "ex": "Halabeharrez, biak tren berean elkartu ziren."
+    },
+    {
+     "eu": "oinazea",
+     "es": "el tormento",
+     "cat": "Osasuna",
+     "maila": 5,
+     "ex": "Hortzetako oinazeak ez zion lo egiten utzi."
+    },
+    {
+     "eu": "amarauna",
+     "es": "la telaraña",
+     "cat": "Animaliak",
+     "maila": 5,
+     "ex": "Leihoaren ertzean amaraun handi bat dago."
+    },
+    {
+     "eu": "atsotitza",
+     "es": "el refrán",
+     "cat": "Kultura",
+     "maila": 5,
+     "ex": "Aitonak atsotitz zahar bat zuen egoera guztietarako."
+    },
+    {
+     "eu": "galbidea",
+     "es": "la perdición",
+     "cat": "Gizartea",
+     "maila": 5,
+     "ex": "Jokoa izan zen haren galbidea."
+    },
+    {
+     "eu": "erdietsi",
+     "es": "lograr",
+     "cat": "Gizartea",
+     "maila": 5,
+     "ex": "Ahalegin handiz erdietsi zuten akordioa."
+    }
+   ],
+   "esaerak": [
+    {
+     "eu": "Berandu baino lehen",
+     "es": "Antes de que sea tarde",
+     "gap": "berandu",
+     "maila": 3
+    },
+    {
+     "eu": "Ildo horretan",
+     "es": "En esa línea",
+     "gap": "ildo",
+     "maila": 4
+    },
+    {
+     "eu": "Bide batez",
+     "es": "Por cierto",
+     "gap": "batez",
+     "maila": 3
+    }
+   ]
   }
  ]
 }

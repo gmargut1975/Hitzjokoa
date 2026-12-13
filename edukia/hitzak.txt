@@ -2,6 +2,7 @@ abeltzaina
 abendua
 aberatsa
 abestu
+abiada
 abokatua
 abuztua
 adarra jo
@@ -48,6 +49,8 @@ alkandora
 altua
 ama
 amaitu
+amarauna
+amesgaiztoa
 amona
 anaia
 antolakundea
@@ -98,6 +101,7 @@ astuna
 atea
 aterpea
 atsekabea
+atsotitza
 atzean
 atzerapausoa
 atzerritarra
@@ -141,6 +145,7 @@ baieztatu
 baimena
 baina
 bainugela
+bakartia
 bakea
 baldintza
 baldintzak
@@ -151,6 +156,7 @@ barazkiak
 baretu
 barre egin
 barreiatu
+basamortua
 baserria
 basoa
 bat
@@ -166,6 +172,7 @@ bederatzi
 begi-bistan
 begia
 begiak ikusten ez duena
+begirada
 begirunea
 behia
 behin batean
@@ -180,6 +187,7 @@ beldurra
 beltza
 benetan
 berandu
+berandu baino lehen
 beraz
 berdea
 berdintasuna
@@ -194,6 +202,7 @@ berriz
 berrogei
 bertan behera utzi
 bertaratu
+besarkada
 besarkatu
 besoa
 bestalde
@@ -208,6 +217,7 @@ bi
 bi hitzetan
 bidaia
 bidali
+bide batez
 bidea
 bidegabea
 bidegabekeria
@@ -306,6 +316,7 @@ erakundea
 eraman
 erantzukizuna
 erantzun
+erdietsi
 erizain laguntzailea
 erizaina
 erlea
@@ -378,12 +389,14 @@ finalaurrekoa
 fruta
 funtsa
 futbola
+gainbehera
 gainera
 gaitasuna
 gaitzetsi
 gaixoa
 gaixotasuna
 gakoa
+galbidea
 galdategia
 galdetu
 galdu
@@ -443,6 +456,7 @@ gutuna
 gutxiago
 haizea
 hala ere
+halabeharra
 hamabi
 hamaika
 hamar
@@ -527,6 +541,7 @@ ikusi eta ikasi
 ikusmoldea
 ikuspegia
 ilargia
+ildo horretan
 ile-apaintzailea
 ilea
 iloba
@@ -548,6 +563,7 @@ irakurri
 iraultzea
 iraunkortasuna
 ireki
+irentsi
 iritzia
 irizpidea
 irratia
@@ -620,6 +636,7 @@ kontsulta
 kontzertua
 kooperatiba
 korapilatsua
+korapilatu
 korrika egin
 kostata
 kultura
@@ -681,6 +698,7 @@ mahaia
 maiatza
 maitasuna
 maite izan
+malkoa
 maltzurra
 mamua
 manifestazioa
@@ -748,6 +766,7 @@ oilaskoa
 oiloa
 oina
 oinarria
+oinazea
 oinetakoak
 okertu
 okindegia
@@ -787,6 +806,7 @@ ostirala
 otsaila
 otsoa
 otu
+pairatu
 parkea
 parte hartu
 patata
@@ -851,6 +871,7 @@ sukarra
 sukoia
 susmoa
 sustatu
+sustraia
 taberna
 taularatu
 teilatua
@@ -904,6 +925,7 @@ utzi
 uztaila
 uztartu
 xumea
+xurgatu
 zabala
 zahar hitza
 zaharra
@@ -916,6 +938,7 @@ zakarra
 zalantza
 zalantzan jarri
 zaldia
+zama
 zapalkuntza
 zaurgarritasuna
 zauria
