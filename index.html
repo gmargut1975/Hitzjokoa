@@ -250,6 +250,11 @@ body:not(.has-bg) #bgcred,body:has(#layer .game) #bgcred,body.has-player #bgcred
 @keyframes wfly{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-10px) rotate(3deg)}}
 @keyframes zin{from{opacity:0}to{opacity:1}}
 /* --- itxura alaiagoa --- */
+.igoak{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;background:var(--surface);border-radius:18px;padding:8px 6px;box-shadow:var(--shadow)}
+.igoak .ig{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;text-align:center}.igoak .ig .mendi{width:24px;height:24px}
+.igoak .ig b{font-family:var(--display);font-size:17px;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--lc)}
+.igoak .ig small{max-width:100%;font-size:10px;font-weight:700;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.igoak .ig.zero{opacity:.45}.igoak .ig.zero b{color:var(--muted)}
 .hello{display:flex;align-items:flex-end;gap:10px;animation:rise .5s both}
 .hello .txuri{width:84px;flex:none}
 .bubble{position:relative;flex:1;background:var(--surface);border-radius:20px 20px 20px 6px;padding:12px 14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:2px}
@@ -665,7 +670,7 @@ function renderHome(){
   const todayN=DAILY.filter(d=>d.day===today()).length;
   if(DAILY.length) cats.splice(1,0,["daily","Egunekoak",DAILY.length]);
   if(todayN) cats.splice(1,0,["today","Gaurkoak",todayN]);
-  $("#app").innerHTML = topBar()+`
+  $("#app").innerHTML = topBar()+igoBar()+`
   ${(()=>{const n=dailyInfo(),st=S.streak||0;return `<section class="hello">${txuri(n.tot?"happy":"joy","bob")}<div class="bubble"><b>${greet()}</b><span>${n.tot?`Gaur ${n.nn} hitz berri, ${n.ne} esaera eta aditz-formak dituzu zain.`:"Gaurkoa eginda! Bihar eduki berria izango duzu."}${st>1?` ${st} egun jarraian!`:""}</span></div></section>`})()}
   ${zamHero()}
   ${replayCards()}
@@ -1659,7 +1664,7 @@ function missingText(p){
   if(!m.length) return "Dena prest! Hurrengo partidaren amaieran mailaz igoko zara.";
   return "Falta zaizu: "+(m.length>1?m.slice(0,-1).join(", ")+" eta "+m[m.length-1]:m[0])+".";
 }
-function checkLevelUp(){let up=false;while(S.lvl<5&&lvlProgress().done){S.lvlDone=S.lvlDone||{};S.lvlDone[S.lvl]=today();S.lvl++;up=true}if(up){S.maxLvl=Math.max(S.maxLvl||1,S.lvl);S.diff=1;S.dmax[S.lvl]=Math.max(1,S.dmax[S.lvl]||1);ensureDaily();save();syncSettings()}return up}
+function checkLevelUp(){let up=false;while(S.lvl<5&&lvlProgress().done){S.lvlDone=S.lvlDone||{};S.lvlDone[S.lvl]=today();igo(S.lvl);S.lvl++;up=true}if(S.lvl===5&&!(S.lvlDone||{})[5]&&lvlProgress(5).done){S.lvlDone=S.lvlDone||{};S.lvlDone[5]=today();igo(5);G&&(G.summit=5)}if(up){S.maxLvl=Math.max(S.maxLvl||1,S.lvl);S.diff=1;S.dmax[S.lvl]=Math.max(1,S.dmax[S.lvl]||1);ensureDaily();save();syncSettings()}return up}
 /* Oinarrizkoa ez den maila batean hasi: aurreko mailak saltatzen dira, baina beti itzul zaitezke haietara */
 function askJump(l){
   const box=$("#jump"); if(!box) return;
@@ -1721,6 +1726,7 @@ function endGame(){
   let stepped=false;
   if(!lost&&G.mode!=="cards"&&total>=8&&G.right/total>=.8&&S.diff<3&&S.diff>=(S.dmax[S.lvl]||1)){S.diff++;S.dmax[S.lvl]=S.diff;stepped=true}
   const leveled=checkLevelUp();
+  const climbed=G.replay&&!lost?G.replay:(G.summit||0), climbN=climbed?(G.replay&&!lost?igo(G.replay):S.igoak[5]):0;
   save();
   const missed=[...new Map(G.missed.map(m=>[m.id,m])).values()];
   const title = G.mode==="surv"?(record?"Errekor berria!":"Amaitu da!"):lost?"Bizitzarik gabe!":G.right===total?"Perfektua!":"Amaituta!";
@@ -1734,6 +1740,7 @@ function endGame(){
      ${(G.slow||0)>=3&&(S.extraS||0)<10?`<div class="lvlup slowbox"><small>Denbora gehiago?</small><span>Erantzuteko denbora gehiago behar duzula dirudi. ${BASE_S+(S.extraS||0)+5} segundo nahi dituzu galdera bakoitzeko?</span><button class="big" id="moretime" type="button">Bai, +5 segundo</button></div>`:""}
      ${G.easyN?`<p class="sub" style="margin:0">${G.easyN} hitz «erraz» markatu dira: beste egun batean behin errepasatuko dituzu, eta orduan ikasitzat joko dira.</p>`:""}
      ${goalNew&&!leveled?`<div class="lvlup"><small>Erronka beteta</small><b>${goalNew}</b><span>Maila-bideko joko bat gehiago osatu duzu.</span></div>`:""}
+     ${climbed?`<div class="lvlup"><small>Tontorrera iritsi zara</small><b>${mendiIc(MAILA_COL[climbed])} ${MAILA_NAMES[climbed]}</b><span>${climbN}. aldiz igo duzu mendi hau.</span></div>`:""}
      ${stepped&&!leveled?`<div class="lvlup"><small>Zailtasuna igo da</small><b>${["Normala","Zaila","Oso zaila"][S.diff-1]}</b><span>Hurrengo partidak zailagoak izango dira.</span></div>`:""}
      ${leveled?`<div class="lvlup">${txuri("joy","dance")}<small>Maila berria · ${MAILA_KOL[S.lvl]}</small><b>${mendiIc(MAILA_COL[S.lvl])} ${MAILA_NAMES[S.lvl]}</b><span>Hitz zailagoak desblokeatu dira${S.lvl>=4?" eta Txapelketa azkarragoa da":""}. Zailtasuna Normala mailatik hasiko da berriro.</span></div>`:(()=>{const p=lvlProgress();return S.lvl<5?`<p class="sub" style="margin:0">${MAILA_NAMES[S.lvl+1].split(" ")[0]} mailarantz: % ${p.pct} eginda. ${missingText(p)}</p>`:""})()}
      <div class="stats" style="width:100%"><div class="stat"><b>+${G.xp}</b><span>${G.mode==="surv"?"Puntuak":"XP"}</span></div><div class="stat"><b>${G.right}</b><span>Ondo</span></div><div class="stat"><b>${G.fast}</b><span>Tximistak</span></div></div>
@@ -2571,6 +2578,10 @@ function zamBg(){
 /* ---------- OSATUTAKO MAILAK BERRIRO: hurrengo egunetik aurrera, egunean behin, eduki berriarekin ---------- */
 const REPLAY_MAX=35;
 if(!S.lvlDone){S.lvlDone={};for(let l=1;l<(S.lvl||1);l++)S.lvlDone[l]="2000-01-01"}
+/* Igoerak: mendi bakoitzera zenbat aldiz igo zaren (maila osatzea = lehen igoera; «Igo berriro» txanda bizitzarik galdu gabe amaitzea = beste igoera bat) */
+if(!S.igoak){S.igoak={};Object.keys(S.lvlDone).forEach(l=>S.igoak[l]=1)}
+function igo(l){S.igoak=S.igoak||{};S.igoak[l]=(S.igoak[l]||0)+1;return S.igoak[l]}
+function igoBar(){const g=S.igoak||{};return `<section class="igoak" aria-label="Mendi bakoitzera igotako aldiak">${[1,2,3,4,5].map(l=>{const n=g[l]||0,m=MAILA_NAMES[l].split(" ")[0];return `<span class="ig${n?"":" zero"}" style="--lc:${MAILA_COL[l]}" title="${m}: ${n} aldiz igota">${mendiIc(MAILA_COL[l])}<b>${n}</b><small>${m}</small></span>`}).join("")}</section>`}
 function replayOpen(){return Object.keys(S.lvlDone||{}).map(Number).filter(l=>l<S.lvl&&S.lvlDone[l]<today()&&(S.replayDay||{})[l]!==today()).sort((a,b)=>b-a)}
 function replayItems(L,dry){
   const known=new Set(words().map(w=>w.id)), used=new Set(Object.values(S.unl||{}).flat());
