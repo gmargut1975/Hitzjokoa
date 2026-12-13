@@ -1494,7 +1494,36 @@
      "gap": "batez",
      "maila": 3
     }
-   ]
+   ],
+   "bertso": {
+    "t": "Oi, Euskal Herri, eder maitea!\nhara hemen zure semea,\nbere lurrari mun egitera,\nbeste gabe etorria.\nZuregatikan emango nuke\npozik, bai, nere bizia;\nbeti zuretzat hil arteraino\ngorputz ta arima guztia.",
+    "a": "Jose Maria Iparragirre",
+    "y": "egilea †1881",
+    "w": "Hara nun diran",
+    "g": [
+     [
+      "mun egitera",
+      "a darle un beso (mu egitera)"
+     ],
+     [
+      "beste gabe",
+      "sin más"
+     ],
+     [
+      "Zuregatikan",
+      "por ti (zuregatik)"
+     ],
+     [
+      "nere",
+      "mi (nire)"
+     ],
+     [
+      "hil arteraino",
+      "hasta morir (hil arte)"
+     ]
+    ],
+    "url": "https://eu.wikisource.org/wiki/Hara_nun_diran"
+   }
   }
  ]
 }
