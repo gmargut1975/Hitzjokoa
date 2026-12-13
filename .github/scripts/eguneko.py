@@ -523,7 +523,7 @@ def main():
     if not changed or not day.get("words"):
         print("Ez dago hitz edo bertso berririk." + (" Podcastak eguneratuta." if notes else ""))
         return 0
-    feed["days"] = sorted([d for d in feed["days"] if d["date"] != DATE] + [day], key=lambda d: d["date"])[-30:]
+    feed["days"] = sorted([d for d in feed["days"] if d["date"] != DATE] + [day], key=lambda d: d["date"])  # corpusa: egun guztiak gordetzen dira
     feed["updated"] = DATE
     with open(FEED, "w", encoding="utf-8") as f:
         json.dump(feed, f, indent=1, ensure_ascii=False)

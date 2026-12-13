@@ -15,7 +15,7 @@
 
 - `maila`: 1 Jaizkibel (A1) · 2 Larrun (A2) · 3 Anboto (B1) · 4 Aizkorri (B2) · 5 Auñamendi (C1).
 - `cat`: Etxea, Janaria, Gorputza, Animaliak, Denbora, Jendea, Hiria, Lanbideak, Aisia, Sentimenduak, Ekonomia, Gizartea, Politika, Kultura, Kirola, Ingurumena, Osasuna, Zientzia, Ikasketak.
-- Keep the last 30 days in `days` (oldest are removed).
+- Keep every day in `days`: nothing is removed, so the file grows into a corpus of all the words added so far.
 - `hitzak.txt`: every word already in the game (lowercase, one per line). Never add a word that is already listed; add the new ones to it.
 
 ## Rules for the daily task
