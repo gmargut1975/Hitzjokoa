@@ -11,6 +11,7 @@ ados
 adostasuna
 afaria
 agerian utzi
+agerraldia
 agian
 agintaldia
 agiria
@@ -27,6 +28,7 @@ ahoa bete hortz geratu
 ahoz aho
 ahulgunea
 aintzat hartu
+aipamena
 aireportua
 aita
 aitona
@@ -62,6 +64,7 @@ apaldu
 aparteko orduak
 apirila
 arakatu
+arantza
 araudia
 arazoa
 ardia
@@ -124,8 +127,10 @@ aurrekontua
 ausarta
 ausaz
 autobusa
+auzitegia
 auzoa
 auzolana
+aza
 azaroa
 azeria
 azkarra
@@ -231,6 +236,7 @@ bilakatu
 bilatu
 bilduma
 bilera
+bisigua
 bitartekoa
 bizi izan
 bizikidetza
@@ -240,6 +246,7 @@ bizkarra
 bolada
 borroka
 bortitza
+bortxaketa
 bost
 bost axola
 bukatu
@@ -256,6 +263,7 @@ burukada
 buruz buru
 buruz ikasi
 dagoeneko
+danborrada
 deialdia
 deitu
 denbora urrea da
@@ -280,6 +288,7 @@ egin
 egitaraua
 egitasmoa
 egoitza
+egoitzi
 egongela
 egonkortasuna
 eguerdia
@@ -358,6 +367,7 @@ etengailua
 etorri
 etsi
 etxea
+etxea leihotik bota
 etxean otso
 etzi
 euren kabuz
@@ -372,10 +382,12 @@ ez horregatik
 ezabatu
 ezagutu
 ezagutza
+ezezaguna
 ezina ekinez egina
 ezinbestekoa
 ezinegona
 ezkerrean
+ezkontza
 ezkutatu
 ezpainak
 eztabaida
@@ -386,6 +398,7 @@ familia
 familia-medikua
 farmazia
 finalaurrekoa
+froga
 fruta
 funtsa
 futbola
@@ -412,6 +425,7 @@ garbitu
 gardentasuna
 garestia
 garra
+garraioa
 garrantzia
 garratza
 gastua
@@ -484,6 +498,7 @@ hegazkina
 helburua
 helegitea
 herenegun
+herra
 herria
 herritarra
 hezkuntza
@@ -556,6 +571,7 @@ inposatu
 irabazia
 iradoki
 iragarkia
+iragarpena
 iraila
 irakaslea
 irakatsi
@@ -813,6 +829,7 @@ patata
 patxadatsua
 pelikula
 pentsatu
+peritua
 plantilla
 platanoa
 pobrea
@@ -887,6 +904,7 @@ tristura
 txakur zaunkaria
 txakurra
 txanda
+txapela buruan ahotan baino
 txapelketa
 txarra
 txertoa
@@ -896,6 +914,7 @@ tximista
 txingorra
 txokolatea
 txoria
+txostena
 uda
 udaberria
 udala
@@ -924,6 +943,7 @@ ustelkeria
 utzi
 uztaila
 uztartu
+xahutu
 xumea
 xurgatu
 zabala
@@ -958,6 +978,7 @@ zerrenda
 zerua
 zibersegurtasuna
 zigorgabetasuna
+zigorra
 zikina
 zilegitasuna
 zintzoa
@@ -970,6 +991,7 @@ zoriontasuna
 zorra
 zorrotza
 zortzi
+zortzikotea
 zubia
 zuhaitza
 zuhurra

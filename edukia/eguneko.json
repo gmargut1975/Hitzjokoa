@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-13",
+ "updated": "2026-12-14",
  "days": [
   {
    "date": "2026-12-06",
@@ -1523,6 +1523,204 @@
      ]
     ],
     "url": "https://eu.wikisource.org/wiki/Hara_nun_diran"
+   }
+  },
+  {
+   "date": "2026-12-14",
+   "sources": [
+    {
+     "site": "Berria",
+     "title": "Gabonak",
+     "url": "https://www.berria.eus/iritzia/berben-poza/gabonak_2167843_102.html"
+    },
+    {
+     "site": "Berria",
+     "title": "28 urteko zigor eskaera, Internet bidez ezezagunei bere bikotekidea bortxatzea eskaintzeagatik",
+     "url": "https://www.berria.eus/euskal-herria/28-urteko-zigor-eskaera-internet-bidez-ezezagunei-bere-bikotekidea-bortxatzea-eskaintzeagatik_2167985_102.html"
+    },
+    {
+     "site": "Berria",
+     "title": "Nahiago dute txapela buruan ahotan baino",
+     "url": "https://www.berria.eus/kultura/nahiago-dute-txapela-buruan-ahotan-baino_2168019_102.html"
+    },
+    {
+     "site": "Argia",
+     "title": "Zortzi finalistak gogotsu eta prest daude igandean 12.000 lagunen aurrean aritzeko",
+     "url": "https://www.argia.eus/albistea/zortzi-finalistak-gogotsu-eta-prest-daude-igandean-12000-lagunen-aurrean-aritzeko"
+    }
+   ],
+   "words": [
+    {
+     "eu": "bisigua",
+     "es": "el besugo",
+     "cat": "Janaria",
+     "maila": 4,
+     "ex": "Aitonak bisigua erosi du gaur arratsaldean azokan."
+    },
+    {
+     "eu": "herra",
+     "es": "el rencor",
+     "cat": "Sentimenduak",
+     "maila": 4,
+     "ex": "Lagun zaharren artean ez da herrarik egon behar."
+    },
+    {
+     "eu": "xahutu",
+     "es": "derrochar",
+     "cat": "Ekonomia",
+     "maila": 4,
+     "ex": "Gazteak bere diru guztia xahutu zuen jaian."
+    },
+    {
+     "eu": "bortxaketa",
+     "es": "la violación",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Gizarteak gogor salatzen du mota honetako edozein bortxaketa."
+    },
+    {
+     "eu": "egoitzi",
+     "es": "imputar",
+     "cat": "Politika",
+     "maila": 5,
+     "ex": "Poliziak delitu larria egoitzi dio susmagarri berriari."
+    },
+    {
+     "eu": "auzitegia",
+     "es": "el tribunal",
+     "cat": "Politika",
+     "maila": 4,
+     "ex": "Epaileak auzitegia utzi du gaur arratsaldeko bostetan."
+    },
+    {
+     "eu": "peritua",
+     "es": "el perito",
+     "cat": "Lanbideak",
+     "maila": 4,
+     "ex": "Peritua etxera etorri da kalte guztiak neurtzeko."
+    },
+    {
+     "eu": "txostena",
+     "es": "el informe",
+     "cat": "Ikasketak",
+     "maila": 4,
+     "ex": "Irakasleak txostena irakurri du guztien aurrean gaur."
+    },
+    {
+     "eu": "zortzikotea",
+     "es": "el octeto",
+     "cat": "Kultura",
+     "maila": 4,
+     "ex": "Musika zortzikoteak abesti zoragarriak jo ditu emanaldian."
+    },
+    {
+     "eu": "aipamena",
+     "es": "la mención",
+     "cat": "Kultura",
+     "maila": 4,
+     "ex": "Idazleak aipamena egin dio bere lehengo magistruari."
+    },
+    {
+     "eu": "iragarpena",
+     "es": "la predicción",
+     "cat": "Denbora",
+     "maila": 4,
+     "ex": "Eguraldiaren iragarpena aztertu dugu mendira joan baino lehen."
+    },
+    {
+     "eu": "arantza",
+     "es": "la espina",
+     "cat": "Ingurumena",
+     "maila": 4,
+     "ex": "Mendi bidean nindoala arantza batek hanka zauritu dit."
+    },
+    {
+     "eu": "agerraldia",
+     "es": "la comparecencia",
+     "cat": "Politika",
+     "maila": 4,
+     "ex": "Alkateak presazko agerraldia egin du herritarren aurrean."
+    },
+    {
+     "eu": "aza",
+     "es": "la col",
+     "cat": "Janaria",
+     "maila": 3,
+     "ex": "Neguan aza gozoa jatea oso osasungarria dela diote."
+    },
+    {
+     "eu": "danborrada",
+     "es": "la tamborrada",
+     "cat": "Kultura",
+     "maila": 3,
+     "ex": "Donostian danborrada ikusgarria antolatzen dute urtero urtarrilean."
+    },
+    {
+     "eu": "ezkontza",
+     "es": "la boda",
+     "cat": "Gizartea",
+     "maila": 3,
+     "ex": "Datorren hilean lagun baten ezkontza ospatuko dugu herrian."
+    },
+    {
+     "eu": "ezezaguna",
+     "es": "el desconocido",
+     "cat": "Jendea",
+     "maila": 3,
+     "ex": "Kalea zeharkatzerakoan ezezaguna hurbildu zait bidea galdetzeko."
+    },
+    {
+     "eu": "froga",
+     "es": "la prueba",
+     "cat": "Ikasketak",
+     "maila": 3,
+     "ex": "Ikasle guztiak urduri daude biharko froga dela eta."
+    },
+    {
+     "eu": "zigorra",
+     "es": "la pena",
+     "cat": "Politika",
+     "maila": 3,
+     "ex": "Epaileak zigor bidezkoa jarri dio araua hausti duen gizonari."
+    },
+    {
+     "eu": "garraioa",
+     "es": "el transporte",
+     "cat": "Hiria",
+     "maila": 3,
+     "ex": "Hiri handian garraio publikoa erabiltzea oso erosoa da."
+    }
+   ],
+   "esaerak": [
+    {
+     "eu": "Etxea leihotik bota",
+     "es": "Tirar la casa por la ventana",
+     "gap": "leihotik",
+     "maila": 3
+    },
+    {
+     "eu": "Txapela buruan ahotan baino",
+     "es": "Mejor en la cabeza que en la boca",
+     "gap": "txapela",
+     "maila": 4
+    }
+   ],
+   "bertso": {
+    "t": "<pages\nheader=1\ntitle=\"Verso Berriac Ursula Juambeltz I Jarriac\"\nauthor=\"Pello Errota\"\nindex=\"Verso berriac Ursula Juambeltz-i jarriac.pdf\"\nfrom=1\nto=1 />",
+    "a": "Herri-bertsoa (anonimoa)",
+    "y": "herrikoia",
+    "w": "Verso Berriac Ursula Juambeltz I Jarriac",
+    "g": [
+     [
+      "Berriac",
+      "nuevos (berriak)"
+     ],
+     [
+      "Jarriac",
+      "dedicados o puestos (jarriak)"
+     ]
+    ],
+    "url": "https://eu.wikisource.org/wiki/Verso_Berriac_Ursula_Juambeltz_I_Jarriac"
    }
   }
  ]
