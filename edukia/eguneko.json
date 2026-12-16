@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-14",
+ "updated": "2026-12-16",
  "days": [
   {
    "date": "2026-12-06",
@@ -1721,6 +1721,216 @@
      ]
     ],
     "url": "https://eu.wikisource.org/wiki/Verso_Berriac_Ursula_Juambeltz_I_Jarriac"
+   }
+  },
+  {
+   "date": "2026-12-16",
+   "sources": [
+    {
+     "site": "Berria",
+     "title": "Izenak",
+     "url": "https://www.berria.eus/iritzia/berben-poza/izenak_2167995_102.html"
+    },
+    {
+     "site": "Berria",
+     "title": "Euskaldunen kontrako «lege zanpatzaileei» aurre egitera deitu du EHEk",
+     "url": "https://www.berria.eus/euskal-herria/euskaldunen-kontrako-lege-zanpatzaileei-aurre-egitera-deitu-du-ehek_2168107_102.html"
+    },
+    {
+     "site": "Berria",
+     "title": "Zerga alorreko neurriak ez ezik, aurrekontuak ere babestuko ditu Elkarrekin Arabak",
+     "url": "https://www.berria.eus/lurraldeak/araba/zerga-alorreko-neurriak-ez-ezik-aurrekontuak-ere-babestuko-ditu-elkarrekin-arabak_2168128_102.html"
+    },
+    {
+     "site": "Argia",
+     "title": "‘Vascuence’-aren legea baztertu eta ofizialtasun osoa lortzea aldarri legearen 40. urteurrenean",
+     "url": "https://www.argia.eus/albistea/ehek-herri-boterea-aktibatzeko-deia-eta-ofizialtasunaren-aldarria-egin-ditu-vascuence-aren-legetik-40-urtera"
+    }
+   ],
+   "words": [
+    {
+     "eu": "kolonizatzailea",
+     "es": "el colonizador",
+     "cat": "Politika",
+     "maila": 5,
+     "ex": "Historia liburuak kolonizatzailea zer den azaltzen du."
+    },
+    {
+     "eu": "zilegia",
+     "es": "legítimo",
+     "cat": "Politika",
+     "maila": 4,
+     "ex": "Eskatutako neurria guztiz zilegia dela esan du epaileak."
+    },
+    {
+     "eu": "zanpatzailea",
+     "es": "el opresor",
+     "cat": "Politika",
+     "maila": 5,
+     "ex": "Olerki horrek errege zanpatzailea zuela erakusten du."
+    },
+    {
+     "eu": "aitortza",
+     "es": "el reconocimiento",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Idazle gazteak aitortza zabala lortu du sariarekin."
+    },
+    {
+     "eu": "mailaketa",
+     "es": "la gradación",
+     "cat": "Gizartea",
+     "maila": 5,
+     "ex": "Irakasleak ikasleen mailaketa zehatza prestatu du."
+    },
+    {
+     "eu": "bizitokia",
+     "es": "la residencia",
+     "cat": "Etxea",
+     "maila": 4,
+     "ex": "Mendiko etxe berria beren bizitokia bihurtu da."
+    },
+    {
+     "eu": "alorra",
+     "es": "el ámbito",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Ikerlariak zientziaren alorra hobeto ezagutzen du."
+    },
+    {
+     "eu": "batzarkidea",
+     "es": "el juntero",
+     "cat": "Politika",
+     "maila": 4,
+     "ex": "Gure osaba batzarkidea da lurraldeko Batzar Nagusietan."
+    },
+    {
+     "eu": "forua",
+     "es": "el fuero",
+     "cat": "Politika",
+     "maila": 4,
+     "ex": "Herri zahar honek bere forua babestu du beti."
+    },
+    {
+     "eu": "gutxiengoa",
+     "es": "la minoría",
+     "cat": "Politika",
+     "maila": 4,
+     "ex": "Batzordean gutxiengoa ordezkatuta dagoela bermatu dute."
+    },
+    {
+     "eu": "aldundia",
+     "es": "la diputación",
+     "cat": "Politika",
+     "maila": 4,
+     "ex": "Aldundia errepide berria eraikitzen hasi da."
+    },
+    {
+     "eu": "ituna",
+     "es": "el pacto",
+     "cat": "Politika",
+     "maila": 4,
+     "ex": "Bi herrialdeek bake ituna sinatu berri dute."
+    },
+    {
+     "eu": "bultzada",
+     "es": "el impulso",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Ekimen berri honek bultzada handia eman dio herriari."
+    },
+    {
+     "eu": "egokitu",
+     "es": "adaptar",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Ikasleak azkar egokitu dira eskola berriaren ritmora."
+    },
+    {
+     "eu": "legedia",
+     "es": "la legislación",
+     "cat": "Politika",
+     "maila": 4,
+     "ex": "Abokatuak kontu handiz aztertu du herrialdeko legedia."
+    },
+    {
+     "eu": "izurdea",
+     "es": "el delfín",
+     "cat": "Animaliak",
+     "maila": 3,
+     "ex": "Uda honetan izurdea ikusi dugu itsaso zabalean."
+    },
+    {
+     "eu": "urteurrena",
+     "es": "el aniversario",
+     "cat": "Kultura",
+     "maila": 3,
+     "ex": "Gure elkarteak bere mendeurrenaren urteurrena ospatuko du."
+    },
+    {
+     "eu": "bozketa",
+     "es": "la votación",
+     "cat": "Politika",
+     "maila": 3,
+     "ex": "Bozketa bihar goizean egingo dela esan dute."
+    },
+    {
+     "eu": "baztertu",
+     "es": "descartar",
+     "cat": "Gizartea",
+     "maila": 3,
+     "ex": "Proiektu zahar hori erabat baztertu dute arkitektoek."
+    },
+    {
+     "eu": "sendoa",
+     "es": "sólido",
+     "cat": "Gizartea",
+     "maila": 3,
+     "ex": "Etxe berri honek egitura oso sendoa dauka."
+    }
+   ],
+   "esaerak": [
+    {
+     "eu": "Zer pentsatua eman",
+     "es": "Dar que pensar",
+     "gap": "pentsatua",
+     "maila": 3
+    },
+    {
+     "eu": "Ataka estuan utzi",
+     "es": "Poner en un aprieto",
+     "gap": "estuan",
+     "maila": 4
+    }
+   ],
+   "bertso": {
+    "t": "Haren mereximentiak\neztira hanbat handi,\nhartakoz behar günüke\ngaleretarat igorri.",
+    "a": "ezezaguna",
+    "y": "herrikoia",
+    "w": "Agardentegilea eta bere emaztea",
+    "g": [
+     [
+      "mereximentiak",
+      "sus méritos (merezimenduak)"
+     ],
+     [
+      "eztira",
+      "no son (ez dira)"
+     ],
+     [
+      "hartakoz",
+      "por eso, por tanto (horregatik)"
+     ],
+     [
+      "behar günüke",
+      "deberíamos (behar genuke)"
+     ],
+     [
+      "galeretarat",
+      "a las galeras (galeretara)"
+     ]
+    ],
+    "url": "https://eu.wikisource.org/wiki/Agardentegilea_eta_bere_emaztea"
    }
   }
  ]

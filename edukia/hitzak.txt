@@ -33,6 +33,7 @@ aireportua
 aita
 aitona
 aitortu
+aitortza
 akordioa
 akta
 akuilua
@@ -46,8 +47,10 @@ aldarrikatu
 aldatu
 alderdia
 aldizkaria
+aldundia
 alferra
 alkandora
+alorra
 altua
 ama
 amaitu
@@ -101,6 +104,7 @@ asteartea
 asteazkena
 astelehena
 astuna
+ataka estuan utzi
 atea
 aterpea
 atsekabea
@@ -166,6 +170,7 @@ baserria
 basoa
 bat
 bat-batean
+batzarkidea
 batzarra
 batzordea
 batzuetan
@@ -173,6 +178,7 @@ baxua
 bazka
 bazkaria
 bazterketa
+baztertu
 bederatzi
 begi-bistan
 begia
@@ -242,6 +248,7 @@ bizi izan
 bizikidetza
 bizilaguna
 bizipena
+bizitokia
 bizkarra
 bolada
 borroka
@@ -249,9 +256,11 @@ bortitza
 bortxaketa
 bost
 bost axola
+bozketa
 bukatu
 bulegoa
 bulkada
+bultzada
 bultzatu
 buru-belarri
 burua
@@ -289,6 +298,7 @@ egitaraua
 egitasmoa
 egoitza
 egoitzi
+egokitu
 egongela
 egonkortasuna
 eguerdia
@@ -398,6 +408,7 @@ familia
 familia-medikua
 farmazia
 finalaurrekoa
+forua
 froga
 fruta
 funtsa
@@ -468,6 +479,7 @@ greba
 gurasoak
 gutuna
 gutxiago
+gutxiengoa
 haizea
 hala ere
 halabeharra
@@ -592,6 +604,7 @@ ispilua
 isuna
 itsasoa
 itsusia
+ituna
 itxaron
 itxi
 itxiera
@@ -604,6 +617,7 @@ izena duenak izana du
 izendatu
 izorratu
 izotza
+izurdea
 izutu
 jabe egin
 jaia
@@ -641,6 +655,7 @@ kinka larrian egon
 kirola
 kiroldegia
 kolokan egon
+kolonizatzailea
 komuna
 konfiantza
 konponbidea
@@ -682,6 +697,7 @@ lasaia
 laster
 lau
 legea
+legedia
 lehen
 lehenetsi
 lehengaia
@@ -712,6 +728,7 @@ lotunea
 luzea
 mahaia
 maiatza
+mailaketa
 maitasuna
 maite izan
 malkoa
@@ -871,6 +888,7 @@ senarra
 sendagaia
 sendagilea
 sendatu
+sendoa
 sentitu
 sinadura
 sinatu
@@ -936,6 +954,7 @@ urrun
 urrutiko intxaurrak hamalau
 urtarrila
 urtea
+urteurrena
 urtez urte
 usaimena
 ustekabea
@@ -959,6 +978,7 @@ zalantza
 zalantzan jarri
 zaldia
 zama
+zanpatzailea
 zapalkuntza
 zaurgarritasuna
 zauria
@@ -970,6 +990,7 @@ zenbaki lehena
 zenbat
 zer
 zer moduz?
+zer pentsatua eman
 zerbitzaria
 zerbitzu publikoak
 zerga
@@ -980,6 +1001,7 @@ zibersegurtasuna
 zigorgabetasuna
 zigorra
 zikina
+zilegia
 zilegitasuna
 zintzoa
 zirrikitua
