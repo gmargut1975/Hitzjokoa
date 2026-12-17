@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "days": [
   {
    "date": "2026-12-06",
@@ -1931,6 +1931,210 @@
      ]
     ],
     "url": "https://eu.wikisource.org/wiki/Agardentegilea_eta_bere_emaztea"
+   }
+  },
+  {
+   "date": "2026-12-17",
+   "sources": [
+    {
+     "site": "Berria",
+     "title": "Sekretuak",
+     "url": "https://www.berria.eus/iritzia/berben-poza/sekretuak_2168134_102.html"
+    },
+    {
+     "site": "Berria",
+     "title": "Iruzur susmoengatik, Europako Fiskaltzak Polizia bidali du Voxen egoitzara",
+     "url": "https://www.berria.eus/mundua/iruzur-akusazioen-harira-europako-fiskaltzak-voxen-egoitzara-bidali-du-polizia_2168211_102.html"
+    },
+    {
+     "site": "Berria",
+     "title": "Gizon bat atxilotu dute Tuteran, bikotekideari eraso egitea egotzita",
+     "url": "https://www.berria.eus/euskal-herria/gizon-bat-atxilotu-dute-tuteran-bere-bikotekideari-eraso-egitea-egotzita_2168196_102.html"
+    },
+    {
+     "site": "Argia",
+     "title": "Frantziako Legebiltzarrean GALi buruzko ikerketa batzorde bat sortzeko galdatu dute Ipar Euskal Herriko hiru diputatuek",
+     "url": "https://www.argia.eus/albistea/frantziako-legebiltzarrean-gali-buruzko-ikerketa-batzorde-bat-sortzeko-galdatu-dute-ipar-euskal-herriko-hiru-diputatuek"
+    }
+   ],
+   "words": [
+    {
+     "eu": "arrakalatu",
+     "es": "agrietar",
+     "cat": "Etxea",
+     "maila": 4,
+     "ex": "Horma zahar hori arrakalatu da lurrikara txiki baten ostean."
+    },
+    {
+     "eu": "urdindu",
+     "es": "encanecer",
+     "cat": "Gorputza",
+     "maila": 4,
+     "ex": "Nire aitari ilea oso gazte urdindu zitzaion lehen."
+    },
+    {
+     "eu": "aholkularia",
+     "es": "el asesor",
+     "cat": "Lanbideak",
+     "maila": 4,
+     "ex": "Enpresa berri honek aholkularia kontratatu du berehala laguntzeko."
+    },
+    {
+     "eu": "miaketa",
+     "es": "el registro",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Poliziek miaketa sakona egin dute etxe zahar hartan."
+    },
+    {
+     "eu": "faltsutu",
+     "es": "falsificar",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Dokumentu garrantzitsua faltsutu zuelako zigortu zuten auzitegian lehen."
+    },
+    {
+     "eu": "berretsi",
+     "es": "confirmar",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Zuzendariak bere asmoa berretsi du gaurko bileran publikoki."
+    },
+    {
+     "eu": "legebiltzarra",
+     "es": "el parlamento",
+     "cat": "Politika",
+     "maila": 4,
+     "ex": "Legebiltzarra bildu da lege berria sakonki eztabaidatzeko asmoz."
+    },
+    {
+     "eu": "bortizkeria",
+     "es": "la violencia",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Gizarte honek bortizkeria mota guztiak erabat baztertu ditu."
+    },
+    {
+     "eu": "agintaria",
+     "es": "la autoridad",
+     "cat": "Politika",
+     "maila": 4,
+     "ex": "Herriko agintaria bilera aretoan sartu da atzo arratsaldean."
+    },
+    {
+     "eu": "plazaratu",
+     "es": "publicar",
+     "cat": "Kultura",
+     "maila": 4,
+     "ex": "Idazle berri honek bere lehen liburua plazaratu du."
+    },
+    {
+     "eu": "gorpua",
+     "es": "el cadáver",
+     "cat": "Gorputza",
+     "maila": 4,
+     "ex": "Medikuak gorpua aztertu du heriotzaren kausa zehatza aurkitzeko."
+    },
+    {
+     "eu": "trukaketa",
+     "es": "el intercambio",
+     "cat": "Ekonomia",
+     "maila": 4,
+     "ex": "Bi ikastetxeen arteko trukaketa oso aberasgarria izan da berriro."
+    },
+    {
+     "eu": "ikasgela",
+     "es": "el aula",
+     "cat": "Ikasketak",
+     "maila": 2,
+     "ex": "Haurrak ikasgela barruan daude marrazten eta kantuak abesten."
+    },
+    {
+     "eu": "ataria",
+     "es": "el portal",
+     "cat": "Etxea",
+     "maila": 2,
+     "ex": "Etxeko ataria garbitu du bizilagunak gaur goizean erabat."
+    },
+    {
+     "eu": "apaiza",
+     "es": "el cura",
+     "cat": "Lanbideak",
+     "maila": 3,
+     "ex": "Herriko apaiza igandero ibiltzen da kalean zehar pozik."
+    },
+    {
+     "eu": "salaketa",
+     "es": "la denuncia",
+     "cat": "Gizartea",
+     "maila": 3,
+     "ex": "Gizonezkoak salaketa formala jarri zuen atzo udaltzaingoaren aurrean."
+    },
+    {
+     "eu": "delitua",
+     "es": "el delito",
+     "cat": "Gizartea",
+     "maila": 3,
+     "ex": "Gazte hark delitua egin zuela uste du epaileak."
+    },
+    {
+     "eu": "atxilotu",
+     "es": "detener",
+     "cat": "Gizartea",
+     "maila": 3,
+     "ex": "Poliziak susmagarria atxilotu du bart gaueko gertakariaren ondorioz."
+    },
+    {
+     "eu": "erasoa",
+     "es": "el ataque",
+     "cat": "Gizartea",
+     "maila": 3,
+     "ex": "Basoko otsoak erasoa egin zion ehiztariari mendian."
+    },
+    {
+     "eu": "udaltzaingoa",
+     "es": "la policía municipal",
+     "cat": "Politika",
+     "maila": 3,
+     "ex": "Hiriko udaltzaingoa lanera atera da gaurko festa egunean."
+    }
+   ],
+   "esaerak": [
+    {
+     "eu": "Argira ekarri",
+     "es": "Sacar a la luz",
+     "gap": "argira",
+     "maila": 3
+    }
+   ],
+   "bertso": {
+    "t": "Garai'ko Premiñentzat\nez da zer esanik,\nsekulan ez du egiñ\nbiar eztan lanik;\ngizon fiñagoen bat\nmundu ontan danik\nizan liteke baño\nsinisten ez det nik,\nfiya liteke orrengan\nkezka gabetanik.",
+    "a": "Bilintx",
+    "y": "egilea †1876",
+    "w": "Bertsolarien gudua",
+    "g": [
+     [
+      "sekulan",
+      "nunca"
+     ],
+     [
+      "biar eztan",
+      "que no es necesario (behar ez den)"
+     ],
+     [
+      "sinisten ez det",
+      "no lo creo (sinesten ez dut)"
+     ],
+     [
+      "fiya liteke",
+      "se puede confiar (fida liteke)"
+     ],
+     [
+      "kezka gabetanik",
+      "sin preocupación alguna (kezkarik gabe)"
+     ]
+    ],
+    "url": "https://eu.wikisource.org/wiki/Bertsolarien_gudua"
    }
   }
  ]

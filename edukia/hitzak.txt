@@ -14,6 +14,7 @@ agerian utzi
 agerraldia
 agian
 agintaldia
+agintaria
 agiria
 agur
 ahal den neurrian
@@ -25,6 +26,7 @@ ahizpa
 aho batez
 ahoa
 ahoa bete hortz geratu
+aholkularia
 ahoz aho
 ahulgunea
 aintzat hartu
@@ -62,6 +64,7 @@ antolakundea
 antolatu
 antzerkia
 antzezlana
+apaiza
 apala
 apaldu
 aparteko orduak
@@ -79,6 +82,7 @@ areagotu
 argazkia
 argia
 argipena
+argira ekarri
 ariketa
 arina
 arkatza
@@ -86,6 +90,7 @@ armairua
 arnasa
 arrain handiak txikia jaten du
 arraina
+arrakalatu
 arrakasta
 arrandegia
 arrantza
@@ -105,10 +110,12 @@ asteazkena
 astelehena
 astuna
 ataka estuan utzi
+ataria
 atea
 aterpea
 atsekabea
 atsotitza
+atxilotu
 atzean
 atzerapausoa
 atzerritarra
@@ -207,6 +214,7 @@ berehala
 bermatu
 beroa
 berrabiarazi
+berretsi
 berria
 berrikuntza
 berriz
@@ -253,6 +261,7 @@ bizkarra
 bolada
 borroka
 bortitza
+bortizkeria
 bortxaketa
 bost
 bost axola
@@ -275,6 +284,7 @@ dagoeneko
 danborrada
 deialdia
 deitu
+delitua
 denbora urrea da
 denda
 derrigortu
@@ -335,6 +345,7 @@ erakundea
 eraman
 erantzukizuna
 erantzun
+erasoa
 erdietsi
 erizain laguntzailea
 erizaina
@@ -404,6 +415,7 @@ eztabaida
 eztabaidagarria
 eztula
 fakturatu
+faltsutu
 familia
 familia-medikua
 farmazia
@@ -470,6 +482,7 @@ gogorra
 goibela
 goiz
 goiza
+gorpua
 gorria
 gorrotoa
 gosaria
@@ -557,6 +570,7 @@ idatzi
 idazkaria
 igandea
 igerilekua
+ikasgela
 ikasi
 ikaslea
 ikastaroa
@@ -697,6 +711,7 @@ lasaia
 laster
 lau
 legea
+legebiltzarra
 legedia
 lehen
 lehenetsi
@@ -746,6 +761,7 @@ merezimenduak
 merkatua
 merkea
 mesedez
+miaketa
 mihiak ez du hezurrik
 mila
 mila esker
@@ -849,6 +865,7 @@ pentsatu
 peritua
 plantilla
 platanoa
+plazaratu
 pobrea
 poliki-poliki urrutira
 polita
@@ -871,6 +888,7 @@ saihestu
 sailkapena
 sailkatu
 saioa
+salaketa
 salatu
 salbuespena
 saldu
@@ -919,6 +937,7 @@ trantsizio energetikoa
 trena
 tristea
 tristura
+trukaketa
 txakur zaunkaria
 txakurra
 txanda
@@ -937,6 +956,7 @@ uda
 udaberria
 udala
 udalbatza
+udaltzaingoa
 udazkena
 uhina
 ukaezina
@@ -947,6 +967,7 @@ untxia
 ur handitan arrain handiak
 ura
 urdina
+urdindu
 urduria
 urratsa
 urria
