@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-18",
  "feeds": {
   "https://guau.eus/series/1257/rss.xml": {
    "t": "Barruan gaude",
@@ -132,6 +132,12 @@
    "desc": "\"Benetan zabiz?\" Aitziber Grados eta Malen Altunak aurkezten duten podcasta da. Umoretik abiatuta entretenimendurako podcast gaztea da. Gaien aldetik mugarik ez dago. Istorio pertsonaletik hasita, gonbidatuaren sekretu i",
    "eps": [
     {
+     "t": "12. Gustuko dituzun karameluak",
+     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_266471_12141452_12%20Gustuko%20dituzun%20k_-2026-12-15-13-40-58.mp3",
+     "d": "Fri, 18 Dec 2026 06:00:00 GMT",
+     "len": "3539"
+    },
+    {
      "t": "11. Miren eta Olatz iñurriak, txarra kenduta ondo!",
      "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_266471_12083074_11%20Miren%20eta%20Olatz%20i_-2026-12-09-13-57-55.mp3",
      "d": "Fri, 11 Dec 2026 06:00:00 GMT",
@@ -244,12 +250,6 @@
      "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_256423_10576776_30%20Be%C3%B1at%20Rodrigo%20%E2%80%9CKi_-2026-05-07-10-30-21.mp3",
      "d": "Fri, 15 May 2026 05:00:00 GMT",
      "len": "3685"
-    },
-    {
-     "t": "29. Aiora Renteria, negua joaten denean",
-     "u": "https://cdn.primeran.eus/media/audios/18lufs_GUAU_256423_10537386_29%20Aiora%20Renteria%2C%20n_-2026-05-04-10-01-38.mp3",
-     "d": "Fri, 08 May 2026 05:00:00 GMT",
-     "len": "3703"
     }
    ]
   },

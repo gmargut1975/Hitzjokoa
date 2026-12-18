@@ -27,6 +27,7 @@ aho batez
 ahoa
 ahoa bete hortz geratu
 aholkularia
+ahotsa
 ahoz aho
 ahulgunea
 aintzat hartu
@@ -36,6 +37,8 @@ aita
 aitona
 aitortu
 aitortza
+aitzakia
+akatsa
 akordioa
 akta
 akuilua
@@ -104,6 +107,7 @@ arroza
 askapena
 askatasuna
 askotan
+asmatu
 astea
 asteartea
 asteazkena
@@ -117,6 +121,7 @@ atsekabea
 atsotitza
 atxilotu
 atzean
+atzera bota
 atzerapausoa
 atzerritarra
 atzo
@@ -138,6 +143,7 @@ aurrekontua
 ausarta
 ausaz
 autobusa
+auzia
 auzitegia
 auzoa
 auzolana
@@ -192,6 +198,7 @@ begia
 begiak ikusten ez duena
 begirada
 begirunea
+behartu
 behia
 behin batean
 behin-behinekoa
@@ -207,6 +214,7 @@ benetan
 berandu
 berandu baino lehen
 beraz
+berba
 berdea
 berdintasuna
 bere onetik atera
@@ -291,6 +299,7 @@ derrigortu
 desadostasuna
 diru-sarrerak
 dirua
+diruduna
 distira egiten duen guztia ez da urrea
 dohaintza
 duintasuna
@@ -338,6 +347,7 @@ entzun
 epea
 erabaki
 erabakia
+erabilgarria
 eragin
 eraginkortasuna
 eragotzi
@@ -360,10 +370,12 @@ erreparatu
 erretiroa
 errezeta
 erronka
+errua
 errukia
 esan
 esan eta egin
 esanguratsua
+esataria
 eseri
 eskaera
 eskailerak
@@ -456,6 +468,7 @@ gatazka
 gatazkatsua
 gatza
 gaua
+gauerdia
 gaur
 gauza bat esan eta beste bat egin
 gauzatu
@@ -464,6 +477,8 @@ gazta
 gaztea
 gehiago
 gehiegikeria
+gehiengoa
+geldiarazi
 geltokia
 gero
 gero arte
@@ -569,6 +584,7 @@ ibili
 idatzi
 idazkaria
 igandea
+igarri
 igerilekua
 ikasgela
 ikasi
@@ -588,6 +604,7 @@ ilea
 iloba
 ilunabarra
 inbertsioa
+indargabetu
 indarkeria
 industrialdea
 ingurumena
@@ -660,6 +677,7 @@ kaixo
 kale edo bale
 kalea
 kaleratu
+kanpalekua
 kantua
 katalogatu
 katua
@@ -705,6 +723,7 @@ lantegia
 laranja
 larrialdia
 larrialdiak
+larritasuna
 larunbata
 lasai hartu
 lasaia
@@ -775,6 +794,7 @@ museoa
 musika
 mutila
 muturra sartu
+muzin egin
 nabarmendu
 nagusia
 nagusitu
@@ -852,6 +872,7 @@ ospitalea
 ospitaleratzea
 osteguna
 ostirala
+otordua
 otsaila
 otsoa
 otu
@@ -966,6 +987,7 @@ unibertsitatea
 untxia
 ur handitan arrain handiak
 ura
+urdaila
 urdina
 urdindu
 urduria

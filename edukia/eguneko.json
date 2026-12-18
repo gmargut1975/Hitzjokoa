@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "days": [
   {
    "date": "2026-12-06",
@@ -2135,6 +2135,216 @@
      ]
     ],
     "url": "https://eu.wikisource.org/wiki/Bertsolarien_gudua"
+   }
+  },
+  {
+   "date": "2026-12-18",
+   "sources": [
+    {
+     "site": "Berria",
+     "title": "Ura",
+     "url": "https://www.berria.eus/iritzia/berben-poza/ura_2168208_102.html"
+    },
+    {
+     "site": "Berria",
+     "title": "Historia klinikoak kontsultatzeko sistema erori egin da Osakidetzan",
+     "url": "https://www.berria.eus/euskal-herria/historia-klinikoetarako-sarbidea-erori-egin-da-osakidetzan_2168264_102.html"
+    },
+    {
+     "site": "Berria",
+     "title": "AEBetako Kongresuak atzera bota du Trumpek 'Epstein legeari' jarritako betoa",
+     "url": "https://www.berria.eus/mundua/trumpek-azken-orduan-jarri-dio-betoa-epstein-legeari_2168231_102.html"
+    },
+    {
+     "site": "Argia",
+     "title": "Zaporeak-eko koordinatzaileak Lesbosen egindako sexu erasoak salatu ditu boluntario batek",
+     "url": "https://www.argia.eus/albistea/zaporeak-eko-boluntario-batek-hango-koordinatzaileak-egindako-sexu-erasoa-salatu-du"
+    }
+   ],
+   "words": [
+    {
+     "eu": "igarri",
+     "es": "notar",
+     "cat": "Sentimenduak",
+     "maila": 4,
+     "ex": "Gurasoek berehala igarri zioten semeari zerbait gertatzen zitzaiola."
+    },
+    {
+     "eu": "erabilgarria",
+     "es": "disponible",
+     "cat": "Ikasketak",
+     "maila": 4,
+     "ex": "Liburutegiko liburu berri guztiak erabilgarri daude ikasleentzat."
+    },
+    {
+     "eu": "diruduna",
+     "es": "el adinerado",
+     "cat": "Jendea",
+     "maila": 4,
+     "ex": "Gizon diruduna herriko elkarteari laguntzeko prest agertu zen."
+    },
+    {
+     "eu": "geldiarazi",
+     "es": "detener",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Poliziak ibilgailu guztiak geldiarazi zituen errepide nagusian."
+    },
+    {
+     "eu": "indargabetu",
+     "es": "derogar",
+     "cat": "Politika",
+     "maila": 5,
+     "ex": "Eskualdeko biltzarrak iazko lege zaharra indargabetu du gaur."
+    },
+    {
+     "eu": "gehiengoa",
+     "es": "la mayoría",
+     "cat": "Politika",
+     "maila": 4,
+     "ex": "Langileen gehiengoak proposamen berriaren alde bozkatu du."
+    },
+    {
+     "eu": "behartu",
+     "es": "obligar",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Irakasleak ikasle guztiak etxeko lanak egitera behartu zituen."
+    },
+    {
+     "eu": "otordua",
+     "es": "la comida",
+     "cat": "Janaria",
+     "maila": 4,
+     "ex": "Amonak otordu goxoa prestatu zuen familia osoarentzat igandean."
+    },
+    {
+     "eu": "aitzakia",
+     "es": "la excusa",
+     "cat": "Sentimenduak",
+     "maila": 4,
+     "ex": "Mutikoak aitzakia merkea erabili zuen berandu iristeko."
+    },
+    {
+     "eu": "esataria",
+     "es": "el locutor",
+     "cat": "Lanbideak",
+     "maila": 4,
+     "ex": "Irratiko esataria txapelketaren xehetasun guztiak azaltzen ari da."
+    },
+    {
+     "eu": "larritasuna",
+     "es": "la gravedad",
+     "cat": "Sentimenduak",
+     "maila": 4,
+     "ex": "Medikuak gaixoaren egoeraren larritasuna azaldu die senideei."
+    },
+    {
+     "eu": "auzia",
+     "es": "el pleito",
+     "cat": "Politika",
+     "maila": 4,
+     "ex": "Abokatuek urteak daramatzate lurren inguruko auzia bideratzen."
+    },
+    {
+     "eu": "urdaila",
+     "es": "el estómago",
+     "cat": "Gorputza",
+     "maila": 3,
+     "ex": "Mirenek mina sentitu zuen urdailaren ezkerraldean atzo gauean."
+    },
+    {
+     "eu": "akatsa",
+     "es": "el error",
+     "cat": "Ikasketak",
+     "maila": 3,
+     "ex": "Ikasleak berehala zuzendu zuen azterketan egindako akatsa."
+    },
+    {
+     "eu": "gauerdia",
+     "es": "la medianoche",
+     "cat": "Denbora",
+     "maila": 3,
+     "ex": "Gazteak gauerdian etxera itzuli ziren jaialdia amaitu ondoren."
+    },
+    {
+     "eu": "kanpalekua",
+     "es": "el campamento",
+     "cat": "Aisia",
+     "maila": 3,
+     "ex": "Umeek kanpalekuan igaro dituzte udako opor zoragarri guztiak."
+    },
+    {
+     "eu": "asmatu",
+     "es": "inventar",
+     "cat": "Ikasketak",
+     "maila": 3,
+     "ex": "Idazle gazteak istorio zirraragarria asmatu du bere lehen libururako."
+    },
+    {
+     "eu": "errua",
+     "es": "la culpa",
+     "cat": "Sentimenduak",
+     "maila": 3,
+     "ex": "Jokalari batzuek beti beste norbaiti botatzen diote errua."
+    },
+    {
+     "eu": "ahotsa",
+     "es": "la voz",
+     "cat": "Gorputza",
+     "maila": 3,
+     "ex": "Kantarirak ahots polit eta indartsua du oholtza gainean."
+    },
+    {
+     "eu": "berba",
+     "es": "la palabra",
+     "cat": "Ikasketak",
+     "maila": 3,
+     "ex": "Aitonak bere berba mantendu du beti egoera guztietan."
+    }
+   ],
+   "esaerak": [
+    {
+     "eu": "Muzin egin",
+     "es": "Rechazar",
+     "gap": "muzin",
+     "maila": 4
+    },
+    {
+     "eu": "Atzera bota",
+     "es": "Rechazar",
+     "gap": "atzera",
+     "maila": 3
+    }
+   ],
+   "bertso": {
+    "t": "Danak alkarri lagun zaiogun\nillundu gabe kopetik,\nindar aundiyan dijuala're\ngelditutzen da kolpetik;\niñor ezertaz biartzen bada\nDonostiya'ra Madritik,\nizugarrizko adelantua\njarriya dago Nortetik.",
+    "a": "Txirrita",
+    "y": "egilea †1936",
+    "w": "Norteko trenbideari",
+    "g": [
+     [
+      "alkarri",
+      "unos a otros (elkarri)"
+     ],
+     [
+      "illundu gabe kopetik",
+      "sin ensombrecer la frente / sin fruncir el ceño"
+     ],
+     [
+      "dijuala're",
+      "aunque vaya (doala ere)"
+     ],
+     [
+      "biartzen bada",
+      "si necesita o le hace falta (behartzen bada)"
+     ],
+     [
+      "jarriya dago",
+      "está puesto (jarrita dago)"
+     ]
+    ],
+    "url": "https://eu.wikisource.org/wiki/Norteko_trenbideari"
    }
   }
  ]
