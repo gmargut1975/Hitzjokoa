@@ -140,6 +140,7 @@ aurreiritzia
 aurrekaria
 aurrekaririk
 aurrekontua
+aurrerapena
 ausarta
 ausaz
 autobusa
@@ -159,6 +160,7 @@ azukrea
 babarrunak
 babesa
 babesgabea
+babeslea
 badaezpada
 bai
 bai ala bai
@@ -229,6 +231,7 @@ berriz
 berrogei
 bertan behera utzi
 bertaratu
+bertsozalea
 besarkada
 besarkatu
 besoa
@@ -333,6 +336,7 @@ ekaitza
 ekarri
 ekoiztu
 eliza
+elkarlana
 elkartasuna
 elkartea
 elurra
@@ -344,14 +348,17 @@ emaztea
 enbaxadorea
 enpresa
 entzun
+epailea
 epea
 erabaki
 erabakia
+erabilera
 erabilgarria
 eragin
 eraginkortasuna
 eragotzi
 erakundea
+erakusketa
 eraman
 erantzukizuna
 erantzun
@@ -402,6 +409,7 @@ etsi
 etxea
 etxea leihotik bota
 etxean otso
+etxebizitza
 etzi
 euren kabuz
 euria
@@ -437,9 +445,11 @@ froga
 fruta
 funtsa
 futbola
+gabezia
 gainbehera
 gainera
 gaitasuna
+gaitzespena
 gaitzetsi
 gaixoa
 gaixotasuna
@@ -484,6 +494,7 @@ gero
 gero arte
 gerra
 gertakaria
+gezurra
 gidaria
 giltza
 giltzarria
@@ -532,6 +543,7 @@ hasi
 hatza
 haurra
 hausnarketa
+haustura
 hautagaia
 hauteskundeak
 hegazkina
@@ -577,6 +589,7 @@ hotzeria
 hozkailua
 hunkidura
 hurbil
+hurbilketa
 hutsa
 hutsunea
 ibaia
@@ -843,6 +856,7 @@ olioa
 on egin!
 ona
 onartu
+ondarea
 ondo ibili!
 ondorioa
 ondorioztatu
@@ -867,6 +881,7 @@ osasun-txartela
 osasun-zentroa
 osasuna
 osotasuna
+ospakizuna
 ospatu
 ospitalea
 ospitaleratzea
@@ -1013,6 +1028,7 @@ zahar hitza
 zaharra
 zaharrak berri
 zaila
+zailtasuna
 zaindu
 zaintza
 zaintzailea

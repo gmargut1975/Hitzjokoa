@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "days": [
   {
    "date": "2026-12-06",
@@ -2345,6 +2345,175 @@
      ]
     ],
     "url": "https://eu.wikisource.org/wiki/Norteko_trenbideari"
+   }
+  },
+  {
+   "date": "2026-12-19",
+   "sources": [
+    {
+     "site": "Berria",
+     "title": "Hausnarketa eguna",
+     "url": "https://www.berria.eus/iritzia/berben-poza/hausnarketa-eguna_2168214_102.html"
+    },
+    {
+     "site": "Berria",
+     "title": "Zaporeak taldeak Lesbosen izan duen sukaldean boluntario aritutako hainbat emakumek sexu erasoak salatu dituzte",
+     "url": "https://www.berria.eus/euskal-herria/zaporeak-taldeak-lesbosen-izan-duen-sukaldean-boluntario-aritutako-hainbat-emakumek-sexu-erasoak-salatu-dituzte_2168263_102.html"
+    },
+    {
+     "site": "Berria",
+     "title": "Baionak 3-0 irabazi dio Angersi eta Kopako final-hamaseirenetan da",
+     "url": "https://www.berria.eus/kirola/kopa-baiona-eta-athletic_2168328_102.html"
+    },
+    {
+     "site": "Argia",
+     "title": "Zaporeak-eko koordinatzaileak Lesbosen egindako sexu erasoak salatu ditu boluntario batek",
+     "url": "https://www.argia.eus/albistea/zaporeak-eko-boluntario-batek-hango-koordinatzaileak-egindako-sexu-erasoa-salatu-du"
+    }
+   ],
+   "words": [
+    {
+     "eu": "babeslea",
+     "es": "el patrocinador",
+     "cat": "Ekonomia",
+     "maila": 4,
+     "ex": "Babesle nagusiak laguntza kendu dio klubari denboraldi honetan."
+    },
+    {
+     "eu": "haustura",
+     "es": "la rotura",
+     "cat": "Osasuna",
+     "maila": 4,
+     "ex": "Hezurren haustura sendatzeko aste batzuk beharko ditu igeltsoarekin."
+    },
+    {
+     "eu": "ondarea",
+     "es": "el patrimonio",
+     "cat": "Kultura",
+     "maila": 5,
+     "ex": "Herri zaharreko eliza hori gure kultur ondarearen parte da."
+    },
+    {
+     "eu": "gabezia",
+     "es": "la carencia",
+     "cat": "Gizartea",
+     "maila": 5,
+     "ex": "Baliabideen gabezia nabarmena da eskualde honetako ikastetxeetan."
+    },
+    {
+     "eu": "gaitzespena",
+     "es": "la condena",
+     "cat": "Politika",
+     "maila": 5,
+     "ex": "Eraso matxistaren aurrean herritarren gaitzespena aho batekoa izan da."
+    },
+    {
+     "eu": "aurrerapena",
+     "es": "el progreso",
+     "cat": "Zientzia",
+     "maila": 4,
+     "ex": "Teknologiaren aurrerapenak asko erraztu du gure eguneroko lana."
+    },
+    {
+     "eu": "elkarlana",
+     "es": "la colaboración",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Elkarlanari esker lortu dute herritarrek proiektua aurrera ateratzea."
+    },
+    {
+     "eu": "hurbilketa",
+     "es": "el acercamiento",
+     "cat": "Gizartea",
+     "maila": 5,
+     "ex": "Bi alderdien arteko hurbilketa agerikoa izan da azken bileran."
+    },
+    {
+     "eu": "bertsozalea",
+     "es": "el aficionado al bertsolarismo",
+     "cat": "Kultura",
+     "maila": 3,
+     "ex": "Bertsozale guztiek adi entzun zuten plazako azken saioa."
+    },
+    {
+     "eu": "epailea",
+     "es": "el juez",
+     "cat": "Gizartea",
+     "maila": 3,
+     "ex": "Epaileak ez du zalantzarik izan zigor gogorra ezartzeko orduan."
+    },
+    {
+     "eu": "etxebizitza",
+     "es": "la vivienda",
+     "cat": "Etxea",
+     "maila": 3,
+     "ex": "Etxebizitza berria erosteko diru asko aurreztu behar izan dute."
+    },
+    {
+     "eu": "ospakizuna",
+     "es": "la celebración",
+     "cat": "Kultura",
+     "maila": 3,
+     "ex": "Herriko ospakizunak bi egun iraungo du musika eta dantzarekin."
+    },
+    {
+     "eu": "gezurra",
+     "es": "la mentira",
+     "cat": "Gizartea",
+     "maila": 2,
+     "ex": "Gezurrak esateak arazo larriak ekarri dizkio bere lagunartean."
+    },
+    {
+     "eu": "zailtasuna",
+     "es": "la dificultad",
+     "cat": "Gizartea",
+     "maila": 3,
+     "ex": "Proiektuak zailtasun handiak izan zituen hasierako hilabeteetan."
+    },
+    {
+     "eu": "erakusketa",
+     "es": "la exposición",
+     "cat": "Kultura",
+     "maila": 3,
+     "ex": "Margolari ezagunaren erakusketa berria zabaldu dute gaur museoan."
+    },
+    {
+     "eu": "erabilera",
+     "es": "el uso",
+     "cat": "Gizartea",
+     "maila": 3,
+     "ex": "Plastikozko poltsen erabilera murriztu egin da azken urteotan."
+    }
+   ],
+   "esaerak": [],
+   "bertso": {
+    "t": "Gure sabela bete behar da\nahal bada gauza onarekin,\ndagon lekutik eragin bapo!\nAupa, mutilak, gogoz ekin!\nGlu, glu, glu...",
+    "a": "Jose Maria Iparragirre",
+    "y": "egilea †1881",
+    "w": "Glu, glu, glu",
+    "g": [
+     [
+      "bete behar da",
+      "hay que llenar"
+     ],
+     [
+      "ahal bada",
+      "si es posible"
+     ],
+     [
+      "dagon",
+      "que está (dagoen)"
+     ],
+     [
+      "eragin bapo!",
+      "¡darle bien!"
+     ],
+     [
+      "gogoz ekin!",
+      "¡empezar con ganas!"
+     ]
+    ],
+    "url": "https://eu.wikisource.org/wiki/Glu%2C_glu%2C_glu"
    }
   }
  ]
