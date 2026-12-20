@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "days": [
   {
    "date": "2026-12-06",
@@ -2514,6 +2514,216 @@
      ]
     ],
     "url": "https://eu.wikisource.org/wiki/Glu%2C_glu%2C_glu"
+   }
+  },
+  {
+   "date": "2026-12-20",
+   "sources": [
+    {
+     "site": "Berria",
+     "title": "Hamarkada bat",
+     "url": "https://www.berria.eus/iritzia/berben-poza/hamarkada-bat_2168243_102.html"
+    },
+    {
+     "site": "Berria",
+     "title": "Berria",
+     "url": "https://www.berria.eus/kultura/euskal-herriko-bertsolari-txapelketa/www-berria-eus_2166995_102.html"
+    },
+    {
+     "site": "Berria",
+     "title": "Hitzek duten balio kriminala",
+     "url": "https://www.berria.eus/mundua/analisia-mundua/hitzek-duten-balio-kriminala_2168076_102.html"
+    },
+    {
+     "site": "Argia",
+     "title": "Zortzi finalistak gogotsu eta prest daude igandean 12.000 lagunen aurrean aritzeko",
+     "url": "https://www.argia.eus/albistea/zortzi-finalistak-gogotsu-eta-prest-daude-igandean-12000-lagunen-aurrean-aritzeko"
+    }
+   ],
+   "words": [
+    {
+     "eu": "zerrendaburua",
+     "es": "el cabeza de lista",
+     "cat": "Politika",
+     "maila": 4,
+     "ex": "Gure auzoko elkarteak zerrendaburua aukeratu du gaur arratsaldeko bileran."
+    },
+    {
+     "eu": "sumatu",
+     "es": "notar",
+     "cat": "Sentimenduak",
+     "maila": 4,
+     "ex": "Mendi gainean nengoela hotz handia sumatu nuen azalean."
+    },
+    {
+     "eu": "iraun",
+     "es": "durar",
+     "cat": "Denbora",
+     "maila": 4,
+     "ex": "Kirolari honek ordu asko iraun dezake korrika eginez mendian."
+    },
+    {
+     "eu": "oparoa",
+     "es": "abundante",
+     "cat": "Kultura",
+     "maila": 4,
+     "ex": "Nekazariek saio oparoa bildu dute aurtengo udazken lehorrean."
+    },
+    {
+     "eu": "engainua",
+     "es": "el engaño",
+     "cat": "Sentimenduak",
+     "maila": 4,
+     "ex": "Lagunak ez du inoiz onartuko erosketan egindako engainu txiki hori."
+    },
+    {
+     "eu": "zantzua",
+     "es": "el indicio",
+     "cat": "Zientzia",
+     "maila": 4,
+     "ex": "Poliziak ez du delituaren zantzua aurkitu etxe barruko gelan."
+    },
+    {
+     "eu": "kikildu",
+     "es": "acobardarse",
+     "cat": "Sentimenduak",
+     "maila": 5,
+     "ex": "Txakurra ez da kikildu zarata handia entzun duen arren."
+    },
+    {
+     "eu": "txarretsi",
+     "es": "reprobar",
+     "cat": "Politika",
+     "maila": 5,
+     "ex": "Irakasleak ikasleen jarrera txarretsi du gaurko klase orduan."
+    },
+    {
+     "eu": "erakusleihoa",
+     "es": "el escaparate",
+     "cat": "Hiria",
+     "maila": 4,
+     "ex": "Dendako erakusleihoa oso polita jarri dute Gabon jaien aurretik."
+    },
+    {
+     "eu": "bilakaera",
+     "es": "la evolución",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Gaixoaren bilakaera oso ona izan da azken egun hauetan."
+    },
+    {
+     "eu": "harrera",
+     "es": "la acogida",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Hotel berriko langileek harrera beroa egin digute iritsi garenean."
+    },
+    {
+     "eu": "goxatu",
+     "es": "endulzar",
+     "cat": "Sentimenduak",
+     "maila": 4,
+     "ex": "Amamak te beroa prestatu du gure arratsaldea goxatu nahian."
+    },
+    {
+     "eu": "hamarkada",
+     "es": "la década",
+     "cat": "Denbora",
+     "maila": 3,
+     "ex": "Gure aitona herri honetan bizi izan da hamarkada oso batean."
+    },
+    {
+     "eu": "bezpera",
+     "es": "la víspera",
+     "cat": "Denbora",
+     "maila": 3,
+     "ex": "Jaiaren bezpera egun berezia izaten da ume guztientzat etxeko sukaldean."
+    },
+    {
+     "eu": "senitartekoa",
+     "es": "el familiar",
+     "cat": "Jendea",
+     "maila": 3,
+     "ex": "Ospitalera joan naiz gaur nire senitartekoa bisitatzera lanaren ondoren."
+    },
+    {
+     "eu": "bira",
+     "es": "la gira",
+     "cat": "Aisia",
+     "maila": 3,
+     "ex": "Musika taldeak bira luzea egingo du udan Europako hirietan."
+    },
+    {
+     "eu": "eskaini",
+     "es": "ofrecer",
+     "cat": "Gizartea",
+     "maila": 3,
+     "ex": "Sukaldariak postre berezia eskaini die gaurko bezero guztiei."
+    },
+    {
+     "eu": "lerroa",
+     "es": "la línea",
+     "cat": "Ikasketak",
+     "maila": 3,
+     "ex": "Marrazkigileak lerroa zuzen marraztu du paper zuri handi batean."
+    },
+    {
+     "eu": "gogoa",
+     "es": "el deseo",
+     "cat": "Sentimenduak",
+     "maila": 3,
+     "ex": "Mendira joateko gogo handia dugu datorren asteburu eguzkitsuan."
+    },
+    {
+     "eu": "desagertu",
+     "es": "desaparecer",
+     "cat": "Gizartea",
+     "maila": 3,
+     "ex": "Eguzkia ateratzean laino guztiak desagertu dira zeru urdinetik."
+    }
+   ],
+   "esaerak": [
+    {
+     "eu": "Buelta eman",
+     "es": "Dar la vuelta",
+     "gap": "buelta",
+     "maila": 3
+    },
+    {
+     "eu": "Begi-belarriak goxatu",
+     "es": "Deleitar los sentidos",
+     "gap": "goxatu",
+     "maila": 4
+    }
+   ],
+   "bertso": {
+    "t": "I Orai ehun urthe Saran zer zen gertatu\nNahi nuke nere moldean esplikatu,\nBainan eskaldun martir bat nola aiphatu?\nEne hitzak ez dire gai: othoi, barkhatu.",
+    "a": "Anonimoa. ''Lapurtar bat''",
+    "y": "1894",
+    "w": "Sarako Larralde Madalenaz",
+    "g": [
+     [
+      "Orai",
+      "ahora (orain)"
+     ],
+     [
+      "ehun urthe",
+      "cien años (ehun urte)"
+     ],
+     [
+      "nere moldean",
+      "a mi manera (nire moduan)"
+     ],
+     [
+      "eskaldun",
+      "vasco (euskaldun)"
+     ],
+     [
+      "othoi",
+      "por favor / os ruego (otoi)"
+     ]
+    ],
+    "url": "https://eu.wikisource.org/wiki/Sarako_Larralde_Madalenaz"
    }
   }
  ]

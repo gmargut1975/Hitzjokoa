@@ -195,6 +195,7 @@ bazkaria
 bazterketa
 baztertu
 bederatzi
+begi-belarriak goxatu
 begi-bistan
 begia
 begiak ikusten ez duena
@@ -243,6 +244,7 @@ betebeharra
 betekizunak
 beti
 bezeroa
+bezpera
 bi
 bi hitzetan
 bidaia
@@ -257,10 +259,12 @@ biharamuna
 bihotza
 bikaintasuna
 bikotea
+bilakaera
 bilakatu
 bilatu
 bilduma
 bilera
+bira
 bisigua
 bitartekoa
 bizi izan
@@ -277,6 +281,7 @@ bortxaketa
 bost
 bost axola
 bozketa
+buelta eman
 bukatu
 bulegoa
 bulkada
@@ -300,6 +305,7 @@ denbora urrea da
 denda
 derrigortu
 desadostasuna
+desagertu
 diru-sarrerak
 dirua
 diruduna
@@ -346,6 +352,7 @@ eman
 emanaldia
 emaztea
 enbaxadorea
+engainua
 enpresa
 entzun
 epailea
@@ -359,6 +366,7 @@ eraginkortasuna
 eragotzi
 erakundea
 erakusketa
+erakusleihoa
 eraman
 erantzukizuna
 erantzun
@@ -386,6 +394,7 @@ esataria
 eseri
 eskaera
 eskailerak
+eskaini
 eskarmentua
 eskasia
 eskatu
@@ -502,6 +511,7 @@ gizartea
 gizona
 gizontasuna
 gobernua
+gogoa
 gogoeta
 gogoratu
 gogorra
@@ -513,6 +523,7 @@ gorria
 gorrotoa
 gosaria
 gosea
+goxatu
 gozoa
 greba
 gurasoak
@@ -525,6 +536,7 @@ halabeharra
 hamabi
 hamaika
 hamar
+hamarkada
 handia
 hanka
 hankaz gora
@@ -532,6 +544,7 @@ haragia
 harategia
 harmaila
 harrabotsa
+harrera
 harria
 harritu
 harroa
@@ -633,6 +646,7 @@ irakaslea
 irakatsi
 irakurri
 iraultzea
+iraun
 iraunkortasuna
 ireki
 irentsi
@@ -696,6 +710,7 @@ katalogatu
 katua
 kazetaritza
 kezkatu
+kikildu
 kinka larrian egon
 kirola
 kiroldegia
@@ -758,6 +773,7 @@ leihoa
 lekualdaketa
 lepoa
 leporatu
+lerroa
 letxuga
 leuna
 liburua
@@ -861,6 +877,7 @@ ondo ibili!
 ondorioa
 ondorioztatu
 oniritzia
+oparoa
 oporrak
 oposizioa
 orain
@@ -943,6 +960,7 @@ sendagaia
 sendagilea
 sendatu
 sendoa
+senitartekoa
 sentitu
 sinadura
 sinatu
@@ -958,6 +976,7 @@ sukaldaria
 sukaldea
 sukarra
 sukoia
+sumatu
 susmoa
 sustatu
 sustraia
@@ -980,6 +999,7 @@ txanda
 txapela buruan ahotan baino
 txapelketa
 txarra
+txarretsi
 txertoa
 txikia
 tximeleta
@@ -1038,6 +1058,7 @@ zalantzan jarri
 zaldia
 zama
 zanpatzailea
+zantzua
 zapalkuntza
 zaurgarritasuna
 zauria
@@ -1055,6 +1076,7 @@ zerbitzu publikoak
 zerga
 zergatik
 zerrenda
+zerrendaburua
 zerua
 zibersegurtasuna
 zigorgabetasuna
