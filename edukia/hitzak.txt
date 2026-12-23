@@ -76,6 +76,7 @@ arakatu
 arantza
 araudia
 arazoa
+arbuiatu
 ardia
 ardoa
 arduraduna
@@ -116,6 +117,7 @@ astuna
 ataka estuan utzi
 ataria
 atea
+aterkia
 aterpea
 atsekabea
 atsotitza
@@ -254,6 +256,7 @@ bidea
 bidegabea
 bidegabekeria
 bideragarritasuna
+bigundu
 bihar
 biharamuna
 bihotza
@@ -329,6 +332,7 @@ egoitzi
 egokitu
 egongela
 egonkortasuna
+egotzi
 eguerdia
 eguna
 egunkaria
@@ -340,6 +344,7 @@ ehun
 ekaina
 ekaitza
 ekarri
+ekoizlea
 ekoiztu
 eliza
 elkarlana
@@ -469,6 +474,7 @@ galdetu
 galdu
 galera
 galtzak
+ganbera
 garagardoa
 garaikidea
 garaikurra
@@ -559,6 +565,7 @@ hausnarketa
 haustura
 hautagaia
 hauteskundeak
+hautetsia
 hegazkina
 helburua
 helegitea
@@ -575,6 +582,7 @@ hitz egin
 hitz eta pitz
 hitzak haizeak daramatza
 hitzarmena
+hitzeman
 hitzordua
 hizkuntza
 hiztegia
@@ -609,6 +617,7 @@ ibaia
 ibili
 idatzi
 idazkaria
+idorra
 igandea
 igarri
 igerilekua
@@ -628,6 +637,7 @@ ildo horretan
 ile-apaintzailea
 ilea
 iloba
+iltzatu
 ilunabarra
 inbertsioa
 indargabetu
@@ -642,11 +652,13 @@ iradoki
 iragarkia
 iragarpena
 iraila
+iraina
 irakaslea
 irakatsi
 irakurri
 iraultzea
 iraun
+iraungi
 iraunkortasuna
 ireki
 irentsi
@@ -702,6 +714,7 @@ jolastu
 kafea
 kaixo
 kale edo bale
+kale gorrian
 kalea
 kaleratu
 kanpalekua
@@ -709,9 +722,11 @@ kantua
 katalogatu
 katua
 kazetaritza
+kexatu
 kezkatu
 kikildu
 kinka larrian egon
+kiratsa
 kirola
 kiroldegia
 kolokan egon
@@ -802,6 +817,7 @@ marrazkia
 martxoa
 medikua
 mehatxatu
+mendekua
 mendia
 mendia mendiarekin ez da elkartzen
 menpekotasuna
@@ -810,6 +826,7 @@ merkatua
 merkea
 mesedez
 miaketa
+mihi gaiztoak
 mihiak ez du hezurrik
 mila
 mila esker
@@ -878,6 +895,7 @@ ondorioa
 ondorioztatu
 oniritzia
 oparoa
+opila
 oporrak
 oposizioa
 orain
@@ -908,7 +926,9 @@ otordua
 otsaila
 otsoa
 otu
+oztopoa
 pairatu
+panpina
 parkea
 parte hartu
 patata
@@ -977,6 +997,7 @@ sukaldea
 sukarra
 sukoia
 sumatu
+susmagarria
 susmoa
 sustatu
 sustraia
@@ -1005,6 +1026,7 @@ txikia
 tximeleta
 tximista
 txingorra
+txiroa
 txokolatea
 txoria
 txostena

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-20",
+ "updated": "2026-12-23",
  "days": [
   {
    "date": "2026-12-06",
@@ -2724,6 +2724,195 @@
      ]
     ],
     "url": "https://eu.wikisource.org/wiki/Sarako_Larralde_Madalenaz"
+   }
+  },
+  {
+   "date": "2026-12-23",
+   "sources": [
+    {
+     "site": "Berria",
+     "title": "Gure lekua",
+     "url": "https://www.berria.eus/iritzia/berben-poza/gure-lekua_2168408_102.html"
+    },
+    {
+     "site": "Berria",
+     "title": "Canon Français, «terroristak» eta besteak",
+     "url": "https://www.berria.eus/euskal-herria/canon-francais-terroristak-eta-besteak_2168451_102.html"
+    },
+    {
+     "site": "Berria",
+     "title": "Clint Eastwood aktore eta zinemagile estatubatuarra hil da, 96 urterekin",
+     "url": "https://www.berria.eus/kultura/clint-eastwood-aktore-estatubatuarra-hil-da-96-urterekin_2168461_102.html"
+    },
+    {
+     "site": "Argia",
+     "title": "Cayetana Álvarez de Toledo Espainiako Kongresuko buru, euskara, katalana eta galegoaren aurkari amorratua",
+     "url": "https://www.argia.eus/albistea/cayetana-alvarez-de-toledo-espainiako-kongresuko-buru-euskara-katalana-eta-galegoaren-aurkari-amorratua"
+    }
+   ],
+   "words": [
+    {
+     "eu": "bigundu",
+     "es": "ablandar",
+     "cat": "Sentimenduak",
+     "maila": 4,
+     "ex": "Sukaldariak haragia uretan irakinez bigundu du afaria prestatzeko."
+    },
+    {
+     "eu": "susmagarria",
+     "es": "el sospechoso",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Ertzaintzak susmagarria den auto bat gelditu du herriko sarreran."
+    },
+    {
+     "eu": "iraungi",
+     "es": "caducar",
+     "cat": "Janaria",
+     "maila": 4,
+     "ex": "Esne kaxa hau bihar iraungi daitekeela dio azalean."
+    },
+    {
+     "eu": "kiratsa",
+     "es": "el hedor",
+     "cat": "Ingurumena",
+     "maila": 4,
+     "ex": "Ibai inguruan dagoen kiratsa dela eta leiho guztiak itxi dituzte."
+    },
+    {
+     "eu": "oztopoa",
+     "es": "el obstáculo",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Bidean dagoen arbola eroriak oztopoa sortu du goizeko zirkulazioan."
+    },
+    {
+     "eu": "iraina",
+     "es": "el insulto",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Kirolariak ez du onartu ikusleen aldetik jasotako iraina partiduan."
+    },
+    {
+     "eu": "idorra",
+     "es": "árido",
+     "cat": "Ingurumena",
+     "maila": 4,
+     "ex": "Udako beroaren ondorioz lurra oso idorra geratu da nekazaritza eremuan."
+    },
+    {
+     "eu": "mendekua",
+     "es": "la venganza",
+     "cat": "Sentimenduak",
+     "maila": 4,
+     "ex": "Kirolariak mendekua lortu nahi du gaurko partiduan berriro irabaziz."
+    },
+    {
+     "eu": "ekoizlea",
+     "es": "el productor",
+     "cat": "Kultura",
+     "maila": 4,
+     "ex": "Tokiko ekoizlea azokara joaten da igandero bere barazkiak saltzera."
+    },
+    {
+     "eu": "iltzatu",
+     "es": "clavar",
+     "cat": "Etxea",
+     "maila": 4,
+     "ex": "Arotzak egurrezko taula sendoa horman iltzatu du koadroa zintzilikatzeko."
+    },
+    {
+     "eu": "ganbera",
+     "es": "la cámara",
+     "cat": "Politika",
+     "maila": 4,
+     "ex": "Merkataritza ganbera berriak enpresa txikiei laguntzeko egitasmoa aurkeztu du."
+    },
+    {
+     "eu": "hautetsia",
+     "es": "el electo",
+     "cat": "Politika",
+     "maila": 4,
+     "ex": "Udaleko hautetsia herritarren eskaerak entzutera joan da gaur goizean."
+    },
+    {
+     "eu": "arbuiatu",
+     "es": "rechazar",
+     "cat": "Politika",
+     "maila": 4,
+     "ex": "Batzarraren gehiengoak proposamen berria arbuiatu du boto gehienekin."
+    },
+    {
+     "eu": "egotzi",
+     "es": "imputar",
+     "cat": "Politika",
+     "maila": 4,
+     "ex": "Enpresak langile berriari zerbitzariaren porrota egotzi dio zuzenean."
+    },
+    {
+     "eu": "panpina",
+     "es": "la muñeca",
+     "cat": "Aisia",
+     "maila": 2,
+     "ex": "Haurrak bere panpina gogokoena eramaten du beti eskolara."
+    },
+    {
+     "eu": "aterkia",
+     "es": "el paraguas",
+     "cat": "Etxea",
+     "maila": 2,
+     "ex": "Gaur goizean aterkia etxean ahaztu dut eta erabat busti naiz."
+    },
+    {
+     "eu": "txiroa",
+     "es": "el pobre",
+     "cat": "Gizartea",
+     "maila": 3,
+     "ex": "Herriko elkarteak janaria banatzen du txiroa den jendearen artean."
+    },
+    {
+     "eu": "opila",
+     "es": "el bizcocho",
+     "cat": "Janaria",
+     "maila": 3,
+     "ex": "Amamak goizean gosaltzeko opila goxoa labean prestatu du gaurko."
+    },
+    {
+     "eu": "hitzeman",
+     "es": "prometer",
+     "cat": "Sentimenduak",
+     "maila": 3,
+     "ex": "Irakasleak ikasle guztiei hitzeman die ariketa errazagoak jarriko dituela."
+    },
+    {
+     "eu": "kexatu",
+     "es": "quejarse",
+     "cat": "Sentimenduak",
+     "maila": 3,
+     "ex": "Zerbitzu motelagatik kexatu dira bezeroak gaur arratsaldean jatetxean."
+    }
+   ],
+   "esaerak": [
+    {
+     "eu": "Kale gorrian",
+     "es": "En la calle",
+     "gap": "gorrian",
+     "maila": 3
+    },
+    {
+     "eu": "Mihi gaiztoak",
+     "es": "Malas lenguas",
+     "gap": "gaiztoak",
+     "maila": 3
+    }
+   ],
+   "bertso": {
+    "t": "Millaka ditut ardiyak,\nlarogei ta lau ariyak,\nmardulak eta guriyak;\nzezen eta bei\nberreun ta ogei,\nsei eun eta bost iriyak;\nbaitare soro aundiyak,\nbelar ugariz jantziyak,\nmantendutzeko guziyak.",
+    "a": "Bilintx",
+    "y": "egilea †1876",
+    "w": "Dama ta galaia",
+    "g": [],
+    "url": "https://eu.wikisource.org/wiki/Dama_ta_galaia"
    }
   }
  ]
