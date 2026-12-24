@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "days": [
   {
    "date": "2026-12-06",
@@ -2913,6 +2913,195 @@
     "w": "Dama ta galaia",
     "g": [],
     "url": "https://eu.wikisource.org/wiki/Dama_ta_galaia"
+   }
+  },
+  {
+   "date": "2026-12-24",
+   "sources": [
+    {
+     "site": "Berria",
+     "title": "Zerrenda beltza",
+     "url": "https://www.berria.eus/iritzia/berben-poza/zerrenda-beltza_2168411_102.html"
+    },
+    {
+     "site": "Berria",
+     "title": "Cayetana Alvarez de Toledo PPkoa izendatu dute Espainiako Kongresuko presidente",
+     "url": "https://www.berria.eus/mundua/espainiako-gorteak-osatuko-dituzte-gaur_2168462_102.html"
+    },
+    {
+     "site": "Berria",
+     "title": "Hemeretzi euskal diputatu ariko dira PPren eta Voxen gehiengoari aurre egiten",
+     "url": "https://www.berria.eus/euskal-herria/pp-voxen-gehiengoari-aurre-egiten-19-euskal-diputatu-izango-dira_2168474_102.html"
+    },
+    {
+     "site": "Argia",
+     "title": "GIBaren memoria berreskuratu, estigmari aurre egiteko",
+     "url": "https://www.argia.eus/albistea/gibaren-memoria-berreskuratu-estigmari-aurre-egiteko"
+    }
+   ],
+   "words": [
+    {
+     "eu": "lerratu",
+     "es": "deslizarse",
+     "cat": "Ingurumena",
+     "maila": 4,
+     "ex": "Umea maldan behera lerratu da elurretan."
+    },
+    {
+     "eu": "akordua",
+     "es": "el recuerdo",
+     "cat": "Sentimenduak",
+     "maila": 4,
+     "ex": "Aitonaren akordua oso bizi dago gure etxean."
+    },
+    {
+     "eu": "lerrokatu",
+     "es": "alinear",
+     "cat": "Kirola",
+     "maila": 4,
+     "ex": "Jokalari guztiak zelaian lerrokatu dira hasieran."
+    },
+    {
+     "eu": "mintzaldia",
+     "es": "el discurso",
+     "cat": "Politika",
+     "maila": 4,
+     "ex": "Irakasleak mintzaldia eman du areto nagusian."
+    },
+    {
+     "eu": "legegintzaldia",
+     "es": "la legislatura",
+     "cat": "Politika",
+     "maila": 5,
+     "ex": "Laster amaituko da lau urteko legegintzaldia."
+    },
+    {
+     "eu": "adierazgarria",
+     "es": "indicativo",
+     "cat": "Zientzia",
+     "maila": 4,
+     "ex": "Datu hori oso adierazgarria da guretzat."
+    },
+    {
+     "eu": "hautua",
+     "es": "la elección",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Oso hautu ona egin duzu ikasketetan."
+    },
+    {
+     "eu": "zin egin",
+     "es": "jurar",
+     "cat": "Politika",
+     "maila": 4,
+     "ex": "Kargu berria hartzean zin egin du."
+    },
+    {
+     "eu": "ordezkaritza",
+     "es": "la representación",
+     "cat": "Politika",
+     "maila": 4,
+     "ex": "Langileek ordezkaritza oso zabala dute batzordean."
+    },
+    {
+     "eu": "lekukotza",
+     "es": "el testimonio",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Lekukoak bere lekukotza eman du epailearen aurrean."
+    },
+    {
+     "eu": "biziraupena",
+     "es": "la supervivencia",
+     "cat": "Ingurumena",
+     "maila": 4,
+     "ex": "Basoko animalien biziraupena arriskuan dago neguan."
+    },
+    {
+     "eu": "azaleratu",
+     "es": "aflorar",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Egiasteko datu berriak azaleratu dira ikerketan."
+    },
+    {
+     "eu": "zartagina",
+     "es": "la sartén",
+     "cat": "Janaria",
+     "maila": 3,
+     "ex": "Sukaldariak zartagina suaren gainean jarri du."
+    },
+    {
+     "eu": "ikatza",
+     "es": "el carbón",
+     "cat": "Ingurumena",
+     "maila": 3,
+     "ex": "Neguan ikatza erretzen dugu etxea berotzeko."
+    },
+    {
+     "eu": "eskuina",
+     "es": "la derecha",
+     "cat": "Politika",
+     "maila": 3,
+     "ex": "Politikari berriak eskuina ordezkatzen du parlamentuan."
+    },
+    {
+     "eu": "altxatu",
+     "es": "levantar",
+     "cat": "Gorputza",
+     "maila": 2,
+     "ex": "Goizean oso goiz altxatu naiz gaur."
+    },
+    {
+     "eu": "behea",
+     "es": "el suelo",
+     "cat": "Etxea",
+     "maila": 2,
+     "ex": "Umeak jostailuak behean utzi ditu gela osoan."
+    },
+    {
+     "eu": "harremana",
+     "es": "la relación",
+     "cat": "Jendea",
+     "maila": 3,
+     "ex": "Azkenean harreman ona eraiki dute bi familien artean."
+    },
+    {
+     "eu": "banatu",
+     "es": "repartir",
+     "cat": "Gizartea",
+     "maila": 3,
+     "ex": "Irakasleak orriak banatu ditu ikasleen artean gelan."
+    },
+    {
+     "eu": "arreta",
+     "es": "la atención",
+     "cat": "Osasuna",
+     "maila": 3,
+     "ex": "Medikuak arreta handiz artatu du gaixoa ospitalean."
+    }
+   ],
+   "esaerak": [
+    {
+     "eu": "Zer esanik ez",
+     "es": "Ni que decir tiene",
+     "gap": "esanik",
+     "maila": 3
+    },
+    {
+     "eu": "Berri eman",
+     "es": "Informar",
+     "gap": "eman",
+     "maila": 3
+    }
+   ],
+   "bertso": {
+    "t": "Tristetasun aundi bat\njuan zan ezkeroztik\nsenti det geroztik;\nzierto dakit ordia,\nberriz neregana\netorritzen danian\naiñ maite derana,\npoztuko naizela\ngoizaren etorreran\ntxoriya bezela.",
+    "a": "Bilintx",
+    "y": "egilea †1876",
+    "w": "Kanpuan da",
+    "g": [],
+    "url": "https://eu.wikisource.org/wiki/Kanpuan_da"
    }
   }
  ]
