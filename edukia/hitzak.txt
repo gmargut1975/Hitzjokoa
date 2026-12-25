@@ -109,6 +109,7 @@ arreta
 arriskua
 arropa
 arroza
+asetu
 askapena
 askatasuna
 askotan
@@ -268,6 +269,7 @@ bigundu
 bihar
 biharamuna
 bihotza
+bihotzekoa
 bikaintasuna
 bikotea
 bilakaera
@@ -294,6 +296,7 @@ bost
 bost axola
 bozketa
 buelta eman
+bukaera
 bukatu
 bulegoa
 bulkada
@@ -355,6 +358,7 @@ ekaitza
 ekarri
 ekoizlea
 ekoiztu
+elikadura
 eliza
 elkarlana
 elkartasuna
@@ -399,6 +403,7 @@ erreparatu
 erretiroa
 errezeta
 erronka
+errotu
 errua
 errukia
 esan
@@ -425,6 +430,8 @@ eskutik eskura
 eskuz esku
 esnatu
 esnea
+espetxea
+espetxealdia
 estua
 etenaldia
 etengailua
@@ -439,6 +446,7 @@ euren kabuz
 euria
 euritea
 euskaltegia
+eutsi
 ez
 ez da lan samurra
 ez dago presarik
@@ -669,6 +677,7 @@ iraina
 irakaslea
 irakatsi
 irakurri
+iraultza
 iraultzea
 iraun
 iraungi
@@ -698,6 +707,7 @@ izeba
 izena
 izena duenak izana du
 izendatu
+izerdia
 izorratu
 izotza
 izurdea
@@ -710,6 +720,7 @@ jan
 jardunaldia
 jarrera
 jaso
+jasotzailea
 jatetxea
 jatorra
 jaurtiketa
@@ -744,6 +755,7 @@ kirola
 kiroldegia
 kolokan egon
 kolonizatzailea
+koloretsua
 komuna
 konfiantza
 konponbidea
@@ -800,6 +812,7 @@ lehiatu
 lehortea
 leihoa
 lekualdaketa
+lekualdatu
 lekukotza
 lepoa
 leporatu
@@ -811,6 +824,7 @@ leuna
 liburua
 liburutegia
 lo egin
+loditu
 logela
 logura
 lorategia
@@ -821,6 +835,7 @@ lotsa
 lotsatia
 lotunea
 luzea
+mahai gainean jarri
 mahaia
 maiatza
 mailaketa
@@ -878,6 +893,7 @@ nekazaria
 nekea
 neska
 neurketa
+neurria
 noiz
 nola
 nola edo hala
@@ -893,6 +909,7 @@ odol-analisia
 ogia
 ohartarazi
 ohea
+ohitu
 ohitura
 oholtza
 oilaskoa
@@ -931,6 +948,7 @@ ordutegia
 oroimena
 ortzadarra
 osaba
+osagaia
 osasun-txartela
 osasun-zentroa
 osasuna
@@ -962,6 +980,7 @@ pobrea
 poliki-poliki urrutira
 polita
 porrota
+portatu
 portua
 poza
 pozik
@@ -975,6 +994,7 @@ sabela
 sagardoa
 sagarra
 sagua
+saiakera
 saiatu
 saihestu
 sailkapena
@@ -990,6 +1010,7 @@ sardexka
 sareratu
 sarri
 sartu
+sasoia
 segurtasuna
 sei
 semea

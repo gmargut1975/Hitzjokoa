@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "days": [
   {
    "date": "2026-12-06",
@@ -3102,6 +3102,189 @@
     "w": "Kanpuan da",
     "g": [],
     "url": "https://eu.wikisource.org/wiki/Kanpuan_da"
+   }
+  },
+  {
+   "date": "2026-12-25",
+   "sources": [
+    {
+     "site": "Berria",
+     "title": "Zerrenda beltza",
+     "url": "https://www.berria.eus/iritzia/berben-poza/zerrenda-beltza_2168411_102.html"
+    },
+    {
+     "site": "Berria",
+     "title": "Asier Oiartzabal euskal preso ohia hil da",
+     "url": "https://www.berria.eus/euskal-herria/asier-oiartzabal-euskal-preso-ohia-hil-da_2168506_102.html"
+    },
+    {
+     "site": "Berria",
+     "title": "«Eguneko 24 orduetan daukat harria buruan»",
+     "url": "https://www.berria.eus/kirola/eguneko-24-orduetan-daukat-harria-buruan_2168469_102.html"
+    },
+    {
+     "site": "Argia",
+     "title": "GIBaren memoria berreskuratu, estigmari aurre egiteko",
+     "url": "https://www.argia.eus/albistea/gibaren-memoria-berreskuratu-estigmari-aurre-egiteko"
+    }
+   ],
+   "words": [
+    {
+     "eu": "eutsi",
+     "es": "aguantar",
+     "cat": "Sentimenduak",
+     "maila": 4,
+     "ex": "Gazteak gogor eutsi dio soka meheari basoan."
+    },
+    {
+     "eu": "asetu",
+     "es": "saciar",
+     "cat": "Sentimenduak",
+     "maila": 4,
+     "ex": "Afari gozoak erabat asetu zituen menditik etorritako bidaiariak."
+    },
+    {
+     "eu": "iraultza",
+     "es": "la revolución",
+     "cat": "Politika",
+     "maila": 4,
+     "ex": "Teknologia berriek iraultza handia ekarri dute nekazaritzan."
+    },
+    {
+     "eu": "lekualdatu",
+     "es": "trasladar",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Enpresak langile guztiak bihar eraikin berrira lekualdatuko ditu."
+    },
+    {
+     "eu": "bihotzekoa",
+     "es": "el infarto",
+     "cat": "Osasuna",
+     "maila": 4,
+     "ex": "Gizon zaharrak bihotzekoa izateko arriskua murriztu nahi du."
+    },
+    {
+     "eu": "espetxealdia",
+     "es": "la reclusión",
+     "cat": "Politika",
+     "maila": 5,
+     "ex": "Idazle ospetsuak bere espetxealdia azaldu du liburu batean."
+    },
+    {
+     "eu": "errotu",
+     "es": "arraigar",
+     "cat": "Gizartea",
+     "maila": 5,
+     "ex": "Zuhaitz mota hau oso ondo errotu da lurrean."
+    },
+    {
+     "eu": "jasotzailea",
+     "es": "el levantador",
+     "cat": "Kirola",
+     "maila": 4,
+     "ex": "Paketeen jasotzaileak agiri guztiak sinatu behar ditu."
+    },
+    {
+     "eu": "saiakera",
+     "es": "el intento",
+     "cat": "Aisia",
+     "maila": 4,
+     "ex": "Ikasleak beste saiakera bat egin du ariketa amaitzeko."
+    },
+    {
+     "eu": "izerdia",
+     "es": "el sudor",
+     "cat": "Gorputza",
+     "maila": 4,
+     "ex": "Beroaren ondorioz izerdia zerion langileari aurpegi osoan."
+    },
+    {
+     "eu": "elikadura",
+     "es": "la alimentación",
+     "cat": "Osasuna",
+     "maila": 4,
+     "ex": "Txoriei elikadura egokia ematea oso garrantzitsua da."
+    },
+    {
+     "eu": "osagaia",
+     "es": "el componente",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Zopa honen osagai nagusia tipula gozoa da."
+    },
+    {
+     "eu": "ohitu",
+     "es": "acostumbrar",
+     "cat": "Gizartea",
+     "maila": 3,
+     "ex": "Ikasleak azkar ohitu dira mugikor berriaren aukera guztietara."
+    },
+    {
+     "eu": "loditu",
+     "es": "engordar",
+     "cat": "Osasuna",
+     "maila": 3,
+     "ex": "Neguan katuak asko loditu dira etxe barruan egoteagatik."
+    },
+    {
+     "eu": "koloretsua",
+     "es": "colorido",
+     "cat": "Kultura",
+     "maila": 3,
+     "ex": "Haurrek margotutako irudi koloretsua jarri dute horman."
+    },
+    {
+     "eu": "portatu",
+     "es": "comportarse",
+     "cat": "Gizartea",
+     "maila": 3,
+     "ex": "Mutil txikia oso ondo portatu da gaur arratsaldean."
+    },
+    {
+     "eu": "espetxea",
+     "es": "la cárcel",
+     "cat": "Gizartea",
+     "maila": 3,
+     "ex": "Arkitektoak eraikin zaharra espetxe bihurtzeko egitasmoa dauka."
+    },
+    {
+     "eu": "sasoia",
+     "es": "la forma",
+     "cat": "Kirola",
+     "maila": 3,
+     "ex": "Udazkena perretxikoak biltzeko sasoi aproposa izaten da."
+    },
+    {
+     "eu": "bukaera",
+     "es": "el fin",
+     "cat": "Denbora",
+     "maila": 2,
+     "ex": "Pelikularen bukaera oso zirraragarria iruditu zait gaur."
+    },
+    {
+     "eu": "neurria",
+     "es": "la medida",
+     "cat": "Gizartea",
+     "maila": 3,
+     "ex": "Arotzak neurria hartu dio egurrezko ate berriari."
+    }
+   ],
+   "esaerak": [
+    {
+     "eu": "Mahai gainean jarri",
+     "es": "Poner sobre la mesa",
+     "gap": "gainean",
+     "maila": 3
+    }
+   ],
+   "bertso": {
+    "t": "Merkatzalia zinena,\nzü ere aren, Katixa,\negin düzia hunto\naren merkhatia?",
+    "a": "ezezaguna",
+    "y": "herrikoia",
+    "w": "Pierris eta Katixa",
+    "g": [],
+    "url": "https://eu.wikisource.org/wiki/Pierris_eta_Katixa"
    }
   }
  ]
