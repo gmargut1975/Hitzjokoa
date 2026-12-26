@@ -28,6 +28,7 @@ aho batez
 ahoa
 ahoa bete hortz geratu
 aholkularia
+ahotan ibili
 ahotsa
 ahoz aho
 ahulgunea
@@ -61,6 +62,7 @@ alorra
 altua
 altxatu
 ama
+amaginarreba
 amaitu
 amarauna
 amesgaiztoa
@@ -90,6 +92,7 @@ argazkia
 argia
 argipena
 argira ekarri
+argudiatu
 ariketa
 arina
 arkatza
@@ -152,6 +155,7 @@ ausarta
 ausaz
 autobusa
 auzia
+auzibidea
 auzitegia
 auzoa
 auzolana
@@ -339,6 +343,7 @@ egiaztatu
 egin
 egitaraua
 egitasmoa
+egitura
 egoitza
 egoitzi
 egokitu
@@ -389,6 +394,7 @@ eraman
 erantzukizuna
 erantzun
 erasoa
+erasoaldia
 erdietsi
 erizain laguntzailea
 erizaina
@@ -411,6 +417,7 @@ esan eta egin
 esanguratsua
 esataria
 eseri
+eskabidea
 eskaera
 eskailerak
 eskaini
@@ -436,6 +443,7 @@ estua
 etenaldia
 etengailua
 etorri
+etsamina
 etsi
 etxea
 etxea leihotik bota
@@ -455,11 +463,13 @@ ez horregatik
 ezabatu
 ezagutu
 ezagutza
+ezarri
 ezezaguna
 ezina ekinez egina
 ezinbestekoa
 ezinegona
 ezkerrean
+ezkondu
 ezkontza
 ezkutatu
 ezpainak
@@ -479,6 +489,7 @@ funtsa
 futbola
 gabezia
 gainbehera
+gainditu
 gainera
 gaitasuna
 gaitzespena
@@ -496,6 +507,7 @@ ganbera
 garagardoa
 garaikidea
 garaikurra
+garaitu
 garapena
 garatu
 garbia
@@ -596,6 +608,7 @@ herritarra
 hezkuntza
 hezurra
 hilabetea
+hilketa
 hiria
 hiru
 hitz egin
@@ -701,6 +714,7 @@ itxaron
 itxi
 itxiera
 itzuli
+itzulpena
 izan ere
 izarra
 izeba
@@ -715,6 +729,8 @@ izutu
 jabe egin
 jaia
 jaiki
+jaioterria
+jakia
 jakintza
 jan
 jardunaldia
@@ -753,6 +769,8 @@ kinka larrian egon
 kiratsa
 kirola
 kiroldegia
+koinata
+koinatua
 kolokan egon
 kolonizatzailea
 koloretsua
@@ -928,6 +946,7 @@ ondarea
 ondo ibili!
 ondorioa
 ondorioztatu
+onetik atera
 oniritzia
 oparoa
 opila
@@ -1005,6 +1024,7 @@ salatu
 salbuespena
 saldu
 salmenta
+saltokia
 sarbidea
 sardexka
 sareratu
@@ -1029,6 +1049,7 @@ sinetsi
 solairua
 solasaldia
 soldata
+sorterria
 suarekin jolastu
 sudurra
 suhiltzailea
@@ -1067,6 +1088,7 @@ tximeleta
 tximista
 txingorra
 txiroa
+txistea
 txokolatea
 txoria
 txostena

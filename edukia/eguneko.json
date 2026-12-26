@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "days": [
   {
    "date": "2026-12-06",
@@ -3285,6 +3285,216 @@
     "w": "Pierris eta Katixa",
     "g": [],
     "url": "https://eu.wikisource.org/wiki/Pierris_eta_Katixa"
+   }
+  },
+  {
+   "date": "2026-12-26",
+   "sources": [
+    {
+     "site": "Berria",
+     "title": "Familia",
+     "url": "https://www.berria.eus/iritzia/berben-poza/familia_2168412_102.html"
+    },
+    {
+     "site": "Berria",
+     "title": "USaPeko auzibideetako batean EHUri esan diote euskarazko agiriak gaztelaniara itzuli behar dituela",
+     "url": "https://www.berria.eus/euskal-herria/usapeko-auzibideetako-batean-ehuri-esan-diote-euskarazko-agiriak-gaztelaniara-itzuli-behar-dituela_2168523_102.html"
+    },
+    {
+     "site": "Berria",
+     "title": "Bi etxeren artean harrapatuta",
+     "url": "https://www.berria.eus/mundua/bi-etxeren-artean-harrapatuta_2168254_102.html"
+    },
+    {
+     "site": "Argia",
+     "title": "GIBaren memoria berreskuratu, estigmari aurre egiteko",
+     "url": "https://www.argia.eus/albistea/gibaren-memoria-berreskuratu-estigmari-aurre-egiteko"
+    }
+   ],
+   "words": [
+    {
+     "eu": "egitura",
+     "es": "la estructura",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Zubiaren egitura berria oso sendoa dela esan dute ingeniariek."
+    },
+    {
+     "eu": "hilketa",
+     "es": "el asesinato",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Poliziak hiriko azken hilketa iluna ikertzen jarraitzen du oraindik."
+    },
+    {
+     "eu": "auzibidea",
+     "es": "el proceso judicial",
+     "cat": "Politika",
+     "maila": 4,
+     "ex": "Abokatuak auzibidea bizkor amaitzeko eskaera berria aurkeztu du gaur."
+    },
+    {
+     "eu": "eskabidea",
+     "es": "la solicitud",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Idazkariak eskabidea garaiz bidaltzeko abisua eman dio bezeroari."
+    },
+    {
+     "eu": "argudiatu",
+     "es": "argumentar",
+     "cat": "Ikasketak",
+     "maila": 4,
+     "ex": "Irakasleak bere teoria txukun argudiatu du ikasleen aurrean."
+    },
+    {
+     "eu": "ezarri",
+     "es": "establecer",
+     "cat": "Politika",
+     "maila": 4,
+     "ex": "Udalak arau berria ezarri du herriko parke publiko guztietan."
+    },
+    {
+     "eu": "etsamina",
+     "es": "el examen",
+     "cat": "Ikasketak",
+     "maila": 4,
+     "ex": "Neska gazteak etsamina garrantzitsua prestatu du aste osoan zehar."
+    },
+    {
+     "eu": "jaioterria",
+     "es": "el lugar de nacimiento",
+     "cat": "Hiria",
+     "maila": 4,
+     "ex": "Gizonak bere jaioterria bisitatu nahi du oporraldi luze honetan."
+    },
+    {
+     "eu": "saltokia",
+     "es": "el establecimiento",
+     "cat": "Ekonomia",
+     "maila": 4,
+     "ex": "Saltokia goizeko zortzietan irekitzen dute orduz kanpoko erosleentzat."
+    },
+    {
+     "eu": "sorterria",
+     "es": "la tierra natal",
+     "cat": "Hiria",
+     "maila": 4,
+     "ex": "Idazle ezagunak bere sorterria gogoratu du liburuko lehen orrialdean."
+    },
+    {
+     "eu": "erasoaldia",
+     "es": "la ofensiva",
+     "cat": "Politika",
+     "maila": 4,
+     "ex": "Batzordeak lehiakideen kontrako erasoaldia bertan behera utzi du."
+    },
+    {
+     "eu": "garaitu",
+     "es": "vencer",
+     "cat": "Kirola",
+     "maila": 4,
+     "ex": "Gure taldeak azken txapelduna garaitu du asteburuko partiduan."
+    },
+    {
+     "eu": "txistea",
+     "es": "el chiste",
+     "cat": "Aisia",
+     "maila": 2,
+     "ex": "Aitak txiste oso barregarria kontatu digu gaur afaltzen ari ginenean."
+    },
+    {
+     "eu": "koinatua",
+     "es": "el cuñado",
+     "cat": "Jendea",
+     "maila": 3,
+     "ex": "Nire koinatua mendira joaten da igande goizero lagunekin ibiltzera."
+    },
+    {
+     "eu": "koinata",
+     "es": "la cuñada",
+     "cat": "Jendea",
+     "maila": 3,
+     "ex": "Koinata berriak gozoak prestatu ditu guretzat gaurko bazkarian."
+    },
+    {
+     "eu": "amaginarreba",
+     "es": "la suegra",
+     "cat": "Jendea",
+     "maila": 3,
+     "ex": "Gaur nire amaginarreba etorriko da etxera gu guztiok ikustera."
+    },
+    {
+     "eu": "gainditu",
+     "es": "superar",
+     "cat": "Ikasketak",
+     "maila": 3,
+     "ex": "Ikasle guztiek azterketa zaila gainditu dute esfortzu handi bati esker."
+    },
+    {
+     "eu": "itzulpena",
+     "es": "la traducción",
+     "cat": "Kultura",
+     "maila": 3,
+     "ex": "Idazleak bere liburu berriaren itzulpena prest duela esan du."
+    },
+    {
+     "eu": "jakia",
+     "es": "el alimento",
+     "cat": "Janaria",
+     "maila": 3,
+     "ex": "Amamak jakia oso bero zerbitzatu du guretzat sukalde nagusian."
+    },
+    {
+     "eu": "ezkondu",
+     "es": "casarse",
+     "cat": "Jendea",
+     "maila": 3,
+     "ex": "Nire ahizpa gaztea bere lagun minarekin ezkondu da udazkenean."
+    }
+   ],
+   "esaerak": [
+    {
+     "eu": "Onetik atera",
+     "es": "Sacar de quicio",
+     "gap": "onetik",
+     "maila": 3
+    },
+    {
+     "eu": "Ahotan ibili",
+     "es": "Estar en boca de todos",
+     "gap": "ahotan",
+     "maila": 3
+    }
+   ],
+   "bertso": {
+    "t": "Ai! txohakeri asko egiten,\nda zentzurik ez danian,\nsinista zazu ur au pasia\ndaukanaren esanian;\nobiago da sasoi dan arte\nsayatutzia lanian,\nnegar egiñaz ibilli gabe\ngero denbora joanian...\nlimosnatxo bat bildu eziñik\nJainkuaren izenian.",
+    "a": "Pedro Mari Otaño",
+    "y": "1893",
+    "w": "Limosnatxo bat",
+    "g": [
+     [
+      "txohakeri",
+      "tontería (txorakeria)"
+     ],
+     [
+      "ur au pasia",
+      "haber pasado esta agua / esta experiencia"
+     ],
+     [
+      "obiago",
+      "mejor (hobe)"
+     ],
+     [
+      "sayatutzia",
+      "el esforzarse (saiatzea)"
+     ],
+     [
+      "bildu eziñik",
+      "sin poder recoger (bildu ezinik)"
+     ]
+    ],
+    "url": "https://eu.wikisource.org/wiki/Limosnatxo_bat"
    }
   }
  ]
