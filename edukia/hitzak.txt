@@ -53,6 +53,7 @@ aldaketa
 aldarrikapena
 aldarrikatu
 aldatu
+alderatu
 alderdia
 aldizkaria
 aldundia
@@ -65,6 +66,7 @@ ama
 amaginarreba
 amaitu
 amarauna
+amatatu
 amesgaiztoa
 amona
 anaia
@@ -191,6 +193,7 @@ banatu
 baratxuria
 barazkiak
 baretu
+barnea
 barre egin
 barreiatu
 basamortua
@@ -298,6 +301,7 @@ bortizkeria
 bortxaketa
 bost
 bost axola
+boza
 bozketa
 buelta eman
 bukaera
@@ -341,6 +345,7 @@ egarria
 egia esan eta adiskidea galdu
 egiaztatu
 egin
+eginkizuna
 egitaraua
 egitasmoa
 egitura
@@ -361,6 +366,7 @@ ehun
 ekaina
 ekaitza
 ekarri
+ekimena
 ekoizlea
 ekoiztu
 elikadura
@@ -482,6 +488,7 @@ familia
 familia-medikua
 farmazia
 finalaurrekoa
+finkatu
 forua
 froga
 fruta
@@ -554,6 +561,7 @@ gogorra
 goibela
 goiz
 goiza
+gorakada
 gorpua
 gorria
 gorrotoa
@@ -700,6 +708,7 @@ irentsi
 iritzia
 irizpidea
 irratia
+irribarrea
 irrika
 irristada
 irten
@@ -713,6 +722,7 @@ ituna
 itxaron
 itxi
 itxiera
+itzala
 itzuli
 itzulpena
 izan ere
@@ -806,6 +816,7 @@ langilea
 lankidea
 lanpostua
 lantegia
+lantokia
 laranja
 larrialdia
 larrialdiak
@@ -886,6 +897,7 @@ mintzaldia
 minutua
 motela
 mugarria
+murgildu
 murriztu
 museoa
 musika
@@ -901,6 +913,7 @@ nahiko
 nahitaezkoa
 nahiz eta
 nazioartea
+nazkagarria
 neba
 negar egin
 negoziatu
@@ -910,6 +923,7 @@ nekatuta
 nekazaria
 nekea
 neska
+neurgailua
 neurketa
 neurria
 noiz
@@ -948,6 +962,7 @@ ondorioa
 ondorioztatu
 onetik atera
 oniritzia
+oparia
 oparoa
 opila
 oporrak
@@ -992,6 +1007,7 @@ patxadatsua
 pelikula
 pentsatu
 peritua
+piztu
 plantilla
 platanoa
 plazaratu
@@ -1016,6 +1032,7 @@ sagua
 saiakera
 saiatu
 saihestu
+sailburua
 sailkapena
 sailkatu
 saioa
@@ -1028,6 +1045,7 @@ saltokia
 sarbidea
 sardexka
 sareratu
+sarrera
 sarri
 sartu
 sasoia
@@ -1046,6 +1064,7 @@ sinadura
 sinatu
 sindikatua
 sinetsi
+soinekoa
 solairua
 solasaldia
 soldata
@@ -1171,6 +1190,7 @@ zikina
 zilegia
 zilegitasuna
 zin egin
+zinegotzia
 zintzoa
 zirrikitua
 ziurgabetasuna

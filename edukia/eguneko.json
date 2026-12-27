@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "days": [
   {
    "date": "2026-12-06",
@@ -3495,6 +3495,203 @@
      ]
     ],
     "url": "https://eu.wikisource.org/wiki/Limosnatxo_bat"
+   }
+  },
+  {
+   "date": "2026-12-27",
+   "sources": [
+    {
+     "site": "Berria",
+     "title": "Opariak",
+     "url": "https://www.berria.eus/iritzia/berben-poza/opariak_2168417_102.html"
+    },
+    {
+     "site": "Berria",
+     "title": "Boto kutxa bat lantegian",
+     "url": "https://www.berria.eus/ekonomia/boto-kutxa-bat-lantegian_2168115_102.html"
+    },
+    {
+     "site": "Berria",
+     "title": "«Jokoan dago nolako gizartea izango dugun hamar urte barru»",
+     "url": "https://www.berria.eus/euskal-herria/jokoan-dago-nolako-gizartea-izango-dugun-hamar-urte-barru_2168511_102.html"
+    },
+    {
+     "site": "Argia",
+     "title": "GIBaren memoria berreskuratu, estigmari aurre egiteko",
+     "url": "https://www.argia.eus/albistea/gibaren-memoria-berreskuratu-estigmari-aurre-egiteko"
+    }
+   ],
+   "words": [
+    {
+     "eu": "nazkagarria",
+     "es": "repugnante",
+     "cat": "Sentimenduak",
+     "maila": 4,
+     "ex": "Usain nazkagarria zegoen kale horretan atzo gauean."
+    },
+    {
+     "eu": "lantokia",
+     "es": "el centro de trabajo",
+     "cat": "Lanbideak",
+     "maila": 4,
+     "ex": "Gure lantokia hiriaren erdigunean dago kokatuta gaur egun."
+    },
+    {
+     "eu": "murgildu",
+     "es": "sumergir",
+     "cat": "Kultura",
+     "maila": 4,
+     "ex": "Irakaslea erabat murgildu da liburu zaharren ikerketa sakonean."
+    },
+    {
+     "eu": "neurgailua",
+     "es": "el medidor",
+     "cat": "Zientzia",
+     "maila": 4,
+     "ex": "Teknikariak neurgailua erabili du uraren tenperatura neurtzeko gaur."
+    },
+    {
+     "eu": "zinegotzia",
+     "es": "el concejal",
+     "cat": "Politika",
+     "maila": 4,
+     "ex": "Zinegotzia pozik agertu da herriko parke berria ikustean."
+    },
+    {
+     "eu": "sailburua",
+     "es": "el consejero",
+     "cat": "Politika",
+     "maila": 4,
+     "ex": "Sailburua bilera garrantzitsu bat prestatzen ari da gaur goizean."
+    },
+    {
+     "eu": "eginkizuna",
+     "es": "la tarea",
+     "cat": "Lanbideak",
+     "maila": 4,
+     "ex": "Ikasle bakoitzak bere eginkizuna bete du taldeko lan horretan."
+    },
+    {
+     "eu": "gorakada",
+     "es": "la subida",
+     "cat": "Ekonomia",
+     "maila": 4,
+     "ex": "Prezioen gorakada handiak kezka zabaldu du merkatari guztien artean."
+    },
+    {
+     "eu": "ekimena",
+     "es": "la iniciativa",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Gazte talde batek ekimena abiatu du herria garbi mantentzeko."
+    },
+    {
+     "eu": "boza",
+     "es": "el voto",
+     "cat": "Politika",
+     "maila": 4,
+     "ex": "Herritar bakoitzak bere boza eman du gaurko hautaketa prozesuan."
+    },
+    {
+     "eu": "alderatu",
+     "es": "comparar",
+     "cat": "Ikasketak",
+     "maila": 4,
+     "ex": "Ikertzaileak bi testu zaharrak alderatu ditu xehetasun guztiak aztertzeko."
+    },
+    {
+     "eu": "finkatu",
+     "es": "fijar",
+     "cat": "Lanbideak",
+     "maila": 4,
+     "ex": "Batzordeak epe berriak finkatu ditu lan guztiak laster amaitzeko."
+    },
+    {
+     "eu": "oparia",
+     "es": "el regalo",
+     "cat": "Aisia",
+     "maila": 2,
+     "ex": "Aitak opari polit bat erosi dio alabari urtebetetze egunean."
+    },
+    {
+     "eu": "piztu",
+     "es": "encender",
+     "cat": "Etxea",
+     "maila": 2,
+     "ex": "Aitak kandelak piztu ditu afaltzeko garaian giro politagoa sortzeko."
+    },
+    {
+     "eu": "sarrera",
+     "es": "la entrada",
+     "cat": "Hiria",
+     "maila": 2,
+     "ex": "Museoko sarrera nagusia jendez gainezka zegoen atzo arratsaldean."
+    },
+    {
+     "eu": "soinekoa",
+     "es": "el vestido",
+     "cat": "Etxea",
+     "maila": 3,
+     "ex": "Mariak soineko gorria erosi du gaur arratsaldean festarako."
+    },
+    {
+     "eu": "irribarrea",
+     "es": "la sonrisa",
+     "cat": "Sentimenduak",
+     "maila": 3,
+     "ex": "Haurrak irribarrea marraztu du paper zuri batean atzo."
+    },
+    {
+     "eu": "itzala",
+     "es": "la sombra",
+     "cat": "Ingurumena",
+     "maila": 3,
+     "ex": "Mendizaleak zuhaitz handi baten itzalean eseri dira atseden hartzeko."
+    },
+    {
+     "eu": "barnea",
+     "es": "el interior",
+     "cat": "Gorputza",
+     "maila": 3,
+     "ex": "Etxe zahar horren barnea erabat berriztatu dute denda bat egiteko."
+    },
+    {
+     "eu": "amatatu",
+     "es": "apagar",
+     "cat": "Etxea",
+     "maila": 3,
+     "ex": "Suhiltzaileek basoko sua azkar amatatu dute herriko gazteen laguntzaz."
+    }
+   ],
+   "esaerak": [],
+   "bertso": {
+    "t": "Ahaztu nahi zaitut baina\nezin, ezin ahaztu,\nzure amorioak\nburua dit galdu...\nOrain behar zenduke\nbihotz hori bigundu,\neta maitagarri horrek\npixka bat lagundu.",
+    "a": "Jose Maria Iparragirre",
+    "y": "egilea †1881",
+    "w": "Zugana Manuela",
+    "g": [
+     [
+      "Ahaztu nahi zaitut",
+      "Quiero olvidarte"
+     ],
+     [
+      "burua dit galdu",
+      "me ha hecho perder la cabeza"
+     ],
+     [
+      "behar zenduke",
+      "deberías (behar zenuke)"
+     ],
+     [
+      "bigundu",
+      "ablandar"
+     ],
+     [
+      "maitagarri",
+      "encantadora"
+     ]
+    ],
+    "url": "https://eu.wikisource.org/wiki/Zugana_Manuela"
    }
   }
  ]
