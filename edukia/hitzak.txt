@@ -98,6 +98,7 @@ argudiatu
 ariketa
 arina
 arkatza
+armada
 armairua
 arnasa
 arrain handiak txikia jaten du
@@ -295,6 +296,8 @@ biziraupena
 bizitokia
 bizkarra
 bolada
+bonbardaketa
+borondatezkoa
 borroka
 bortitza
 bortizkeria
@@ -334,6 +337,7 @@ dirua
 diruduna
 distira egiten duen guztia ez da urrea
 dohaintza
+doitasuna
 duintasuna
 ebakuntza
 ebatzi
@@ -407,6 +411,7 @@ erizaina
 erlea
 erosahalmena
 erosi
+erosketa
 erraza
 erreklamazioa
 errekuntza
@@ -443,6 +448,7 @@ eskutik eskura
 eskuz esku
 esnatu
 esnea
+esparrua
 espetxea
 espetxealdia
 estua
@@ -561,6 +567,8 @@ gogorra
 goibela
 goiz
 goiza
+goizaldea
+goraipatu
 gorakada
 gorpua
 gorria
@@ -681,6 +689,7 @@ ilea
 iloba
 iltzatu
 ilunabarra
+inbertitzailea
 inbertsioa
 indargabetu
 indarkeria
@@ -749,6 +758,7 @@ jaso
 jasotzailea
 jatetxea
 jatorra
+jaurti
 jaurtiketa
 jauzia
 jazarpena
@@ -779,6 +789,7 @@ kinka larrian egon
 kiratsa
 kirola
 kiroldegia
+kitatu
 koinata
 koinatua
 kolokan egon
@@ -834,6 +845,7 @@ lehen
 lehenetsi
 lehengaia
 lehengusua
+lehergailua
 lehia
 lehiaketa
 lehiakorra
@@ -895,6 +907,7 @@ mina
 mingotsa
 mintzaldia
 minutua
+moldaketa
 motela
 mugarria
 murgildu
@@ -962,6 +975,7 @@ ondorioa
 ondorioztatu
 onetik atera
 oniritzia
+ontziola
 oparia
 oparoa
 opila
@@ -1001,6 +1015,7 @@ oztopoa
 pairatu
 panpina
 parkea
+partaidetza
 parte hartu
 patata
 patxadatsua
@@ -1019,6 +1034,7 @@ portatu
 portua
 poza
 pozik
+presondegia
 prestakuntza
 prestatu
 prezioa
@@ -1070,6 +1086,7 @@ solasaldia
 soldata
 sorterria
 suarekin jolastu
+subiranotasuna
 sudurra
 suhiltzailea
 sukaldaria
@@ -1117,6 +1134,7 @@ udala
 udalbatza
 udaltzaingoa
 udazkena
+uhartea
 uhina
 ukaezina
 ukatu
@@ -1130,6 +1148,7 @@ urdina
 urdindu
 urduria
 urratsa
+urratu
 urria
 urrun
 urrutiko intxaurrak hamalau
@@ -1192,6 +1211,7 @@ zilegitasuna
 zin egin
 zinegotzia
 zintzoa
+zirrara
 zirrikitua
 ziurgabetasuna
 ziztu bizian

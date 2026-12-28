@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "days": [
   {
    "date": "2026-12-06",
@@ -3692,6 +3692,203 @@
      ]
     ],
     "url": "https://eu.wikisource.org/wiki/Zugana_Manuela"
+   }
+  },
+  {
+   "date": "2026-12-28",
+   "sources": [
+    {
+     "site": "Berria",
+     "title": "Opariak",
+     "url": "https://www.berria.eus/iritzia/berben-poza/opariak_2168417_102.html"
+    },
+    {
+     "site": "Berria",
+     "title": "AEBek Kubari eraso diote",
+     "url": "https://www.berria.eus/mundua/aebek-kubari-eraso-diote_2168553_102.html"
+    },
+    {
+     "site": "Berria",
+     "title": "Trapagarango Tubos Reunidoseko langileek Indiako Welspun taldearen eskaintzaren alde egin dute",
+     "url": "https://www.berria.eus/ekonomia/trapagarango-tubos-reunidoseko-langileek-indiako-welspun-taldearen-eskaintzaren-alde-egin-dute_2168578_102.html"
+    },
+    {
+     "site": "Argia",
+     "title": "Kubari eraso egin diote AEBek",
+     "url": "https://www.argia.eus/albistea/kubari-eraso-egin-diote-aebek"
+    }
+   ],
+   "words": [
+    {
+     "eu": "zirrara",
+     "es": "la emoción",
+     "cat": "Sentimenduak",
+     "maila": 4,
+     "ex": "Pelikula horrek zirrara handia eragin zidan nire bihotzean."
+    },
+    {
+     "eu": "ontziola",
+     "es": "el astillero",
+     "cat": "Ekonomia",
+     "maila": 4,
+     "ex": "Arrantzaleek ontziola zahar bat bisitatu zuten atzo arratsaldean."
+    },
+    {
+     "eu": "lehergailua",
+     "es": "el explosivo",
+     "cat": "Politika",
+     "maila": 4,
+     "ex": "Meatzariek lehergailua erabili zuten harrobiko harri handiak hausteko."
+    },
+    {
+     "eu": "bonbardaketa",
+     "es": "el bombardeo",
+     "cat": "Politika",
+     "maila": 4,
+     "ex": "Historialariak bonbardaketa horren inguruko liburu berria idatzi du."
+    },
+    {
+     "eu": "subiranotasuna",
+     "es": "la soberanía",
+     "cat": "Politika",
+     "maila": 4,
+     "ex": "Herri txikiak bere subiranotasuna babestu nahi du beti."
+    },
+    {
+     "eu": "doitasuna",
+     "es": "la precisión",
+     "cat": "Zientzia",
+     "maila": 5,
+     "ex": "Erlojugileak doitasun handiz konpondu zituen pieza txiki guztiak."
+    },
+    {
+     "eu": "inbertitzailea",
+     "es": "el inversor",
+     "cat": "Ekonomia",
+     "maila": 4,
+     "ex": "Inbertitzaile gazteak jatetxe berri bat ireki du hiriburuan."
+    },
+    {
+     "eu": "partaidetza",
+     "es": "la participación",
+     "cat": "Ekonomia",
+     "maila": 4,
+     "ex": "Ikasleen partaidetza oso handia izan zen atzoko bileran."
+    },
+    {
+     "eu": "moldaketa",
+     "es": "el ajuste",
+     "cat": "Ekonomia",
+     "maila": 4,
+     "ex": "Jostunak moldaketa batzuk egin dizkio nire jantzi berriari."
+    },
+    {
+     "eu": "kitatu",
+     "es": "saldar",
+     "cat": "Ekonomia",
+     "maila": 5,
+     "ex": "Azkenean aitak etxeko zor guztiak kitatu ahal izan ditu."
+    },
+    {
+     "eu": "goraipatu",
+     "es": "elogiar",
+     "cat": "Kultura",
+     "maila": 4,
+     "ex": "Irakasleak ikaslearen lan bikaina goraipatu zuen klase osoaren aurrean."
+    },
+    {
+     "eu": "presondegia",
+     "es": "la prisión",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Udalerri horretan presondegi zahar bat museo bihurtu dute."
+    },
+    {
+     "eu": "esparrua",
+     "es": "el recinto",
+     "cat": "Hiria",
+     "maila": 4,
+     "ex": "Kirol esparru berria eraikiko dute herriko parke nagusiaren ondoan."
+    },
+    {
+     "eu": "urratu",
+     "es": "vulnerar",
+     "cat": "Politika",
+     "maila": 4,
+     "ex": "Araua urratu zuelako zigor txiki bat jarri zioten ikasleari."
+    },
+    {
+     "eu": "uhartea",
+     "es": "la isla",
+     "cat": "Ingurumena",
+     "maila": 3,
+     "ex": "Oporretan uharte tropikal batera joango gara familia osoarekin."
+    },
+    {
+     "eu": "jaurti",
+     "es": "lanzar",
+     "cat": "Kirola",
+     "maila": 3,
+     "ex": "Haurrak pilota urrun jaurti zuen txakurrak harrapa zezan."
+    },
+    {
+     "eu": "armada",
+     "es": "el ejército",
+     "cat": "Politika",
+     "maila": 3,
+     "ex": "Erromatar armada zabalak lurralde berriak konkistatu zituen garai hartan."
+    },
+    {
+     "eu": "goizaldea",
+     "es": "la madrugada",
+     "cat": "Denbora",
+     "maila": 3,
+     "ex": "Goizaldean izugarrizko hotza egiten zuen mendi gailur horretan."
+    },
+    {
+     "eu": "borondatezkoa",
+     "es": "voluntario",
+     "cat": "Gizartea",
+     "maila": 3,
+     "ex": "Elkarteko kideen lana guztiz borondatezkoa dela azpimarratu dute."
+    },
+    {
+     "eu": "erosketa",
+     "es": "la compra",
+     "cat": "Ekonomia",
+     "maila": 2,
+     "ex": "Ama supermerkatura joan da asteko erosketa handia egitera."
+    }
+   ],
+   "esaerak": [],
+   "bertso": {
+    "t": "IV Frantses espainolak legoien moduan\nGudatutzen ziran txit gogorrean,\nKonfesiyotikan biurtzerakuan,\nPreso artu zuten frantzesak orduan\nBeren lurrean.",
+    "a": "Anonimoa",
+    "y": "1895",
+    "w": "Magdalena Larralde 1793an",
+    "g": [
+     [
+      "legoien moduan",
+      "como leones (lehoien moduan)"
+     ],
+     [
+      "gudatutzen ziran",
+      "luchaban (borrokatzen ziren)"
+     ],
+     [
+      "txit gogorrean",
+      "muy duramente (oso gogor)"
+     ],
+     [
+      "biurtzerakuan",
+      "al volver (bihurtzerakoan)"
+     ],
+     [
+      "preso artu zuten",
+      "le apresaron (preso hartu zuten)"
+     ]
+    ],
+    "url": "https://eu.wikisource.org/wiki/Magdalena_Larralde_1793an"
    }
   }
  ]
