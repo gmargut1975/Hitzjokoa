@@ -3,6 +3,7 @@ abendua
 aberatsa
 abestu
 abiada
+abiarazi
 abokatua
 abuztua
 adarra jo
@@ -69,6 +70,7 @@ amarauna
 amatatu
 amesgaiztoa
 amona
+amorrua
 anaia
 antolakundea
 antolatu
@@ -120,6 +122,7 @@ askapena
 askatasuna
 askotan
 asmatu
+asmoa
 astea
 asteartea
 asteazkena
@@ -132,6 +135,7 @@ aterkia
 aterpea
 atsekabea
 atsotitza
+atxikimendua
 atxilotu
 atzean
 atzera bota
@@ -322,8 +326,10 @@ burujabetza
 burukada
 buruz buru
 buruz ikasi
+buruzagia
 dagoeneko
 danborrada
+debekua
 deialdia
 deitu
 delitua
@@ -371,6 +377,7 @@ ekaina
 ekaitza
 ekarri
 ekimena
+ekintza
 ekoizlea
 ekoiztu
 elikadura
@@ -413,6 +420,7 @@ erosahalmena
 erosi
 erosketa
 erraza
+erregaia
 erreklamazioa
 errekuntza
 errenta
@@ -445,6 +453,7 @@ eskubidea
 eskuina
 eskuinean
 eskutik eskura
+eskutik joan
 eskuz esku
 esnatu
 esnea
@@ -520,6 +529,7 @@ ganbera
 garagardoa
 garaikidea
 garaikurra
+garaipena
 garaitu
 garapena
 garatu
@@ -590,6 +600,7 @@ hamaika
 hamar
 hamarkada
 handia
+handitu
 hanka
 hankaz gora
 haragia
@@ -613,6 +624,7 @@ haustura
 hautagaia
 hauteskundeak
 hautetsia
+hautsi
 hautua
 hegazkina
 helburua
@@ -693,6 +705,7 @@ inbertitzailea
 inbertsioa
 indargabetu
 indarkeria
+indarra
 industrialdea
 ingurumena
 inkesta
@@ -732,6 +745,7 @@ itxaron
 itxi
 itxiera
 itzala
+itzali
 itzuli
 itzulpena
 izan ere
@@ -753,6 +767,7 @@ jakia
 jakintza
 jan
 jardunaldia
+jarraitu
 jarrera
 jaso
 jasotzailea
@@ -890,6 +905,7 @@ marrazkia
 martxoa
 medikua
 mehatxatu
+mendea
 mendekua
 mendia
 mendia mendiarekin ez da elkartzen
@@ -1097,6 +1113,7 @@ sumatu
 susmagarria
 susmoa
 sustatu
+sustengatu
 sustraia
 taberna
 taularatu
@@ -1132,12 +1149,15 @@ uda
 udaberria
 udala
 udalbatza
+udalerria
 udaltzaingoa
 udazkena
 uhartea
 uhina
+uholdea
 ukaezina
 ukatu
+ukazioa
 ulertu
 unibertsitatea
 untxia
@@ -1147,6 +1167,7 @@ urdaila
 urdina
 urdindu
 urduria
+urraketa
 urratsa
 urratu
 urria

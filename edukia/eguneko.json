@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "days": [
   {
    "date": "2026-12-06",
@@ -3889,6 +3889,210 @@
      ]
     ],
     "url": "https://eu.wikisource.org/wiki/Magdalena_Larralde_1793an"
+   }
+  },
+  {
+   "date": "2026-12-29",
+   "sources": [
+    {
+     "site": "Berria",
+     "title": "Kuba",
+     "url": "https://www.berria.eus/iritzia/berben-poza/kuba_2168591_102.html"
+    },
+    {
+     "site": "Berria",
+     "title": "San Sebastian egunean etxeko balkoietan ikurrina jartzera deitu du Gure Esku-k",
+     "url": "https://www.berria.eus/euskal-herria/san-sebastian-egunean-ikurrina-etxeko-balkoietan-jartzera-deitu-du-gure-esku-k_2168608_102.html"
+    },
+    {
+     "site": "Berria",
+     "title": "Kubako Gobernuak zuhurtziaz eutsi dio Trumpen mehatxuari",
+     "url": "https://www.berria.eus/mundua/kubako-gobernuak-zuhurtziaz-eutsi-dio-trumpen-mehatxuari_2168606_102.html"
+    },
+    {
+     "site": "Argia",
+     "title": "Mendebaldeko buruzagien erantzun epela Trumpek Kubaren aurka egin erasoari",
+     "url": "https://www.argia.eus/albistea/nazioarteko-buruzagiek-epel-erantzun-diote-trumpek-kuban-egin-erasoari"
+    }
+   ],
+   "words": [
+    {
+     "eu": "erregaia",
+     "es": "el combustible",
+     "cat": "Ingurumena",
+     "maila": 4,
+     "ex": "Autobus berriek erregaia gutxitzeko sistema garatua sartu dute."
+    },
+    {
+     "eu": "ukazioa",
+     "es": "la negación",
+     "cat": "Politika",
+     "maila": 5,
+     "ex": "Gurasoen ukazioa ikusita mutilak ez zuen bidaia egin."
+    },
+    {
+     "eu": "atxikimendua",
+     "es": "la adhesión",
+     "cat": "Sentimenduak",
+     "maila": 5,
+     "ex": "Ekimen berriak herritarren atxikimendua lortu du aste honetan."
+    },
+    {
+     "eu": "udalerria",
+     "es": "el municipio",
+     "cat": "Hiria",
+     "maila": 4,
+     "ex": "Gure udalerria txikia da baina zerbitzu bikainak eskaintzen ditu."
+    },
+    {
+     "eu": "abiarazi",
+     "es": "iniciar",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Mekanikariak auto zaharreko motorra azkenean abiarazi ahal izan zuen."
+    },
+    {
+     "eu": "asmoa",
+     "es": "la intención",
+     "cat": "Sentimenduak",
+     "maila": 4,
+     "ex": "Miren neskak oporretan Italiara joateko asmo sendoa dauka."
+    },
+    {
+     "eu": "buruzagia",
+     "es": "el líder",
+     "cat": "Politika",
+     "maila": 4,
+     "ex": "Txangoan buruzagia beti joaten da taldearen aurreko aldean."
+    },
+    {
+     "eu": "urraketa",
+     "es": "la vulneración",
+     "cat": "Politika",
+     "maila": 5,
+     "ex": "Etxebizitza baten jabetzan ez da inolako urraketa onartuko."
+    },
+    {
+     "eu": "ekintza",
+     "es": "la acción",
+     "cat": "Politika",
+     "maila": 4,
+     "ex": "Auzokideek ekintza berezi bat prestatuko dute datorren igande goizean."
+    },
+    {
+     "eu": "debekua",
+     "es": "la prohibición",
+     "cat": "Politika",
+     "maila": 4,
+     "ex": "Parke barruan zakurrak askatzeko debekua ezarri du udalak."
+    },
+    {
+     "eu": "uholdea",
+     "es": "la riada",
+     "cat": "Ingurumena",
+     "maila": 4,
+     "ex": "Udazkeneko eurite indartsuak uholdea eragin zuen herriko erreka bazterretan."
+    },
+    {
+     "eu": "sustengatu",
+     "es": "apoyar",
+     "cat": "Politika",
+     "maila": 5,
+     "ex": "Proiektu berria diruz sustengatu dute eskualdeko bazkide nagusiek."
+    },
+    {
+     "eu": "garaipena",
+     "es": "la victoria",
+     "cat": "Kirola",
+     "maila": 3,
+     "ex": "Taldeak ospakizun handi bat antolatu zuen atzoko garaipena lortzean."
+    },
+    {
+     "eu": "amorrua",
+     "es": "la rabia",
+     "cat": "Sentimenduak",
+     "maila": 3,
+     "ex": "Haurrak amorrua sentitu zuen jostailua katisatu ziotenean kalean."
+    },
+    {
+     "eu": "itzali",
+     "es": "apagar",
+     "cat": "Etxea",
+     "maila": 2,
+     "ex": "Oheratu baino lehen ikasgelako argi guztiak itzali behar dituzu."
+    },
+    {
+     "eu": "mendea",
+     "es": "el siglo",
+     "cat": "Denbora",
+     "maila": 3,
+     "ex": "Gaztelu zahar hau hemeretzigarren mendea baino lehenago eraiki zuten."
+    },
+    {
+     "eu": "handitu",
+     "es": "aumentar",
+     "cat": "Gizartea",
+     "maila": 3,
+     "ex": "Udan zehar liburutegira datozen ikasleen kopurua nabarmen handitu da."
+    },
+    {
+     "eu": "hautsi",
+     "es": "romper",
+     "cat": "Etxea",
+     "maila": 3,
+     "ex": "Sukaldariak istripuz katilua lurrera erori eta hautsi egin zuen."
+    },
+    {
+     "eu": "indarra",
+     "es": "la fuerza",
+     "cat": "Gorputza",
+     "maila": 3,
+     "ex": "Aizkolariak indarra erakutsi du enbor lodia zortzi minutuan ebakitzean."
+    },
+    {
+     "eu": "jarraitu",
+     "es": "seguir",
+     "cat": "Gizartea",
+     "maila": 2,
+     "ex": "Txakur leialak jabearen urrats guztiak gertutik jarraitu zituen kalean."
+    }
+   ],
+   "esaerak": [
+    {
+     "eu": "Eskutik joan",
+     "es": "Ir de la mano",
+     "gap": "eskutik",
+     "maila": 3
+    }
+   ],
+   "bertso": {
+    "t": "Nere miñaren berri lenago\njakiten zuben; eta ni miñez\nnegon guziyan, bera egoten zan\nnegar egiñez.",
+    "a": "Bilintx",
+    "y": "egilea †1876",
+    "w": "Apirillaren lagun elkarra...",
+    "g": [
+     [
+      "Nere miñaren",
+      "De mi dolor (nire minaren)"
+     ],
+     [
+      "lenago",
+      "antes (lehenago)"
+     ],
+     [
+      "zuben",
+      "tenía / sabía (zuen)"
+     ],
+     [
+      "negon",
+      "yo estaba (nengoen)"
+     ],
+     [
+      "negar egiñez",
+      "llorando (negar eginez)"
+     ]
+    ],
+    "url": "https://eu.wikisource.org/wiki/Apirillaren_lagun_elkarra..."
    }
   }
  ]
