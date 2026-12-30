@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "days": [
   {
    "date": "2026-12-06",
@@ -4093,6 +4093,216 @@
      ]
     ],
     "url": "https://eu.wikisource.org/wiki/Apirillaren_lagun_elkarra..."
+   }
+  },
+  {
+   "date": "2026-12-30",
+   "sources": [
+    {
+     "site": "Berria",
+     "title": "Mapa",
+     "url": "https://www.berria.eus/iritzia/berben-poza/mapa_2168599_102.html"
+    },
+    {
+     "site": "Berria",
+     "title": "Inflazioa espero baino gehiago apaldu da abenduan, erregai merkeagoei esker",
+     "url": "https://www.berria.eus/ekonomia/inflazioa-espero-baino-gehiago-apaldu-da-abenduan-erregai-merkeagoei-esker_2168658_102.html"
+    },
+    {
+     "site": "Berria",
+     "title": "«Dena da ona euskararentzat, baina eraginkorrak izatea eskatu behar genioke geure buruari»",
+     "url": "https://www.berria.eus/euskal-herria/dena-da-ona-euskararentzat-baina-eraginkorrak-izatea-eskatu-beharko-genioke-geure-buruari_2168503_102.html"
+    },
+    {
+     "site": "Argia",
+     "title": "Zer egon daiteke Kubako erasoen atzean?",
+     "url": "https://www.argia.eus/albistea/aebek-zergatik-egin-diote-eraso-kubari"
+    }
+   ],
+   "words": [
+    {
+     "eu": "purrustada",
+     "es": "el refunfuño",
+     "cat": "Sentimenduak",
+     "maila": 5,
+     "ex": "Aitona beti hasten da purrustadan afaria berandu denean."
+    },
+    {
+     "eu": "baseliza",
+     "es": "la ermita",
+     "cat": "Kultura",
+     "maila": 4,
+     "ex": "Mendi gailurrean dagoen baseliza oso zahar eta polita da."
+    },
+    {
+     "eu": "haitza",
+     "es": "la peña",
+     "cat": "Ingurumena",
+     "maila": 4,
+     "ex": "Itsasoko haitza ur handiaren gainean altxatzen da urrunera."
+    },
+    {
+     "eu": "sakratua",
+     "es": "sagrado",
+     "cat": "Kultura",
+     "maila": 4,
+     "ex": "Baso horretako zuhaitz zaharrak leku sakratua zirela esaten zen."
+    },
+    {
+     "eu": "barealdia",
+     "es": "la calma",
+     "cat": "Ingurumena",
+     "maila": 4,
+     "ex": "Ekaitz handiaren ondorerako barealdia iritsi da azkenean kostaldera."
+    },
+    {
+     "eu": "hamarrena",
+     "es": "la décima",
+     "cat": "Ikasketak",
+     "maila": 4,
+     "ex": "Kirolariak segundoko hamarrena bakarrik behar izan du irabazteko."
+    },
+    {
+     "eu": "ahalbidetu",
+     "es": "posibilitar",
+     "cat": "Lanbideak",
+     "maila": 4,
+     "ex": "Teknologia berriak etxean lana egitea ahalbidetu du azkenean."
+    },
+    {
+     "eu": "geldotu",
+     "es": "ralentizar",
+     "cat": "Ekonomia",
+     "maila": 4,
+     "ex": "Autoen abiadura errepidean geldotu egin da elur handiagatik."
+    },
+    {
+     "eu": "beheratu",
+     "es": "rebajar",
+     "cat": "Ekonomia",
+     "maila": 4,
+     "ex": "Dendariak jantzi guztien prezioa beheratu du gaur goizean."
+    },
+    {
+     "eu": "ikerlana",
+     "es": "el trabajo de investigación",
+     "cat": "Ikasketak",
+     "maila": 4,
+     "ex": "Ikasleak ikerlana aurkeztu du unibertsitateko irakasleen aurrean pozez."
+    },
+    {
+     "eu": "jardunbidea",
+     "es": "la trayectoria",
+     "cat": "Lanbideak",
+     "maila": 5,
+     "ex": "Zuzendariaren jardunbidea oso eredugarria izan da urte askotan."
+    },
+    {
+     "eu": "euskalgintza",
+     "es": "el movimiento vascófilo",
+     "cat": "Kultura",
+     "maila": 4,
+     "ex": "Kultura arloko kideak euskalgintza bultzatzeko bilera batean elkartu dira."
+    },
+    {
+     "eu": "eraginkorra",
+     "es": "eficaz",
+     "cat": "Lanbideak",
+     "maila": 4,
+     "ex": "Sukaldariak tresna eraginkorra erabili du afari goxoa prestatzeko."
+    },
+    {
+     "eu": "gogoetaldia",
+     "es": "la reflexión",
+     "cat": "Sentimenduak",
+     "maila": 5,
+     "ex": "Bileraren ondoren gogoetaldia egitea oso lagungarria izan da."
+    },
+    {
+     "eu": "suntsitu",
+     "es": "destruir",
+     "cat": "Ingurumena",
+     "maila": 4,
+     "ex": "Haize zakarrak mendiko txabola zaharra suntsitu du bart."
+    },
+    {
+     "eu": "hedabidea",
+     "es": "el medio de comunicación",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Tokiko hedabidea jaialdiko emanaldi guztiak zuzenean ematen ari da."
+    },
+    {
+     "eu": "ikuskizuna",
+     "es": "el espectáculo",
+     "cat": "Kultura",
+     "maila": 3,
+     "ex": "Umeek arreta handiz ikusi dute antzerkiko ikuskizuna."
+    },
+    {
+     "eu": "iragarri",
+     "es": "anunciar",
+     "cat": "Kultura",
+     "maila": 3,
+     "ex": "Irakasleak azterketa berria datorren asterako iragarri du gaur."
+    },
+    {
+     "eu": "sagardotegia",
+     "es": "la sidrería",
+     "cat": "Janaria",
+     "maila": 3,
+     "ex": "Lagun taldea sagardotegia bisitatzera joan da gaur arratsaldean."
+    },
+    {
+     "eu": "saskia",
+     "es": "la cesta",
+     "cat": "Etxea",
+     "maila": 2,
+     "ex": "Mendizaleak basoan fruitu gorriz betetako saskia aurkitu du."
+    }
+   ],
+   "esaerak": [
+    {
+     "eu": "Kokoteraino egon",
+     "es": "Estar hasta la coronilla",
+     "gap": "kokoteraino",
+     "maila": 3
+    },
+    {
+     "eu": "Lepotik harrapatu",
+     "es": "Tener cogido por el cuello",
+     "gap": "lepotik",
+     "maila": 4
+    }
+   ],
+   "bertso": {
+    "t": "Aingeru zuri, paregabea,\nEuskal Herriko alaba,\nusterik gabe zugana beti\nnere bihotzak narama:\nIkusi nahian beti hor nabil,\nnere maitea hau lana!...\nZoraturikan hemen naukazu\nbeti pentsatzen zugana...",
+    "a": "Jose Maria Iparragirre",
+    "y": "egilea †1881",
+    "w": "Ume eder bat",
+    "g": [
+     [
+      "usterik gabe",
+      "sin esperarlo"
+     ],
+     [
+      "nere",
+      "mi (nire)"
+     ],
+     [
+      "narama",
+      "me lleva"
+     ],
+     [
+      "nahian",
+      "deseando"
+     ],
+     [
+      "naukazu",
+      "me tienes"
+     ]
+    ],
+    "url": "https://eu.wikisource.org/wiki/Ume_eder_bat"
    }
   }
  ]

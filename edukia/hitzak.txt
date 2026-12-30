@@ -20,6 +20,7 @@ agintaria
 agiria
 agur
 ahal den neurrian
+ahalbidetu
 ahalegin
 ahalegina
 ahalmena
@@ -197,11 +198,13 @@ baliogabetu
 banatu
 baratxuria
 barazkiak
+barealdia
 baretu
 barnea
 barre egin
 barreiatu
 basamortua
+baseliza
 baserria
 basoa
 bat
@@ -224,6 +227,7 @@ begirada
 begirunea
 behartu
 behea
+beheratu
 behia
 behin batean
 behin-behinekoa
@@ -402,6 +406,7 @@ erabakia
 erabilera
 erabilgarria
 eragin
+eraginkorra
 eraginkortasuna
 eragotzi
 erakundea
@@ -474,6 +479,7 @@ etzi
 euren kabuz
 euria
 euritea
+euskalgintza
 euskaltegia
 eutsi
 ez
@@ -557,6 +563,7 @@ gehiago
 gehiegikeria
 gehiengoa
 geldiarazi
+geldotu
 geltokia
 gero
 gero arte
@@ -572,6 +579,7 @@ gizontasuna
 gobernua
 gogoa
 gogoeta
+gogoetaldia
 gogoratu
 gogorra
 goibela
@@ -592,6 +600,7 @@ gurasoak
 gutuna
 gutxiago
 gutxiengoa
+haitza
 haizea
 hala ere
 halabeharra
@@ -599,6 +608,7 @@ hamabi
 hamaika
 hamar
 hamarkada
+hamarrena
 handia
 handitu
 hanka
@@ -626,6 +636,7 @@ hauteskundeak
 hautetsia
 hautsi
 hautua
+hedabidea
 hegazkina
 helburua
 helegitea
@@ -689,9 +700,11 @@ ikastaroa
 ikastetxea
 ikatza
 ikerketa
+ikerlana
 ikurra
 ikusi
 ikusi eta ikasi
+ikuskizuna
 ikusmoldea
 ikuspegia
 ilargia
@@ -715,6 +728,7 @@ irabazia
 iradoki
 iragarkia
 iragarpena
+iragarri
 iraila
 iraina
 irakaslea
@@ -767,6 +781,7 @@ jakia
 jakintza
 jan
 jardunaldia
+jardunbidea
 jarraitu
 jarrera
 jaso
@@ -807,6 +822,7 @@ kiroldegia
 kitatu
 koinata
 koinatua
+kokoteraino egon
 kolokan egon
 kolonizatzailea
 koloretsua
@@ -872,6 +888,7 @@ lekualdatu
 lekukotza
 lepoa
 leporatu
+lepotik harrapatu
 lerratu
 lerroa
 lerrokatu
@@ -1057,8 +1074,10 @@ prezioa
 pribatizazioa
 proposamena
 publifikazioa
+purrustada
 sabela
 sagardoa
+sagardotegia
 sagarra
 sagua
 saiakera
@@ -1068,6 +1087,7 @@ sailburua
 sailkapena
 sailkatu
 saioa
+sakratua
 salaketa
 salatu
 salbuespena
@@ -1080,6 +1100,7 @@ sareratu
 sarrera
 sarri
 sartu
+saskia
 sasoia
 segurtasuna
 sei
@@ -1110,6 +1131,7 @@ sukaldea
 sukarra
 sukoia
 sumatu
+suntsitu
 susmagarria
 susmoa
 sustatu
