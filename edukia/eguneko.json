@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "days": [
   {
    "date": "2026-12-06",
@@ -4303,6 +4303,210 @@
      ]
     ],
     "url": "https://eu.wikisource.org/wiki/Ume_eder_bat"
+   }
+  },
+  {
+   "date": "2026-12-31",
+   "sources": [
+    {
+     "site": "Berria",
+     "title": "Plazerak",
+     "url": "https://www.berria.eus/iritzia/berben-poza/plazerak_2168603_102.html"
+    },
+    {
+     "site": "Berria",
+     "title": "«Ez dut uste Israelgo Gobernuak politikak aldatuko dituenik, estiloa baino ez»",
+     "url": "https://www.berria.eus/mundua/ez-dut-uste-israelgo-gobernuak-politikak-aldatuko-dituenik-estiloa-baino-ez_2168471_102.html"
+    },
+    {
+     "site": "Berria",
+     "title": "Selektibitatean euskara azterketa gainditu ez zuen ikasle baten ikasketak eten ditu Deustuko Unibertsitateak",
+     "url": "https://www.berria.eus/euskal-herria/selektibitatean-euskara-azterketa-gainditu-ez-zuen-ikasle-baten-ikasketak-eten-ditu-deustuko-unibertsitateak_2168674_102.html"
+    },
+    {
+     "site": "Argia",
+     "title": "Etorkizun bizigarri baten alde",
+     "url": "https://www.argia.eus/albistea/etorkizun-bizigarri-baten-alde"
+    }
+   ],
+   "words": [
+    {
+     "eu": "marianitoa",
+     "es": "el vermú",
+     "cat": "Janaria",
+     "maila": 4,
+     "ex": "Igande goizean lagunekin marianitoa hartzea gustatzen zait plazako tabernan."
+    },
+    {
+     "eu": "iheskorra",
+     "es": "el fugaz",
+     "cat": "Sentimenduak",
+     "maila": 4,
+     "ex": "Naturak eskaintzen digun edertasuna oso iheskorra da gure begietan."
+    },
+    {
+     "eu": "berrikuspena",
+     "es": "la revisión",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Kotxea tailerrera eraman dut urteroko berrikuspena egin diezaioten."
+    },
+    {
+     "eu": "barrutia",
+     "es": "el distrito",
+     "cat": "Hiria",
+     "maila": 4,
+     "ex": "Hiriko barruti zaharrenean etxe eder asko daude oraindik zutik."
+    },
+    {
+     "eu": "sargoria",
+     "es": "el bochorno",
+     "cat": "Denbora",
+     "maila": 5,
+     "ex": "Eguerdiko sargoria dela eta inork ez du kalera irten nahi izan."
+    },
+    {
+     "eu": "kautxua",
+     "es": "el caucho",
+     "cat": "Zientzia",
+     "maila": 4,
+     "ex": "Botak egiteko material malgu hau kautxua naturalez egina dago erabat."
+    },
+    {
+     "eu": "isurketa",
+     "es": "el vertido",
+     "cat": "Ingurumena",
+     "maila": 5,
+     "ex": "Fabrika zaharrak ibaira egindako isurketa isil horrek kalte handia eragin du."
+    },
+    {
+     "eu": "beroketa",
+     "es": "el calentamiento",
+     "cat": "Ingurumena",
+     "maila": 4,
+     "ex": "Kirola hasi aurretik muskuluak ondo mugitzea eta beroketa egitea dagokigu."
+    },
+    {
+     "eu": "hastapena",
+     "es": "el inicio",
+     "cat": "Denbora",
+     "maila": 4,
+     "ex": "Bidearen hastapenean iturri txiki bat eta zurezko seinale bat daude."
+    },
+    {
+     "eu": "erruduntasuna",
+     "es": "la culpabilidad",
+     "cat": "Sentimenduak",
+     "maila": 4,
+     "ex": "Lagunari egindako gezurrak erruduntasun handia eragin zion."
+    },
+    {
+     "eu": "auzitara",
+     "es": "el pleito",
+     "cat": "Politika",
+     "maila": 4,
+     "ex": "Enpresak auzitara jo du langileen eskubideak defendatzeko."
+    },
+    {
+     "eu": "berotea",
+     "es": "el bochorno",
+     "cat": "Denbora",
+     "maila": 4,
+     "ex": "Udako berote handiak kalean ibiltzea zailtzen du."
+    },
+    {
+     "eu": "kito",
+     "es": "listo",
+     "cat": "Gizartea",
+     "maila": 2,
+     "ex": "Lan guztiak bukatuta daude eta orain kito gaude."
+    },
+    {
+     "eu": "migratzailea",
+     "es": "el migrante",
+     "cat": "Jendea",
+     "maila": 3,
+     "ex": "Familia migratzaile horrek bizitza berri bat hasi du mendialdean."
+    },
+    {
+     "eu": "orotara",
+     "es": "en total",
+     "cat": "Ekonomia",
+     "maila": 3,
+     "ex": "Orotara ehun lagun bildu ziren mendi martxa solidarioa egiteko."
+    },
+    {
+     "eu": "norabidea",
+     "es": "la dirección",
+     "cat": "Hiria",
+     "maila": 3,
+     "ex": "Haizearen norabidea aldatu denean laino ilunak etorri dira azkar."
+    },
+    {
+     "eu": "lapikoa",
+     "es": "la olla",
+     "cat": "Janaria",
+     "maila": 3,
+     "ex": "Sukaldean lapiko handian prestatu du amak bazkariko barazki salda."
+    },
+    {
+     "eu": "argaldua",
+     "es": "el adelgazado",
+     "cat": "Osasuna",
+     "maila": 2,
+     "ex": "Argaltzeko dietak ez du emaitzarik eman hilabetean."
+    },
+    {
+     "eu": "lehentasuna",
+     "es": "la prioridad",
+     "cat": "Ekonomia",
+     "maila": 3,
+     "ex": "Gure lehentasuna etxebizitza segurua lortzea da gaur."
+    },
+    {
+     "eu": "historialaria",
+     "es": "el historiador",
+     "cat": "Kultura",
+     "maila": 2,
+     "ex": "Historialari gazteak dokumentu zaharrak aurkitu ditu artxiboan."
+    }
+   ],
+   "esaerak": [
+    {
+     "eu": "Mahai gainean",
+     "es": "Sobre la mesa",
+     "gap": "mahai",
+     "maila": 3
+    }
+   ],
+   "bertso": {
+    "t": "Eskutat mamizelle,\nque pe souhaiti boun jour\nhori eranahi baita,\nsuhaitazen daitzüdala egun hun.",
+    "a": "ezezaguna",
+    "y": "1796",
+    "w": "Petit-Jean eta Sebadina",
+    "g": [
+     [
+      "Eskutat",
+      "escuche (entzun)"
+     ],
+     [
+      "eranahi baita",
+      "ya que quiere decir (esan nahi baita)"
+     ],
+     [
+      "suhaitazen",
+      "deseando (opatzen)"
+     ],
+     [
+      "daitzüdala",
+      "que os lo [deseo] (dizuedala)"
+     ],
+     [
+      "egun hun",
+      "buen día (egun on)"
+     ]
+    ],
+    "url": "https://eu.wikisource.org/wiki/Petit-Jean_eta_Sebadina"
    }
   }
  ]

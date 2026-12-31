@@ -93,6 +93,7 @@ arduraduna
 arduratsua
 are gehiago
 areagotu
+argaldua
 argazkia
 argia
 argipena
@@ -164,6 +165,7 @@ ausaz
 autobusa
 auzia
 auzibidea
+auzitara
 auzitegia
 auzoa
 auzolana
@@ -203,6 +205,7 @@ baretu
 barnea
 barre egin
 barreiatu
+barrutia
 basamortua
 baseliza
 baserria
@@ -250,11 +253,14 @@ bere onetik atera
 berehala
 bermatu
 beroa
+beroketa
+berotea
 berrabiarazi
 berretsi
 berri eman
 berria
 berrikuntza
+berrikuspena
 berriz
 berrogei
 bertan behera utzi
@@ -435,6 +441,7 @@ errezeta
 erronka
 errotu
 errua
+erruduntasuna
 errukia
 esan
 esan eta egin
@@ -627,6 +634,7 @@ hartu
 hartza
 haserrea
 hasi
+hastapena
 hatza
 haurra
 hausnarketa
@@ -650,6 +658,7 @@ hilabetea
 hilketa
 hiria
 hiru
+historialaria
 hitz egin
 hitz eta pitz
 hitzak haizeak daramatza
@@ -693,6 +702,7 @@ idorra
 igandea
 igarri
 igerilekua
+iheskorra
 ikasgela
 ikasi
 ikaslea
@@ -752,6 +762,7 @@ irudipena
 iruzurra
 ispilua
 isuna
+isurketa
 itsasoa
 itsusia
 ituna
@@ -811,6 +822,7 @@ kanpalekua
 kantua
 katalogatu
 katua
+kautxua
 kazetaritza
 kexatu
 kezkatu
@@ -820,6 +832,7 @@ kiratsa
 kirola
 kiroldegia
 kitatu
+kito
 koinata
 koinatua
 kokoteraino egon
@@ -859,6 +872,7 @@ lankidea
 lanpostua
 lantegia
 lantokia
+lapikoa
 laranja
 larrialdia
 larrialdiak
@@ -876,6 +890,7 @@ lehen
 lehenetsi
 lehengaia
 lehengusua
+lehentasuna
 lehergailua
 lehia
 lehiaketa
@@ -908,6 +923,7 @@ lotsa
 lotsatia
 lotunea
 luzea
+mahai gainean
 mahai gainean jarri
 mahaia
 maiatza
@@ -918,6 +934,7 @@ malkoa
 maltzurra
 mamua
 manifestazioa
+marianitoa
 marrazkia
 martxoa
 medikua
@@ -932,6 +949,7 @@ merkatua
 merkea
 mesedez
 miaketa
+migratzailea
 mihi gaiztoak
 mihiak ez du hezurrik
 mila
@@ -981,6 +999,7 @@ nolanahi ere
 nomina
 non
 nor
+norabidea
 noranzkoa
 noski
 odol-analisia
@@ -1027,6 +1046,7 @@ ordua
 orduan
 ordutegia
 oroimena
+orotara
 ortzadarra
 osaba
 osagaia
@@ -1097,6 +1117,7 @@ saltokia
 sarbidea
 sardexka
 sareratu
+sargoria
 sarrera
 sarri
 sartu
