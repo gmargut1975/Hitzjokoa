@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "days": [
   {
    "date": "2026-12-06",
@@ -4507,6 +4507,210 @@
      ]
     ],
     "url": "https://eu.wikisource.org/wiki/Petit-Jean_eta_Sebadina"
+   }
+  },
+  {
+   "date": "2027-01-01",
+   "sources": [
+    {
+     "site": "Berria",
+     "title": "Plazerak",
+     "url": "https://www.berria.eus/iritzia/berben-poza/plazerak_2168603_102.html"
+    },
+    {
+     "site": "Berria",
+     "title": "Imanol Pradales: «Sinesten dut bizi kalitate aparta dugula, eta 2027an ikusiko ditugu emaitzak»",
+     "url": "https://www.berria.eus/euskal-herria/imanol-pradales-sinesten-dut-bizi-kalitate-aparta-dugula-eta-2027an-ikusiko-ditugu-emaitzak_2168682_102.html"
+    },
+    {
+     "site": "Berria",
+     "title": "«Kubako Gobernuak hainbat hilabete zeramatzan eraso posible baterako prestatzen»",
+     "url": "https://www.berria.eus/mundua/kubako-gobernuak-hainbat-hilabete-zeramatzan-eraso-posible-baterako-prestatzen_2168659_102.html"
+    },
+    {
+     "site": "Argia",
+     "title": "Etorkizun bizigarri baten alde",
+     "url": "https://www.argia.eus/albistea/etorkizun-bizigarri-baten-alde"
+    }
+   ],
+   "words": [
+    {
+     "eu": "legekonta",
+     "es": "el ilegal",
+     "cat": "Politika",
+     "maila": 5,
+     "ex": "Ekintza hura legekonta zela erabaki zuen epaileak."
+    },
+    {
+     "eu": "kuxkuxeatu",
+     "es": "fisgonear",
+     "cat": "Aisia",
+     "maila": 5,
+     "ex": "Haurrak sukaldean kuxkuxeatzen ari dira opil bila."
+    },
+    {
+     "eu": "hondamendia",
+     "es": "el desastre",
+     "cat": "Ingurumena",
+     "maila": 4,
+     "ex": "Ekaitz handiak hondamendia eragin zuen herri txiki hartan."
+    },
+    {
+     "eu": "gomendioa",
+     "es": "el consejo",
+     "cat": "Ikasketak",
+     "maila": 4,
+     "ex": "Irakasle jakintsuak gomendio oso baliagarria eman dio."
+    },
+    {
+     "eu": "hesitu",
+     "es": "cercar",
+     "cat": "Politika",
+     "maila": 4,
+     "ex": "Poliziek eremua azkar hesitu dute istiluak saihesteko."
+    },
+    {
+     "eu": "gorpuztu",
+     "es": "materializarse",
+     "cat": "Gizartea",
+     "maila": 5,
+     "ex": "Taldearen ideia berria azkenean gorpuztu da ahalegin handiz."
+    },
+    {
+     "eu": "bideratu",
+     "es": "encauzar",
+     "cat": "Ekonomia",
+     "maila": 4,
+     "ex": "Zuzendariak enpresako proiektu guztiak zuzen bideratu ditu."
+    },
+    {
+     "eu": "bistakoa",
+     "es": "evidente",
+     "cat": "Sentimenduak",
+     "maila": 4,
+     "ex": "Mutil horren poz handia oso bistakoa zen jaian."
+    },
+    {
+     "eu": "berotegia",
+     "es": "el invernadero",
+     "cat": "Ingurumena",
+     "maila": 4,
+     "ex": "Osabak piper gorriak landatu ditu bere berotegian."
+    },
+    {
+     "eu": "argitaratu",
+     "es": "publicar",
+     "cat": "Kultura",
+     "maila": 4,
+     "ex": "Idazle ospetsu horrek eleberri berria argitaratu du gaur."
+    },
+    {
+     "eu": "oroitarazi",
+     "es": "recordar",
+     "cat": "Sentimenduak",
+     "maila": 5,
+     "ex": "Argazki zahar honek gure haurtzaroko oporrak oroitarazi dizkit."
+    },
+    {
+     "eu": "erdigunea",
+     "es": "el centro",
+     "cat": "Hiria",
+     "maila": 4,
+     "ex": "Jatetxe berria hiriko erdigune zabalean ireki dute atzo."
+    },
+    {
+     "eu": "ardura",
+     "es": "la responsabilidad",
+     "cat": "Gizartea",
+     "maila": 3,
+     "ex": "Haurrak zaintzea guraso guztien ardura da beti."
+    },
+    {
+     "eu": "bakardadea",
+     "es": "la soledad",
+     "cat": "Sentimenduak",
+     "maila": 3,
+     "ex": "Adineko pertsona askok bakardadea sentitzen dute neguan."
+    },
+    {
+     "eu": "zientzialaria",
+     "es": "el científico",
+     "cat": "Zientzia",
+     "maila": 3,
+     "ex": "Zientzialariak laborategian lan egiten du goiz osoan."
+    },
+    {
+     "eu": "hazia",
+     "es": "la semilla",
+     "cat": "Ingurumena",
+     "maila": 3,
+     "ex": "Aitonak baratzan hainbat landareren hazia erein du."
+    },
+    {
+     "eu": "gailurra",
+     "es": "la cumbre",
+     "cat": "Ingurumena",
+     "maila": 3,
+     "ex": "Mendizaleak nekatuta baina pozik iritsi dira gailurrera."
+    },
+    {
+     "eu": "barkamena",
+     "es": "el perdón",
+     "cat": "Sentimenduak",
+     "maila": 3,
+     "ex": "Haurrak zintzoki barkamena eskatu dio bere amari gaur."
+    },
+    {
+     "eu": "poltsikoa",
+     "es": "el bolsillo",
+     "cat": "Etxea",
+     "maila": 3,
+     "ex": "Dirua seguru gorde dut nire jaka berriaren poltsikoan."
+    },
+    {
+     "eu": "lehendakaria",
+     "es": "el presidente",
+     "cat": "Politika",
+     "maila": 3,
+     "ex": "Lehendakaria prentsaren aurrean agertu da goizean erakundean."
+    }
+   ],
+   "esaerak": [
+    {
+     "eu": "Bizkarra eman",
+     "es": "Dar la espalda",
+     "gap": "bizkarra",
+     "maila": 4
+    }
+   ],
+   "bertso": {
+    "t": "Beljika'tikan galdetu zuten\nlendabiziko pasua,\njakiñik nola zeguen Paris'a\nandik bide erosua;\naitatik ere artubak dira\nuste etzan erasua,\nporrakatu ta puskatu zuten\nnaziyo txiki gaxua.",
+    "a": "Txirrita",
+    "y": "1918",
+    "w": "Europa'ko gerra, 1914-1918",
+    "g": [
+     [
+      "jakiñik",
+      "sabiendo (jakinik)"
+     ],
+     [
+      "zeguen",
+      "estaba (zegoen)"
+     ],
+     [
+      "erosua",
+      "cómodo, fácil (erosoa)"
+     ],
+     [
+      "uste etzan",
+      "no esperado (uste ez zen)"
+     ],
+     [
+      "gaxua",
+      "pobre, desdichado (gaixoa)"
+     ]
+    ],
+    "url": "https://eu.wikisource.org/wiki/Europa%27ko_gerra%2C_1914-1918"
    }
   }
  ]

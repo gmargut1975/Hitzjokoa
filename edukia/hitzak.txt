@@ -89,6 +89,7 @@ arazoa
 arbuiatu
 ardia
 ardoa
+ardura
 arduraduna
 arduratsua
 are gehiago
@@ -98,6 +99,7 @@ argazkia
 argia
 argipena
 argira ekarri
+argitaratu
 argudiatu
 ariketa
 arina
@@ -191,6 +193,7 @@ baieztatu
 baimena
 baina
 bainugela
+bakardadea
 bakartia
 bakea
 baldintza
@@ -202,6 +205,7 @@ baratxuria
 barazkiak
 barealdia
 baretu
+barkamena
 barnea
 barre egin
 barreiatu
@@ -255,6 +259,7 @@ bermatu
 beroa
 beroketa
 berotea
+berotegia
 berrabiarazi
 berretsi
 berri eman
@@ -287,6 +292,7 @@ bidea
 bidegabea
 bidegabekeria
 bideragarritasuna
+bideratu
 bigundu
 bihar
 biharamuna
@@ -301,6 +307,7 @@ bilduma
 bilera
 bira
 bisigua
+bistakoa
 bitartekoa
 bizi izan
 bizikidetza
@@ -309,6 +316,7 @@ bizipena
 biziraupena
 bizitokia
 bizkarra
+bizkarra eman
 bolada
 bonbardaketa
 borondatezkoa
@@ -424,6 +432,7 @@ erantzun
 erasoa
 erasoaldia
 erdietsi
+erdigunea
 erizain laguntzailea
 erizaina
 erlea
@@ -523,6 +532,7 @@ fruta
 funtsa
 futbola
 gabezia
+gailurra
 gainbehera
 gainditu
 gainera
@@ -593,9 +603,11 @@ goibela
 goiz
 goiza
 goizaldea
+gomendioa
 goraipatu
 gorakada
 gorpua
+gorpuztu
 gorria
 gorrotoa
 gosaria
@@ -644,6 +656,7 @@ hauteskundeak
 hautetsia
 hautsi
 hautua
+hazia
 hedabidea
 hegazkina
 helburua
@@ -652,6 +665,7 @@ herenegun
 herra
 herria
 herritarra
+hesitu
 hezkuntza
 hezurra
 hilabetea
@@ -675,6 +689,7 @@ hodeia
 hodeitsua
 hogei
 hondakinak
+hondamendia
 hondarra
 hondartza
 horia
@@ -855,6 +870,7 @@ korrika egin
 kostata
 kultura
 kutsadura
+kuxkuxeatu
 labana
 laburra
 laguna
@@ -886,7 +902,9 @@ legea
 legebiltzarra
 legedia
 legegintzaldia
+legekonta
 lehen
+lehendakaria
 lehenetsi
 lehengaia
 lehengusua
@@ -1046,6 +1064,7 @@ ordua
 orduan
 ordutegia
 oroimena
+oroitarazi
 orotara
 ortzadarra
 osaba
@@ -1082,6 +1101,7 @@ plazaratu
 pobrea
 poliki-poliki urrutira
 polita
+poltsikoa
 porrota
 portatu
 portua
@@ -1267,6 +1287,7 @@ zerrenda
 zerrendaburua
 zerua
 zibersegurtasuna
+zientzialaria
 zigorgabetasuna
 zigorra
 zikina
