@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "days": [
   {
    "date": "2026-12-06",
@@ -4711,6 +4711,210 @@
      ]
     ],
     "url": "https://eu.wikisource.org/wiki/Europa%27ko_gerra%2C_1914-1918"
+   }
+  },
+  {
+   "date": "2027-01-02",
+   "sources": [
+    {
+     "site": "Berria",
+     "title": "Sineskerak",
+     "url": "https://www.berria.eus/iritzia/berben-poza/sineskerak_2168609_102.html"
+    },
+    {
+     "site": "Berria",
+     "title": "Raul Castro: «Oztopo guztiak garaituko ditugu»",
+     "url": "https://www.berria.eus/mundua/raul-castro-oztopo-guztiak-garaituko-ditugu_2168692_102.html"
+    },
+    {
+     "site": "Berria",
+     "title": "Pobrezia, deserosoa eta ikusezina",
+     "url": "https://www.berria.eus/euskal-herria/pobrezia-deserosoa-eta-ikusezina_2168310_102.html"
+    },
+    {
+     "site": "Argia",
+     "title": "Etorkizun bizigarri baten alde",
+     "url": "https://www.argia.eus/albistea/etorkizun-bizigarri-baten-alde"
+    }
+   ],
+   "words": [
+    {
+     "eu": "sineskera",
+     "es": "la superstición",
+     "cat": "Kultura",
+     "maila": 4,
+     "ex": "Amonak sineskera zahar asko gordetzen ditu bere buruan."
+    },
+    {
+     "eu": "geureganatu",
+     "es": "asimilar",
+     "cat": "Ikasketak",
+     "maila": 4,
+     "ex": "Ikasleek kontzeptu berri guztiak erraz geureganatu dituzte gaur."
+    },
+    {
+     "eu": "sinesmena",
+     "es": "la creencia",
+     "cat": "Kultura",
+     "maila": 4,
+     "ex": "Herritarren sinesmena sendoa da tradizio horren inguruan."
+    },
+    {
+     "eu": "berreskuratu",
+     "es": "recuperar",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Poliziak lapurtutako autoa atzo iluntzean berreskuratu zuela esan du."
+    },
+    {
+     "eu": "gidaritza",
+     "es": "el liderazgo",
+     "cat": "Politika",
+     "maila": 4,
+     "ex": "Irakaslearen gidaritza azpian proiektua oso ondo atera da."
+    },
+    {
+     "eu": "mehatxua",
+     "es": "la amenaza",
+     "cat": "Politika",
+     "maila": 4,
+     "ex": "Mendi gainean zegoen elurrak ez zuen mehatxua sortzen."
+    },
+    {
+     "eu": "maizterra",
+     "es": "el inquilino",
+     "cat": "Etxea",
+     "maila": 4,
+     "ex": "Maizterra garaiz iritsi da hilabeteko alokairua ordaintzera bulegora."
+    },
+    {
+     "eu": "begiztatu",
+     "es": "divisar",
+     "cat": "Sentimenduak",
+     "maila": 4,
+     "ex": "Mendizaleak urruneko aterpea begiztatu du laino artean azkenean."
+    },
+    {
+     "eu": "txatala",
+     "es": "el fragmento",
+     "cat": "Kultura",
+     "maila": 5,
+     "ex": "Arkeologoak ontzi zahar baten txatala aurkitu du lurpean."
+    },
+    {
+     "eu": "betikotu",
+     "es": "perpetuar",
+     "cat": "Gizartea",
+     "maila": 5,
+     "ex": "Artistak argazki bidez herriko jaia betikotu nahi izan du."
+    },
+    {
+     "eu": "fidagarritasuna",
+     "es": "la fiabilidad",
+     "cat": "Zientzia",
+     "maila": 5,
+     "ex": "Neurgailu berri honen fidagarritasuna oso handia dela esan dute."
+    },
+    {
+     "eu": "irudikapena",
+     "es": "la representación",
+     "cat": "Kultura",
+     "maila": 5,
+     "ex": "Umearen marrazkia sormen handiko irudikapena dela iruditu zait."
+    },
+    {
+     "eu": "erantzulea",
+     "es": "el responsable",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Nork bere ekintzen erantzulea izan behar du beti bizitzan."
+    },
+    {
+     "eu": "premiazkoa",
+     "es": "urgente",
+     "cat": "Gizartea",
+     "maila": 4,
+     "ex": "Medikuak premiazkoa zela esan du azterketa sakona egitea."
+    },
+    {
+     "eu": "hegaldia",
+     "es": "el vuelo",
+     "cat": "Aisia",
+     "maila": 3,
+     "ex": "Gure hegaldia bi ordu atzeratu da eguraldi txarragatik."
+    },
+    {
+     "eu": "saltzailea",
+     "es": "el vendedor",
+     "cat": "Lanbideak",
+     "maila": 3,
+     "ex": "Azokako saltzailea oso atsegina izan da gurekin gaur goizean."
+    },
+    {
+     "eu": "itsasontzia",
+     "es": "el barco",
+     "cat": "Hiria",
+     "maila": 2,
+     "ex": "Itsasontzia portura iritsi da karga osoarekin goizeko seietan."
+    },
+    {
+     "eu": "elikatu",
+     "es": "alimentar",
+     "cat": "Janaria",
+     "maila": 3,
+     "ex": "Txoriek euren kumeak goizero elikatzen dituzte parkeko zuhaitzetan."
+    },
+    {
+     "eu": "deserosoa",
+     "es": "incómodo",
+     "cat": "Sentimenduak",
+     "maila": 3,
+     "ex": "Kritika hori entzutera joatea oso deserosoa izan zen guztientzat."
+    },
+    {
+     "eu": "ikusezina",
+     "es": "invisible",
+     "cat": "Zientzia",
+     "maila": 3,
+     "ex": "Laino lodiaren ondorioz mendi tontorra ikusezina bihurtu da."
+    }
+   ],
+   "esaerak": [
+    {
+     "eu": "Bat eginda jokatu",
+     "es": "Actuar de forma unida",
+     "gap": "jokatu",
+     "maila": 3
+    }
+   ],
+   "bertso": {
+    "t": "VI Jesu maiteak guruzpidea\nIgaro zuben modura,\nBarkazioa ta naitasuna\nBanatuaz ingurura,\n“Salve regina” kantatuaz ta\nBegiratuaz zerura,\nGilotinara igo ta il zan\nZoragarrizko aur ura,\nTa aingeruak eraman zuten\nSantuen bizi-lekura.",
+    "a": "Pedro Mari Otaño",
+    "y": "1895",
+    "w": "Larraldeko Magdalena",
+    "g": [
+     [
+      "Igaro zuben",
+      "Pasó (igaro zuen)"
+     ],
+     [
+      "naitasuna",
+      "amor (maitasuna)"
+     ],
+     [
+      "il zan",
+      "murió (hil zen)"
+     ],
+     [
+      "aur ura",
+      "aquel niño (haur hura)"
+     ],
+     [
+      "bizi-lekura",
+      "a la morada"
+     ]
+    ],
+    "url": "https://eu.wikisource.org/wiki/Larraldeko_Magdalena"
    }
   }
  ]

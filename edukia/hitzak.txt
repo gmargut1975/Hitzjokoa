@@ -215,6 +215,7 @@ baseliza
 baserria
 basoa
 bat
+bat eginda jokatu
 bat-batean
 batzarkidea
 batzarra
@@ -232,6 +233,7 @@ begia
 begiak ikusten ez duena
 begirada
 begirunea
+begiztatu
 behartu
 behea
 beheratu
@@ -261,6 +263,7 @@ beroketa
 berotea
 berotegia
 berrabiarazi
+berreskuratu
 berretsi
 berri eman
 berria
@@ -281,6 +284,7 @@ betea
 betebeharra
 betekizunak
 beti
+betikotu
 bezeroa
 bezpera
 bi
@@ -356,6 +360,7 @@ denda
 derrigortu
 desadostasuna
 desagertu
+deserosoa
 diru-sarrerak
 dirua
 diruduna
@@ -399,6 +404,7 @@ ekintza
 ekoizlea
 ekoiztu
 elikadura
+elikatu
 eliza
 elkarlana
 elkartasuna
@@ -428,6 +434,7 @@ erakusketa
 erakusleihoa
 eraman
 erantzukizuna
+erantzulea
 erantzun
 erasoa
 erasoaldia
@@ -524,6 +531,7 @@ faltsutu
 familia
 familia-medikua
 farmazia
+fidagarritasuna
 finalaurrekoa
 finkatu
 forua
@@ -586,8 +594,10 @@ gero
 gero arte
 gerra
 gertakaria
+geureganatu
 gezurra
 gidaria
+gidaritza
 giltza
 giltzarria
 gizartea
@@ -658,6 +668,7 @@ hautsi
 hautua
 hazia
 hedabidea
+hegaldia
 hegazkina
 helburua
 helegitea
@@ -727,6 +738,7 @@ ikatza
 ikerketa
 ikerlana
 ikurra
+ikusezina
 ikusi
 ikusi eta ikasi
 ikuskizuna
@@ -773,12 +785,14 @@ irribarrea
 irrika
 irristada
 irten
+irudikapena
 irudipena
 iruzurra
 ispilua
 isuna
 isurketa
 itsasoa
+itsasontzia
 itsusia
 ituna
 itxaron
@@ -948,6 +962,7 @@ maiatza
 mailaketa
 maitasuna
 maite izan
+maizterra
 malkoa
 maltzurra
 mamua
@@ -957,6 +972,7 @@ marrazkia
 martxoa
 medikua
 mehatxatu
+mehatxua
 mendea
 mendekua
 mendia
@@ -1107,6 +1123,7 @@ portatu
 portua
 poza
 pozik
+premiazkoa
 presondegia
 prestakuntza
 prestatu
@@ -1134,6 +1151,7 @@ salbuespena
 saldu
 salmenta
 saltokia
+saltzailea
 sarbidea
 sardexka
 sareratu
@@ -1157,6 +1175,8 @@ sentitu
 sinadura
 sinatu
 sindikatua
+sineskera
+sinesmena
 sinetsi
 soinekoa
 solairua
@@ -1198,6 +1218,7 @@ txapela buruan ahotan baino
 txapelketa
 txarra
 txarretsi
+txatala
 txertoa
 txikia
 tximeleta
